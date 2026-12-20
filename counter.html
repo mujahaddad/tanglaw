@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vote Counter · The Vibe Coders</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#004165">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#004165;--maroon:#772432;--gray:#A9B2B1;--yellow:#F2DF74;--ink:#1e2327;--sub:#495156;--line:#dde3e4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#eef1f2;color:var(--ink);font:17px/1.45 'Source Sans 3',system-ui,sans-serif}
+h1,h2,h3,button,.club,.kick{font-family:Montserrat,'Segoe UI',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 22px}
+.in{max-width:680px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.brand img{width:46px;height:auto;flex:none}
+.club{margin:0;font-weight:700;font-size:14px;line-height:1.25}
+.club span{display:block;font:600 13px 'Source Sans 3',system-ui,sans-serif;color:#b9cbd6}
+h1{margin:0;font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05}
+.hero p{margin:6px 0 0;color:#d6e2e8}
+main{max-width:680px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 14px}
+h2{margin:0 0 10px;font-weight:800;font-size:20px;color:var(--blue)}
+.kick{margin:0 0 4px;font-weight:700;font-size:13px;color:var(--maroon)}
+.now{margin:0 0 12px;font:800 24px/1.15 Montserrat,sans-serif;color:var(--blue)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:700 16px Montserrat,sans-serif;text-align:left;cursor:pointer}
+.opt.on{border-color:var(--blue);background:var(--blue);color:#fff}
+.opt.on::after{content:"Now";font-size:13px;color:var(--yellow)}
+.opt.end{color:var(--maroon)}
+.opt.end.on{background:var(--maroon);border-color:var(--maroon);color:#fff}
+.opt:disabled{opacity:.6;cursor:default}
+.win{list-style:none;margin:0;padding:0}
+.win li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.win li:last-child{border-bottom:0}
+.win span{color:var(--sub);font-size:15px}
+.win b{font:800 17px/1.25 Montserrat,sans-serif;color:var(--blue);grid-column:1/-1}
+.win em{font-style:normal;font-size:14px;color:var(--maroon);font-weight:700}
+.cat h3{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;font:800 18px/1.2 Montserrat,sans-serif;color:var(--maroon)}
+.tag{font:700 12px Montserrat,sans-serif;padding:3px 8px;border-radius:999px;background:var(--yellow);color:var(--blue)}
+.cnt{margin-left:auto;font:600 14px 'Source Sans 3',sans-serif;color:var(--sub)}
+.row{margin:0 0 10px}
+.row .top{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+.row .top small{font-weight:400;color:var(--sub)}
+.bar{height:12px;border-radius:6px;background:#e9eff2;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--gray);border-radius:6px;transition:width .4s}
+.row.lead .bar i{background:var(--blue)}
+.none{margin:0;color:var(--sub)}
+form{display:grid;gap:10px}
+label{font-weight:600}
+input{font:22px Montserrat,sans-serif;letter-spacing:.2em;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;width:100%}
+.btn{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 17px Montserrat,sans-serif;cursor:pointer}
+.msg{min-height:1.4em;margin:6px 0 0;font-weight:600;color:var(--maroon)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:14px}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--blue);font:600 14px 'Source Sans 3',sans-serif;text-decoration:underline;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="brand"><img src="tm-logo-white.svg" alt="Toastmasters International"><p class="club">Tanglaw Toastmasters Club<span>The Vibe Coders · 21 December 2026</span></p></div>
+  <h1>Vote Counter</h1>
+  <p>Open each ballot and watch the votes come in.</p>
+</div></header>
+
+<main>
+  <section class="card" id="login">
+    <h2>Enter the PIN</h2>
+    <form id="pf">
+      <label for="pin">Vote Counter PIN</label>
+      <input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" required>
+      <button class="btn">Show the results</button>
+      <p class="msg" id="pmsg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card">
+      <p class="kick">Ballot on members' phones</p>
+      <p class="now" id="now"></p>
+      <div class="opts" id="opts"></div>
+      <p class="msg" id="omsg" role="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Winners so far</h2>
+      <ul class="win" id="win"></ul>
+    </section>
+
+    <div id="cats"></div>
+
+    <div class="foot"><span id="upd" aria-live="polite"></span><button class="link" id="out" type="button">Forget the PIN on this phone</button></div>
+  </div>
+</main>
+
+<script>
+{
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
+const KEY = 'tanglaw-counter-pin';
+const NONE = 'No vote open', END = 'All voting closed';
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const nm = n => String(n).split(' · ')[0];
+let pin = '', R = null, timer = null, busy = false;
+try { pin = localStorage.getItem(KEY) || ''; } catch (e) {}
+
+async function get() {
+  const r = await fetch(API_URL + '?' + new URLSearchParams({ api: 'results', pin }), { cache: 'no-store' });
+  return r.json();
+}
+async function post(value) {
+  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ api: 'phase', pin, value }) });
+  return r.json();
+}
+function later() { clearTimeout(timer); timer = setTimeout(load, document.hidden ? 15000 : 5000); }
+
+async function load() {
+  try {
+    const r = await get();
+    if (!r.ok) {
+      if (r.badPin || /PIN/.test(r.msg || '')) { showLogin(r.msg); return; }
+      $('#upd').textContent = r.msg || 'Could not load the results.'; later(); return;
+    }
+    R = r; draw();
+    $('#upd').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+  } catch (e) {
+    $('#upd').textContent = 'No connection. Trying again…';
+  }
+  later();
+}
+
+function showLogin(msg) {
+  clearTimeout(timer); $('#app').hidden = true; $('#login').hidden = false;
+  $('#pmsg').textContent = msg || ''; $('#pin').value = ''; $('#pin').focus();
+}
+
+function draw() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  $('#now').textContent = R.current === NONE ? 'No vote open' : R.current === END ? 'All voting closed' : R.current;
+  $('#opts').innerHTML = R.options.map(o => `<button type="button" class="opt${o === R.current ? ' on' : ''}${o === END ? ' end' : ''}" data-v="${esc(o)}"${busy ? ' disabled' : ''}>${esc(o === NONE ? 'No vote open (between segments)' : o === END ? 'Close all voting' : 'Open: ' + o)}</button>`).join('');
+  $('#win').innerHTML = R.categories.map(c => {
+    const top = c.counts[0], tie = top && top.votes > 0 ? c.counts.filter(x => x.votes === top.votes) : [];
+    const who = !tie.length ? 'No votes yet' : tie.map(x => nm(x.nominee)).join(' and ');
+    return `<li><span>${esc(c.name)}</span>${tie.length > 1 ? '<em>Tie</em>' : '<em></em>'}<b>${esc(who)}</b></li>`;
+  }).join('');
+  $('#cats').innerHTML = R.categories.map(c => {
+    const max = Math.max(1, ...c.counts.map(x => x.votes)), top = c.counts[0] ? c.counts[0].votes : 0;
+    const rows = c.counts.length ? c.counts.map(x => {
+      const [n, role] = String(x.nominee).split(' · ');
+      return `<div class="row${x.votes && x.votes === top ? ' lead' : ''}"><div class="top"><span>${esc(n)} ${role ? `<small>${esc(role)}</small>` : ''}</span><span>${x.votes}</span></div><div class="bar"><i style="width:${Math.round(x.votes / max * 100)}%"></i></div></div>`;
+    }).join('') : '<p class="none">No nominees yet. Add them in the Ballot tab of the Sheet.</p>';
+    return `<section class="card cat"><h3>${esc(c.name)}${c.open ? '<span class="tag">Open now</span>' : ''}<span class="cnt">${c.votes} ${c.votes === 1 ? 'phone' : 'phones'} voted</span></h3>${rows}</section>`;
+  }).join('');
+}
+
+$('#opts').addEventListener('click', async e => {
+  const b = e.target.closest('[data-v]'); if (!b || busy || b.dataset.v === R.current) return;
+  busy = true; draw(); $('#omsg').textContent = 'Switching…';
+  try {
+    const r = await post(b.dataset.v);
+    if (r.ok) { R = r; $('#omsg').textContent = ''; }
+    else $('#omsg').textContent = r.msg || 'That did not work. Try again.';
+  } catch (err) { $('#omsg').textContent = 'No connection. Try again.'; }
+  busy = false; draw(); later();
+});
+
+$('#pf').addEventListener('submit', e => {
+  e.preventDefault(); pin = $('#pin').value.trim();
+  try { localStorage.setItem(KEY, pin); } catch (err) {}
+  $('#pmsg').textContent = 'Checking…'; load();
+});
+$('#out').addEventListener('click', () => { pin = ''; try { localStorage.removeItem(KEY); } catch (e) {} showLogin(''); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && pin && !$('#app').hidden) load(); });
+
+if (pin) load(); else showLogin('');
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mystery of Words · Table Topics</title>
+<meta name="theme-color" content="#100c20">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--u:min(1vw,1.8vh)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%;background:#100c20}
+body{font:400 17px/1.45 'Source Sans 3',system-ui,sans-serif}
+.tt{position:relative;min-height:100vh;min-height:100dvh}
+.tt{--gold:#f3d18b;--gold2:#e9c47d;--lav:#c7b8db;background:radial-gradient(ellipse at 50% 0,#4a2f70 0,#382455 25%,#100c20 78%);color:#f8edda;display:flex;flex-direction:column;justify-content:safe center;padding:calc(var(--u)*2.2) max(20px,calc(var(--u)*5)) max(70px,calc(var(--u)*6.8))}
+.tt::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 78%,rgba(233,196,125,.10),transparent 32%),radial-gradient(circle at 88% 22%,rgba(150,110,210,.18),transparent 35%)}
+.tth{position:relative;text-align:center;margin-bottom:calc(var(--u)*1.4)}
+.tth .star{margin:0;font-size:max(22px,calc(var(--u)*2.6));line-height:1;color:var(--gold)}
+.tmimg{display:block;margin:0 auto;height:max(30px,calc(var(--u)*2.8));width:auto}
+.tth .eb{margin:.5em 0 0;letter-spacing:.22em;font:600 max(11px,calc(var(--u)*1.25)) 'Source Sans 3',sans-serif;color:var(--gold2);text-transform:uppercase}
+.tth h2{margin:.12em 0 .12em;font:700 max(34px,calc(var(--u)*4.7))/1.02 Georgia,'Times New Roman',serif;color:var(--gold);letter-spacing:0;text-shadow:0 0 28px rgba(243,209,139,.25)}
+.tth .sub{margin:0;font-size:max(16px,calc(var(--u)*1.75));color:var(--lav)}
+.ttb{position:relative;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:calc(var(--u)*3);align-items:stretch}
+.ttl{display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.ttl input{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:46px;padding:10px 14px;border:1px solid #695583;border-radius:12px;background:#1c152e;color:#fff;width:100%}
+.ttl input::placeholder{color:#a898bd}
+.ttl input:focus-visible,.tt button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*.9)}
+.tt button{min-height:44px;border:1px solid #8b70a6;border-radius:14px;background:#2b2044;color:#fff;cursor:pointer;font:600 max(15px,calc(var(--u)*1.55))/1.15 system-ui,'Segoe UI',sans-serif;padding:8px 12px;touch-action:manipulation;transition:background .2s,transform .15s,border-color .2s}
+.cats button{display:flex;align-items:center;gap:12px;text-align:left;padding:calc(var(--u)*.45) 14px}
+.cats button:last-child{grid-column:span 2;justify-content:center}
+.cats button:last-child .lb{flex:none}
+.cats button:hover:not(:disabled){background:#3a2b5c;border-color:var(--gold2);transform:translateY(-2px)}
+.cats .em{flex:none;font-size:max(24px,calc(var(--u)*2.8));line-height:1;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.cats .lb{flex:1;font-weight:700}
+.cats small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--lav)}
+.tt button:disabled{opacity:.4;cursor:default;transform:none}
+.tta{display:flex;gap:8px}
+.tta button{flex:1}
+.tta .go{background:var(--gold2);border-color:var(--gold2);color:#211731;font-weight:700}
+.tta .go:hover:not(:disabled){background:var(--gold)}
+.ttc{display:flex;align-items:center;gap:10px;margin:0;font-size:13px;color:var(--lav)}
+.ttc .bar2{flex:1;height:5px;border-radius:10px;background:#443554;overflow:hidden}
+.ttc .bar2 b{display:block;height:100%;background:var(--gold2);transition:width .3s}
+.ttc button{border:0;background:none;text-decoration:underline;color:var(--gold2);font-size:13px;padding:0 4px}
+.ttq{display:flex;flex-direction:column}
+.panel{flex:1;border:1px solid #9a784b;border-radius:20px;background:rgba(33,23,49,.88);box-shadow:0 0 40px rgba(233,196,125,.08) inset,0 18px 50px rgba(0,0,0,.35);padding:calc(var(--u)*3) calc(var(--u)*3.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0}
+.panel .eb{margin:0;letter-spacing:.22em;font:600 max(12px,calc(var(--u)*1.3)) 'Source Sans 3',sans-serif;color:var(--gold2);text-transform:uppercase}
+.panel .q{margin:.45em 0 .4em;font:400 max(24px,calc(var(--u)*3.3))/1.25 Georgia,'Times New Roman',serif;color:#fff8ea}
+.panel .q.idle{color:#e9dcc6}
+.panel .who{margin:0;font-size:max(16px,calc(var(--u)*1.9));color:var(--lav)}
+.panel .who b{color:var(--gold)}
+.reveal{animation:reveal .65s ease both}
+@keyframes reveal{from{opacity:0;transform:scale(.94) translateY(8px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.ttq details{margin-top:6px;font-size:14px;color:#d9c9e8;text-align:left}
+.ttq summary{cursor:pointer;color:var(--gold2);min-height:28px}
+.ttq ol{margin:4px 0 0;padding-left:1.4em;max-height:18vh;overflow:auto}
+.ttq li{padding:3px 0}
+.credit{margin:2px 0 0;font-size:13px;line-height:1.3;color:var(--gold2)}
+.credit small{color:var(--lav)}
+@media(max-width:760px),(max-aspect-ratio:1/1){.ttb{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none}.cats button:hover:not(:disabled){transform:none}}
+</style>
+</head>
+<body>
+<main class="tt" aria-label="Table Topics: The Mystery of Words">
+  <div class="tth">
+    <p class="star"><img src="tm-logo-white.svg" alt="Toastmasters International" class="tmimg"></p>
+    <p class="eb">Tanglaw Toastmasters · The Vibe Coders</p>
+    <h2>The Mystery of Words</h2>
+    <p class="sub">Choose your destiny. Speak your mind.</p>
+  </div>
+  <div class="ttb">
+    <div class="ttl">
+      <input id="tt-name" maxlength="80" autocomplete="off" placeholder="Speaker's name (optional)" aria-label="Speaker's name">
+      <div class="cats" id="tt-cats"></div>
+      <div class="tta"><button class="go" id="tt-rand">✦ Surprise me</button><button id="tt-next">Next speaker</button></div>
+      <p class="ttc"><span id="tt-count">0 / 50 questions revealed</span><span class="bar2"><b id="tt-bar" style="width:0"></b></span><button id="tt-reset">Reset</button></p>
+      <p class="credit">Created by TM Amani Algahmdi<br><small>Table Topics Master · Tanglaw Toastmasters</small></p>
+    </div>
+    <div class="ttq">
+      <div class="panel" id="tt-panel" aria-live="polite">
+        <p class="eb" id="tt-tag">Your adventure awaits</p>
+        <p class="q idle" id="tt-q">Choose a world to reveal your challenge.</p>
+        <p class="who" id="tt-who"></p>
+      </div>
+      <details><summary id="tt-sum">Session history (0)</summary><ol id="tt-hist"></ol></details>
+    </div>
+  </div>
+</main>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Table Topics: The Mystery of Words (questions by the Table Topics Master) */
+const TTK='tanglaw-tt-mystery-v1';
+const W=[['Imagination','🔮',['If you could step into any fictional world for one day, where would you go?','If animals could speak, what secret would they reveal about humans?','Imagine a city floating in the sky. What would life there be like?','If you could invent a new holiday, how would people celebrate it?','If your dreams became movies, what genre would they be?','You discover a door to another universe. Would you open it?','If you could give everyone one magical ability, what would it be?','Imagine a world where colors have sounds. What would your favorite color sound like?','If you could bring one fictional character to dinner, who would it be and why?','If you could redesign the moon, what would you make it look like?']],
+ ['Technology','🤖',['If AI could solve one problem in your life, what would it be?','What invention would you bring back from the year 2050?','Would you trust a robot to make an important decision for you?','If your phone could give you life advice, what would it say?','What technology would you happily live without?','If you could build an app for kindness, how would it work?','Would you rather have a robot assistant or a time machine?','How might AI change the way we make friends?','If you could teach a robot one human quality, what would it be?','What should never be automated, and why?']],
+ ['Funny Questions','🎭',['If your life had a warning label, what would it say?','What would you do if you woke up invisible for one hour?','If your pet became your boss, what would your workday look like?','What is the funniest excuse for being late to a meeting?','If vegetables could complain, which one would complain the most?','What ridiculous talent would you like to become famous for?','If you had to wear a costume every Monday, what would you choose?','Imagine your refrigerator could talk. What would it say about you?','If you could replace your alarm clock with a celebrity voice, who would you choose?','What would happen if everyone had to sing instead of speaking for a day?']],
+ ['Deep Thoughts','💭',['What is one thing money cannot buy?','What does courage mean to you?','Is success more about achievement or peace of mind?','What small act can change someone’s day?','What would you tell your younger self about failure?','Is it more important to be understood or to understand others?','What makes an ordinary day extraordinary?','When is changing your mind a sign of strength?','What does a meaningful life look like to you?','What is one belief you have changed over time?']],
+ ['Mystery','🗝️',['If you received a letter from your future self, what would it say?','You find a key with no lock. What do you hope it opens?','A stranger gives you a map with one marked location. Would you follow it?','If you could ask the universe one question, what would it be?','You find a book that predicts tomorrow. Would you read it?','A mysterious gift arrives with no sender. What do you imagine is inside?','If you could recover one forgotten memory, what would you choose?','You have one minute to send a message to the entire world. What do you say?','If a mirror showed your greatest potential, what would you see?','What would you attempt if you knew you could not fail?']]];
+const TOTAL=W.reduce((a,w)=>a+w[2].length,0);
+let TH=[],rstT=0;
+try{const s=JSON.parse(localStorage.getItem(TTK)||'[]');if(Array.isArray(s))TH=s.filter(x=>x&&W[x.w]&&W[x.w][2][x.q]!==undefined)}catch(e){}
+const left=w=>W[w][2].map((_,i)=>i).filter(i=>!TH.some(h=>h.w===w&&h.q===i));
+function ttSave(){try{localStorage.setItem(TTK,JSON.stringify(TH))}catch(e){}}
+function ttRender(){
+  $('#tt-cats').innerHTML=W.map((w,i)=>{const n=left(i).length;return `<button type="button" data-w="${i}"${n?'':' disabled'}><span class="em" aria-hidden="true">${w[1]}</span><span class="lb">${esc(w[0])}<small>${n} questions left</small></span></button>`}).join('');
+  $('#tt-count').textContent=TH.length+' / '+TOTAL+' questions revealed';
+  $('#tt-bar').style.width=(TH.length/TOTAL*100)+'%';
+  $('#tt-rand').disabled=TH.length>=TOTAL;
+  $('#tt-sum').textContent='Session history ('+TH.length+')';
+  $('#tt-hist').innerHTML=TH.map(h=>`<li><b>${esc(h.name||'Guest')}</b> · ${esc(W[h.w][0])}: ${esc(W[h.w][2][h.q])}</li>`).join('');
+}
+function ttShow(h,anim){
+  $('#tt-tag').textContent=W[h.w][1]+' '+W[h.w][0];
+  const q=$('#tt-q');q.textContent=W[h.w][2][h.q];q.classList.remove('idle');
+  $('#tt-who').innerHTML=h.name?'Your turn, <b>'+esc(h.name)+'</b>!':'Your turn to speak!';
+  const p=$('#tt-panel');p.classList.remove('reveal');if(anim){void p.offsetWidth;p.classList.add('reveal')}
+}
+function ttDraw(pool){if(!pool.length)return;const h=pool[Math.floor(Math.random()*pool.length)];h.name=$('#tt-name').value.trim();TH.push(h);ttSave();ttRender();ttShow(h,true)}
+function ttClear(){$('#tt-name').value='';$('#tt-tag').textContent='Your adventure awaits';const q=$('#tt-q');q.textContent='Choose a world to reveal your challenge.';q.classList.add('idle');$('#tt-who').textContent=''}
+$('#tt-cats').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){const w=+b.dataset.w;ttDraw(left(w).map(q=>({w,q})))}});
+$('#tt-rand').addEventListener('click',()=>ttDraw(W.flatMap((_,w)=>left(w).map(q=>({w,q})))));
+$('#tt-next').addEventListener('click',()=>{ttClear();$('#tt-name').focus()});
+$('#tt-reset').addEventListener('click',e=>{const b=e.currentTarget;if(!rstT){b.textContent='Tap again to restore all 50';rstT=setTimeout(()=>{rstT=0;b.textContent='Reset'},3500);return}clearTimeout(rstT);rstT=0;b.textContent='Reset';TH=[];ttSave();ttClear();ttRender()});
+ttRender();if(TH.length)ttShow(TH[TH.length-1],false);
+}
+</script>
+</body>
+</html>

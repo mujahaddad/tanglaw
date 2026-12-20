@@ -30,6 +30,10 @@
  * the change within a few seconds. Write a nominee as
  * "Name · Role" to show the role under the name on the ballot.
  *
+ * Vote Counter page: counter.html on the voting site shows the live results
+ * and opens each ballot. It asks for a PIN: setup prints it in the Execution
+ * log. Run showPin() to see it again, or newPin() to change it.
+ *
  * If you change this code later, use Deploy > Manage deployments > Edit >
  * Version: New version, so the /exec link stays the same.
  */
@@ -52,6 +56,7 @@ const STARTER = [
 function doGet(e) {
   return safely(() => {
     const p = (e && e.parameter) || {};
+    if (p.api === 'results') return results(p.pin);
     if (p.api !== 'ballot') return { ok: false, msg: 'Unknown request.' };
     const id = validId(p.id);
     const setup = readBallot();
@@ -64,6 +69,7 @@ function doPost(e) {
     let body;
     try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); }
     catch (err) { return { ok: false, msg: 'The vote could not be read. Tap Submit again.' }; }
+    if (body.api === 'phase') return setPhaseByPin(body.pin, body.value);
     if (body.api !== 'vote') return { ok: false, msg: 'Unknown request.' };
     const id = validId(body.id);
     if (!id) return { ok: false, msg: 'This phone’s ballot could not be identified. Reload the page and try again.' };
@@ -180,6 +186,62 @@ function sheet(name) {
   return sh;
 }
 
+/* ---------- Vote Counter page (counter.html), guarded by a PIN ---------- */
+
+// The PIN lives in Script Properties, never in this file. setup() makes one and
+// prints it in the Execution log; run showPin() to see it, newPin() to change it.
+function pinOk(pin) {
+  const cache = CacheService.getScriptCache();
+  const fails = +(cache.get('pinFails') || 0);
+  if (fails >= 20) return { ok: false, msg: 'Too many wrong PINs. Try again in 10 minutes.' };
+  const real = PropertiesService.getScriptProperties().getProperty('ADMIN_PIN');
+  if (real && String(pin || '') === real) return null;
+  cache.put('pinFails', String(fails + 1), 600);
+  return { ok: false, badPin: true, msg: 'Wrong PIN.' };
+}
+
+function results(pin) {
+  const bad = pinOk(pin);
+  if (bad) return bad;
+  const setup = readBallot();
+  const sh = sheet(VOTES), last = sh.getLastRow();
+  const rows = last > 1 ? sh.getRange(2, 2, last - 1, 3).getDisplayValues() : [];
+  const phones = {};
+  const cats = setup.categories.map(c => {
+    const counts = {}, voters = {};
+    c.nominees.forEach(n => counts[n] = 0);
+    for (const [id, cat, nominee] of rows) {
+      if (cat !== c.name || !id) continue;
+      counts[nominee] = (counts[nominee] || 0) + 1;
+      voters[id] = phones[id] = 1;
+    }
+    return { name: c.name, open: setup.open.some(o => o.name === c.name), votes: Object.keys(voters).length,
+      counts: Object.keys(counts).map(n => ({ nominee: n, votes: counts[n] })).sort((a, b) => b.votes - a.votes) };
+  });
+  return { ok: true, phase: setup.phase, current: String(sheet(BALLOT).getRange('B1').getDisplayValue()),
+    options: [NONE].concat(setup.categories.map(c => c.name), [END]), categories: cats, phones: Object.keys(phones).length };
+}
+
+function setPhaseByPin(pin, value) {
+  const bad = pinOk(pin);
+  if (bad) return bad;
+  const names = readBallot().categories.map(c => c.name);
+  if ([NONE, END].concat(names).indexOf(String(value)) < 0) return { ok: false, msg: 'Unknown choice.' };
+  sheet(BALLOT).getRange('B1').setValue(String(value));
+  SpreadsheetApp.flush();
+  return results(pin);
+}
+
+function showPin() {
+  console.log('Vote Counter PIN: ' + PropertiesService.getScriptProperties().getProperty('ADMIN_PIN'));
+}
+
+function newPin() {
+  const pin = String(Math.floor(100000 + Math.random() * 900000));
+  PropertiesService.getScriptProperties().setProperty('ADMIN_PIN', pin);
+  console.log('New Vote Counter PIN: ' + pin);
+}
+
 /* ---------- Sheet menu (only in a Sheet the script was made from) ---------- */
 
 function onOpen() {
@@ -280,6 +342,7 @@ function setup() {
   try { onOpen(); ss.setActiveSheet(b); } catch (e) { /* not opened from the Sheet */ }
   toast('Tabs are ready.');
   console.log('Voting Sheet: ' + ss.getUrl());
+  if (!PropertiesService.getScriptProperties().getProperty('ADMIN_PIN')) newPin(); else showPin();
 }
 
 function readBallotNames(b) {
