@@ -12,36 +12,37 @@
  *     If you made the script at script.google.com instead of from a Sheet,
  *     setup makes a Sheet called "Tanglaw voting · The Vibe Coders" in your
  *     Drive and prints its link in the Execution log. Use that Sheet.
- *     (The Voting menu only appears in a Sheet the script was made from;
- *     use the dropdown in Ballot!B1 instead.)
+ *     Running setup again is safe: it keeps your categories and votes.
  *  4. Click Deploy > New deployment > Select type: Web app.
  *       Execute as: Me
  *       Who has access: Anyone
  *     Click Deploy and copy the Web app link (it ends in /exec).
  *  5. Paste that link into API_URL at the top of the script in index.html.
  *
- * During the meeting, use the "Voting" menu in the Sheet (reload the Sheet
- * if you don't see it) or the dropdown in Ballot!B1:
- *   Not open yet -> phones show "Voting opens later tonight"
- *   Open         -> phones show the ballot
- *   Closed       -> phones show "Voting is closed"
+ * During the meeting, voting goes one segment at a time. Use the dropdown
+ * in Ballot!B1:
+ *   No vote open        -> phones wait for the next vote
+ *   (a category's name) -> phones show the ballot for that category only
+ *   All voting closed   -> phones show "Voting is closed"
+ * Opening the next category closes the one before it. Votes already cast
+ * in earlier categories are kept.
  * Add or remove nominees in the Ballot tab at any time; open phones pick up
- * the change within about 15 seconds. Write a nominee as
+ * the change within a few seconds. Write a nominee as
  * "Name · Role" to show the role under the name on the ballot.
  *
  * If you change this code later, use Deploy > Manage deployments > Edit >
  * Version: New version, so the /exec link stays the same.
  */
 
-const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results';
-const PHASES = ['Not open yet', 'Open', 'Closed'];
+const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists';
+const NONE = 'No vote open', END = 'All voting closed';
 const FIRST_CATEGORY_ROW = 4;
 const ID_RE = /^[a-z0-9-]{8,40}$/i;
 
 const STARTER = [
+  ['Best Table Topics Speaker'],
   ['Best Speaker', 'TM Andrija · Speaker 1', 'DTM² Saleh Ba-khutma · Speaker 2'],
   ['Best Evaluator', 'TM Hala Hfaiedh · Evaluator, Speaker 1', 'TM Riyadh Alsayed · Evaluator, Speaker 2'],
-  ['Best Table Topics Speaker'],
   ['Best Role Player', 'Sultan Anwar · General Evaluator', 'Shahad Almutairi · Timer',
     'Bashaier Awal · Ah-Counter', 'Amani Algahmdi · Table Topics Master'],
 ];
@@ -53,7 +54,8 @@ function doGet(e) {
     const p = (e && e.parameter) || {};
     if (p.api !== 'ballot') return { ok: false, msg: 'Unknown request.' };
     const id = validId(p.id);
-    return { ok: true, state: state(id) };
+    const setup = readBallot();
+    return { ok: true, state: { phase: setup.phase, categories: setup.open, mine: id ? readMine(id) : null } };
   });
 }
 
@@ -70,33 +72,37 @@ function doPost(e) {
     lock.waitLock(15000);
     try {
       const setup = readBallot();
-      if (setup.phase !== 'open') {
-        return { ok: false, closed: setup.phase === 'closed', msg: 'Voting is not open right now.' };
-      }
+      if (setup.phase === 'closed') return { ok: false, closed: true, msg: 'Voting is closed.' };
+      if (setup.phase !== 'open') return { ok: false, changed: true, msg: 'That vote has closed. The next one appears here when it opens.' };
+
       const picks = body.picks && typeof body.picks === 'object' ? body.picks : {};
       const rows = [], now = new Date();
-      for (const c of setup.categories) {
+      for (const c of setup.open) {
         const pick = picks[c.name];
         if (pick == null || pick === '') continue;
         if (c.nominees.indexOf(String(pick)) < 0) {
-          return { ok: false, msg: 'The names in “' + c.name + '” just changed. Check your choice and tap Submit again.' };
+          return { ok: false, changed: true, msg: 'The names in “' + c.name + '” just changed. Check your choice and tap Submit again.' };
         }
         rows.push([now, id, c.name, String(pick)]);
       }
-      if (!rows.length) return { ok: false, msg: 'Pick at least one person, then tap Submit.' };
+      if (!rows.length) {
+        return { ok: false, changed: true, msg: 'The vote now open is “' + setup.open.map(c => c.name).join('”, “') + '”. Make your pick and tap Submit.' };
+      }
 
-      // One ballot per phone: replace any earlier vote from this phone.
+      // One vote per phone per category: replace this phone's earlier vote in
+      // these categories, keep its votes in other categories.
+      const cats = rows.map(r => r[2]);
       const sh = sheet(VOTES);
       const last = sh.getLastRow();
-      const kept = last > 1 ? sh.getRange(2, 1, last - 1, 4).getValues().filter(r => r[1] !== id) : [];
+      const kept = last > 1
+        ? sh.getRange(2, 1, last - 1, 4).getValues().filter(r => !(r[1] === id && cats.indexOf(r[2]) >= 0))
+        : [];
       const all = kept.concat(rows);
       if (last > 1) sh.getRange(2, 1, last - 1, 4).clearContent();
       sh.getRange(2, 1, all.length, 4).setValues(all);
       SpreadsheetApp.flush();
 
-      const mine = {};
-      for (const r of rows) mine[r[2]] = r[3];
-      return { ok: true, mine };
+      return { ok: true, mine: readMine(id) };
     } finally {
       lock.releaseLock();
     }
@@ -115,18 +121,10 @@ function validId(id) {
   return ID_RE.test(id) ? id : null;
 }
 
-function state(id) {
-  const setup = readBallot();
-  return { phase: setup.phase, categories: setup.categories, mine: id ? readMine(id) : null };
-}
-
 /* ---------- reading the sheet ---------- */
 
 function readBallot() {
   const sh = sheet(BALLOT);
-  const word = String(sh.getRange('B1').getValue()).trim().toLowerCase();
-  const phase = word === 'open' ? 'open' : word === 'closed' ? 'closed' : 'before';
-
   const lastRow = sh.getLastRow(), lastCol = Math.max(sh.getLastColumn(), 2);
   const categories = [];
   if (lastRow >= FIRST_CATEGORY_ROW) {
@@ -142,7 +140,11 @@ function readBallot() {
       categories.push({ name, nominees });
     }
   }
-  return { phase, categories };
+
+  const word = String(sh.getRange('B1').getDisplayValue()).trim().toLowerCase();
+  if (word === END.toLowerCase() || word === 'closed') return { phase: 'closed', categories, open: [] };
+  const open = categories.filter(c => c.name.toLowerCase() === word);
+  return { phase: open.length ? 'open' : 'before', categories, open };
 }
 
 function readMine(id) {
@@ -153,9 +155,9 @@ function readMine(id) {
   const mine = {};
   for (const cell of found) {
     const [cat, nominee] = sh.getRange(cell.getRow(), 3, 1, 2).getDisplayValues()[0];
-    mine[cat] = nominee;
+    if (cat) mine[cat] = nominee;
   }
-  return mine;
+  return Object.keys(mine).length ? mine : null;
 }
 
 // The Sheet this script uses: the one it is attached to (made from
@@ -178,26 +180,24 @@ function sheet(name) {
   return sh;
 }
 
-/* ---------- Sheet menu ---------- */
+/* ---------- Sheet menu (only in a Sheet the script was made from) ---------- */
 
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Voting')
-    .addItem('Open voting', 'openVoting')
-    .addItem('Close voting', 'closeVoting')
-    .addItem('Set back to "Not open yet"', 'resetPhase')
+    .addItem('No vote open (between segments)', 'pauseVoting')
+    .addItem('Close all voting', 'closeVoting')
     .addSeparator()
     .addItem('Clear all votes…', 'clearVotes')
-    .addItem('Set up tabs (first time only)', 'setup')
+    .addItem('Set up tabs', 'setup')
     .addToUi();
 }
 
-function openVoting() { setPhase('Open'); }
-function closeVoting() { setPhase('Closed'); }
-function resetPhase() { setPhase('Not open yet'); }
+function pauseVoting() { setPhase(NONE); }
+function closeVoting() { setPhase(END); }
 
 function setPhase(word) {
   sheet(BALLOT).getRange('B1').setValue(word);
-  toast('Voting is now: ' + word);
+  toast('Now: ' + word);
 }
 
 function clearVotes() {
@@ -213,7 +213,7 @@ function clearVotes() {
   toast('All votes cleared.');
 }
 
-/* ---------- first-time set-up ---------- */
+/* ---------- set-up (safe to run again) ---------- */
 
 function setup() {
   let ss = SpreadsheetApp.getActive();
@@ -229,21 +229,32 @@ function setup() {
   if (!b) {
     b = ss.getSheets().length === 1 && ss.getSheets()[0].getLastRow() === 0
       ? ss.getSheets()[0].setName(BALLOT) : ss.insertSheet(BALLOT);
-    b.getRange('A1:B1').setValues([['Voting', 'Not open yet']]);
-    b.getRange('A2').setValue('Choose Open or Closed in B1, or use the Voting menu. Write nominees as "Name · Role".');
     b.getRange('A3:B3').setValues([['Category', 'Nominees (one per cell, to the right) →']]);
     STARTER.forEach((row, i) => b.getRange(FIRST_CATEGORY_ROW + i, 1, 1, row.length).setValues([row]));
-    b.getRange('A1').setFontWeight('bold');
-    b.getRange('B1').setFontWeight('bold').setBackground('#F2DF74');
-    b.getRange('A2').setFontStyle('italic').setFontColor('#495156');
     b.getRange('A3:H3').setFontWeight('bold').setBackground('#004165').setFontColor('#ffffff');
     b.getRange('A4:A20').setFontWeight('bold');
     b.setFrozenRows(3);
     b.setColumnWidth(1, 220);
     for (let c = 2; c <= 8; c++) b.setColumnWidth(c, 230);
   }
+  b.getRange('A1').setValue('Vote now open').setFontWeight('bold');
+  b.getRange('A2').setValue('Voting goes one segment at a time: pick a category in B1 to open it (this closes the one before). ' +
+    'Pick "' + NONE + '" between segments and "' + END + '" at the end. Write nominees as "Name · Role".')
+    .setFontStyle('italic').setFontColor('#495156');
+  b.getRange('B1').setFontWeight('bold').setBackground('#F2DF74');
+
+  // The B1 dropdown: "No vote open", every category, "All voting closed".
+  // It lives on a hidden tab so it follows the categories as they change.
+  let l = ss.getSheetByName(LISTS);
+  if (!l) l = ss.insertSheet(LISTS);
+  l.getRange('A1').setFormula('={"' + NONE + '"; IFERROR(FILTER(' + BALLOT + '!A' + FIRST_CATEGORY_ROW + ':A, ' +
+    BALLOT + '!A' + FIRST_CATEGORY_ROW + ':A<>""), "' + NONE + '"); "' + END + '"}');
+  l.hideSheet();
+  const current = String(b.getRange('B1').getDisplayValue()).trim();
+  const names = readBallotNames(b);
+  if ([NONE, END].concat(names).indexOf(current) < 0) b.getRange('B1').setValue(NONE);
   b.getRange('B1').setDataValidation(
-    SpreadsheetApp.newDataValidation().requireValueInList(PHASES, true).setAllowInvalid(false).build());
+    SpreadsheetApp.newDataValidation().requireValueInRange(l.getRange('A1:A60'), true).setAllowInvalid(false).build());
 
   let v = ss.getSheetByName(VOTES);
   if (!v) {
@@ -257,7 +268,7 @@ function setup() {
   let r = ss.getSheetByName(RESULTS);
   if (!r) {
     r = ss.insertSheet(RESULTS);
-    r.getRange('A1:B1').setValues([['Ballots cast', '=COUNTUNIQUE(Votes!B2:B)']]).setFontWeight('bold');
+    r.getRange('A1:B1').setValues([['Phones that voted', '=COUNTUNIQUE(Votes!B2:B)']]).setFontWeight('bold');
     r.getRange('A3').setFormula(
       '=IFERROR(QUERY(Votes!C2:D, "select C, D, count(C) where C is not null group by C, D order by C, count(C) desc label C \'Category\', D \'Nominee\', count(C) \'Votes\'", 0), "No votes yet")');
     r.getRange('A3:C3').setFontWeight('bold');
@@ -265,6 +276,13 @@ function setup() {
   }
 
   try { onOpen(); ss.setActiveSheet(b); } catch (e) { /* not opened from the Sheet */ }
-  toast('Tabs are ready. Next: Deploy > New deployment > Web app.');
+  toast('Tabs are ready.');
   console.log('Voting Sheet: ' + ss.getUrl());
+}
+
+function readBallotNames(b) {
+  const last = b.getLastRow();
+  if (last < FIRST_CATEGORY_ROW) return [];
+  return b.getRange(FIRST_CATEGORY_ROW, 1, last - FIRST_CATEGORY_ROW + 1, 1).getDisplayValues()
+    .map(r => String(r[0]).trim()).filter(Boolean);
 }
