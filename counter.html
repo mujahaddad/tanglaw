@@ -51,7 +51,17 @@ h2{margin:0 0 10px;font-weight:800;font-size:20px;color:var(--blue)}
 .bar{height:12px;border-radius:6px;background:#e9eff2;overflow:hidden;margin-top:4px}
 .bar i{display:block;height:100%;background:var(--gray);border-radius:6px;transition:width .4s}
 .row.lead .bar i{background:var(--blue)}
-.none{margin:0;color:var(--sub)}
+.none{margin:0 0 10px;color:var(--sub)}
+.row .top .x{flex:none;display:flex;align-items:center;gap:10px}
+.rm{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--sub);font:600 13px 'Source Sans 3',sans-serif;cursor:pointer}
+.rm.arm{border-color:var(--maroon);background:var(--maroon);color:#fff}
+.add{display:flex;gap:8px;margin-top:12px}
+.add input{flex:1;font:17px 'Source Sans 3',sans-serif;letter-spacing:0;min-height:48px}
+.add button{min-height:48px;padding:0 16px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 15px Montserrat,sans-serif;cursor:pointer}
+.cmsg{min-height:1.2em;margin:6px 0 0;font-size:15px;font-weight:600;color:var(--maroon)}
+.danger{width:100%;min-height:52px;border:2px solid var(--maroon);border-radius:12px;background:#fff;color:var(--maroon);font:700 16px Montserrat,sans-serif;cursor:pointer}
+.danger.arm{background:var(--maroon);color:#fff}
+.hint{margin:0 0 12px;color:var(--sub);font-size:15px}
 form{display:grid;gap:10px}
 label{font-weight:600}
 input{font:22px Montserrat,sans-serif;letter-spacing:.2em;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;width:100%}
@@ -95,6 +105,13 @@ input{font:22px Montserrat,sans-serif;letter-spacing:.2em;min-height:52px;paddin
 
     <div id="cats"></div>
 
+    <section class="card">
+      <h2>Test run</h2>
+      <p class="hint">Deletes every vote, so phones can vote again. Use it after a practice run, not during the meeting.</p>
+      <button type="button" class="danger" id="clr">Clear all votes</button>
+      <p class="msg" id="clrmsg" role="status"></p>
+    </section>
+
     <div class="foot"><span id="upd" aria-live="polite"></span><button class="link" id="out" type="button">Forget the PIN on this phone</button></div>
   </div>
 </main>
@@ -107,7 +124,8 @@ const NONE = 'No vote open', END = 'All voting closed';
 const $ = s => document.querySelector(s);
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nm = n => String(n).split(' · ')[0];
-let pin = '', R = null, timer = null, busy = false;
+let pin = '', R = null, timer = null, busy = false, armed = '', armT = 0;
+const drafts = {}, cmsg = {};
 try { pin = localStorage.getItem(KEY) || ''; } catch (e) {}
 
 async function get() {
@@ -115,9 +133,13 @@ async function get() {
   return r.json();
 }
 async function post(value) {
-  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ api: 'phase', pin, value }) });
+  return send({ api: 'phase', value });
+}
+async function send(body) {
+  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...body, pin }) });
   return r.json();
 }
+function arm(key) { armed = key; clearTimeout(armT); armT = setTimeout(() => { armed = ''; draw(); }, 4000); }
 function later() { clearTimeout(timer); timer = setTimeout(load, document.hidden ? 15000 : 5000); }
 
 async function load() {
@@ -149,14 +171,22 @@ function draw() {
     const who = !tie.length ? 'No votes yet' : tie.map(x => nm(x.nominee)).join(' and ');
     return `<li><span>${esc(c.name)}</span>${tie.length > 1 ? '<em>Tie</em>' : '<em></em>'}<b>${esc(who)}</b></li>`;
   }).join('');
-  $('#cats').innerHTML = R.categories.map(c => {
+  const f = document.activeElement, fc = f && f.dataset && f.dataset.c, pos = f && f.selectionStart;
+  $('#cats').innerHTML = R.categories.map((c, ci) => {
     const max = Math.max(1, ...c.counts.map(x => x.votes)), top = c.counts[0] ? c.counts[0].votes : 0;
     const rows = c.counts.length ? c.counts.map(x => {
-      const [n, role] = String(x.nominee).split(' · ');
-      return `<div class="row${x.votes && x.votes === top ? ' lead' : ''}"><div class="top"><span>${esc(n)} ${role ? `<small>${esc(role)}</small>` : ''}</span><span>${x.votes}</span></div><div class="bar"><i style="width:${Math.round(x.votes / max * 100)}%"></i></div></div>`;
-    }).join('') : '<p class="none">No nominees yet. Add them in the Ballot tab of the Sheet.</p>';
-    return `<section class="card cat"><h3>${esc(c.name)}${c.open ? '<span class="tag">Open now</span>' : ''}<span class="cnt">${c.votes} ${c.votes === 1 ? 'phone' : 'phones'} voted</span></h3>${rows}</section>`;
+      const [n, role] = String(x.nominee).split(' · '), key = 'rm|' + c.name + '|' + x.nominee;
+      return `<div class="row${x.votes && x.votes === top ? ' lead' : ''}"><div class="top"><span>${esc(n)} ${role ? `<small>${esc(role)}</small>` : ''}</span><span class="x">${x.votes}<button type="button" class="rm${armed === key ? ' arm' : ''}" data-rm="${esc(x.nominee)}" data-cat="${esc(c.name)}"${busy ? ' disabled' : ''}>${armed === key ? 'Tap to remove' : 'Remove'}</button></span></div><div class="bar"><i style="width:${Math.round(x.votes / max * 100)}%"></i></div></div>`;
+    }).join('') : '<p class="none">No names on this ballot yet.</p>';
+    const ph = /table topics/i.test(c.name) ? 'Add a Table Topics speaker' : 'Add a name';
+    return `<section class="card cat"><h3>${esc(c.name)}${c.open ? '<span class="tag">Open now</span>' : ''}<span class="cnt">${c.votes} ${c.votes === 1 ? 'phone' : 'phones'} voted</span></h3>${rows}
+      <form class="add" data-cat="${esc(c.name)}"><input data-c="${ci}" maxlength="80" autocomplete="off" placeholder="${ph}" aria-label="${ph} to ${esc(c.name)}" value="${esc(drafts[c.name] || '')}"><button${busy ? ' disabled' : ''}>Add</button></form>
+      <p class="cmsg" role="status">${esc(cmsg[c.name] || '')}</p></section>`;
   }).join('');
+  if (fc != null) { const i = $(`#cats input[data-c="${fc}"]`); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (e) {} } }
+  $('#clr').className = 'danger' + (armed === 'clear' ? ' arm' : '');
+  $('#clr').textContent = armed === 'clear' ? 'Tap again to delete every vote' : 'Clear all votes';
+  $('#clr').disabled = busy;
 }
 
 $('#opts').addEventListener('click', async e => {
@@ -168,6 +198,37 @@ $('#opts').addEventListener('click', async e => {
     else $('#omsg').textContent = r.msg || 'That did not work. Try again.';
   } catch (err) { $('#omsg').textContent = 'No connection. Try again.'; }
   busy = false; draw(); later();
+});
+
+async function act(body, cat, done) {
+  busy = true; armed = ''; if (cat) cmsg[cat] = 'Saving…'; draw();
+  let msg = '';
+  try {
+    const r = await send(body);
+    if (r.ok) { R = r; if (done) done(); }
+    else msg = r.msg || 'That did not work. Try again.';
+  } catch (err) { msg = 'No connection. Try again.'; }
+  busy = false; if (cat) cmsg[cat] = msg; draw(); later();
+  return msg;
+}
+$('#cats').addEventListener('input', e => { const f = e.target.closest('form.add'); if (f) drafts[f.dataset.cat] = e.target.value; });
+$('#cats').addEventListener('submit', e => {
+  e.preventDefault(); const f = e.target.closest('form.add'); if (!f || busy) return;
+  const cat = f.dataset.cat, name = (drafts[cat] || '').trim(); if (!name) return;
+  act({ api: 'nominee', category: cat, name }, cat, () => { drafts[cat] = ''; });
+});
+$('#cats').addEventListener('click', e => {
+  const b = e.target.closest('[data-rm]'); if (!b || busy) return;
+  const key = 'rm|' + b.dataset.cat + '|' + b.dataset.rm;
+  if (armed !== key) { arm(key); draw(); return; }
+  act({ api: 'nominee', category: b.dataset.cat, name: b.dataset.rm, remove: true }, b.dataset.cat);
+});
+$('#clr').addEventListener('click', async () => {
+  if (busy) return;
+  if (armed !== 'clear') { arm('clear'); draw(); return; }
+  $('#clrmsg').textContent = 'Clearing…';
+  const m = await act({ api: 'clear' });
+  $('#clrmsg').textContent = m || 'All votes cleared.';
 });
 
 $('#pf').addEventListener('submit', e => {

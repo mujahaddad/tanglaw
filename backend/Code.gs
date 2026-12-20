@@ -70,6 +70,8 @@ function doPost(e) {
     try { body = JSON.parse((e && e.postData && e.postData.contents) || '{}'); }
     catch (err) { return { ok: false, msg: 'The vote could not be read. Tap Submit again.' }; }
     if (body.api === 'phase') return setPhaseByPin(body.pin, body.value);
+    if (body.api === 'nominee') return nomineeByPin(body.pin, body.category, body.name, body.remove === true);
+    if (body.api === 'clear') return clearByPin(body.pin);
     if (body.api !== 'vote') return { ok: false, msg: 'Unknown request.' };
     const id = validId(body.id);
     if (!id) return { ok: false, msg: 'This phone’s ballot could not be identified. Reload the page and try again.' };
@@ -229,6 +231,51 @@ function setPhaseByPin(pin, value) {
   if ([NONE, END].concat(names).indexOf(String(value)) < 0) return { ok: false, msg: 'Unknown choice.' };
   sheet(BALLOT).getRange('B1').setValue(String(value));
   SpreadsheetApp.flush();
+  return results(pin);
+}
+
+// Add a name to a category (or remove one), from the Vote Counter page.
+function nomineeByPin(pin, category, name, remove) {
+  const bad = pinOk(pin);
+  if (bad) return bad;
+  name = String(name || '').replace(/\s+/g, ' ').trim();
+  if (!name || name.length > 80) return { ok: false, msg: 'Type a name first (up to 80 letters).' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sh = sheet(BALLOT), last = sh.getLastRow();
+    if (last < FIRST_CATEGORY_ROW) return { ok: false, msg: 'Unknown category.' };
+    const cats = sh.getRange(FIRST_CATEGORY_ROW, 1, last - FIRST_CATEGORY_ROW + 1, 1).getDisplayValues().map(x => String(x[0]).trim());
+    const i = cats.indexOf(String(category || ''));
+    if (i < 0) return { ok: false, msg: 'Unknown category.' };
+    const row = FIRST_CATEGORY_ROW + i, width = Math.max(sh.getLastColumn(), 2);
+    const names = sh.getRange(row, 2, 1, width - 1).getDisplayValues()[0].map(x => String(x).trim()).filter(Boolean);
+    const at = names.findIndex(n => n.toLowerCase() === name.toLowerCase());
+    if (remove) {
+      if (at < 0) return { ok: false, msg: 'That name is not on the ballot.' };
+      names.splice(at, 1);
+    } else {
+      if (at >= 0) return { ok: false, msg: name + ' is already on the ballot.' };
+      names.push(name);
+    }
+    sh.getRange(row, 2, 1, width - 1).clearContent();
+    if (names.length) sh.getRange(row, 2, 1, names.length).setValues([names]);
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return results(pin);
+}
+
+// Delete every vote, from the Vote Counter page (for test runs).
+function clearByPin(pin) {
+  const bad = pinOk(pin);
+  if (bad) return bad;
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sh = sheet(VOTES), last = sh.getLastRow();
+    if (last > 1) sh.getRange(2, 1, last - 1, 4).clearContent();
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
   return results(pin);
 }
 
