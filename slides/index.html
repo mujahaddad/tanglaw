@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Vibe Coders meeting</title>
-<meta name="claude:search" content="A slide presenter for a Toastmasters club meeting themed The Vibe Coders. The Toastmaster of the Evening opens with the theme, explains vibe coding, then introduces each role player and speaker, one slide each, with the vibe-coding comparison for every role, a Table Topics prompt picker called The Mystery of Words with five categories of questions, a private script panel and a panel to reorder the slides. Styled in Toastmasters brand colours, Loyal Blue, True Maroon, Cool Gray and Happy Yellow, with the Toastmasters logo beside the club name and flat illustrations of a microphone, timing light, ballot box and lectern. A voting slide shows a QR code that opens the club's online ballot, and an awards slide reveals each winner in turn. Also known as a TME deck, role player introductions or meeting opener.">
+<meta name="claude:search" content="A slide presenter for a Toastmasters club meeting themed The Vibe Coders, following the meeting agenda from the Toastmaster of the Evening's entrance to the closing: a slide for every role player as they come on stage, with agenda times and green, yellow and red timing signals, plus Timer's reports, voting slides with a QR code, a Table Topics prompt picker, a full-screen group photo backdrop, a break countdown and an awards reveal. Styled in Toastmasters blue, maroon, gray and yellow with flat illustrations. Also known as a TME deck or meeting run-of-show.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -77,7 +77,7 @@ mark{background:linear-gradient(transparent 58%,var(--yellow) 58%);color:inherit
 .sigs div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:calc(var(--u)*.6);border-bottom:1px solid rgba(255,255,255,.18)}
 .sigs dt{font:700 max(14px,calc(var(--u)*1.6)) Montserrat,sans-serif;color:#fff}
 .sigs dd{margin:0;display:flex;gap:6px}
-.sigs i{display:grid;place-items:center;min-width:2.5em;height:1.9em;padding:0 .4em;border-radius:.5em;font:700 max(13px,calc(var(--u)*1.45)) Montserrat,sans-serif;font-style:normal;color:#fff}
+.sigs i{display:grid;place-items:center;width:3.4em;height:1.9em;padding:0;border-radius:.5em;font:700 max(13px,calc(var(--u)*1.45)) Montserrat,sans-serif;font-style:normal;color:#fff}
 .sigs .g{background:#1f9d55}.sigs .y{background:#f5c400;color:#3a2d00}.sigs .r{background:#c8102e}
 .qt::before{content:"“"}.qt::after{content:"”"}
 .wod{margin-top:calc(var(--u)*2);padding:calc(var(--u)*1.3) calc(var(--u)*2.2);background:var(--blue);color:#fff;border-radius:calc(var(--u)*1.2);max-width:36em}
@@ -121,10 +121,10 @@ ol.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
 .blue .at,.art .at{color:#b9cbd6}
 .sig{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:calc(var(--u)*1.6) 0 0}
 .sig b{margin-right:6px;font:700 max(13px,calc(var(--u)*1.4)) Montserrat,sans-serif;color:#5d666b;text-transform:uppercase;letter-spacing:.04em}
-.sig i{display:grid;place-items:center;min-width:3.1em;height:2em;padding:0 .5em;border-radius:.5em;font:700 max(14px,calc(var(--u)*1.6)) Montserrat,sans-serif;font-style:normal;color:#fff}
+.sig i{display:grid;place-items:center;width:3.6em;height:2em;padding:0;border-radius:.5em;font:700 max(14px,calc(var(--u)*1.6)) Montserrat,sans-serif;font-style:normal;color:#fff}
 .sig .g{background:#1f9d55}.sig .y{background:#f5c400;color:#3a2d00}.sig .r{background:#c8102e}
 .trows{list-style:none;margin:0 0 1em;padding:0;display:grid;gap:calc(var(--u)*1.2);max-width:40em}
-.trows li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding-bottom:calc(var(--u)*1);border-bottom:1px solid #e3e7e8;font:700 max(18px,calc(var(--u)*2.2))/1.2 Montserrat,sans-serif;color:var(--blue)}
+.trows li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding-bottom:calc(var(--u)*1);border-bottom:1px solid #e3e7e8;font:700 max(18px,calc(var(--u)*2.2))/1.2 Montserrat,sans-serif;color:var(--blue)}
 .trows .sig{margin:0}
 .prog{list-style:none;margin:calc(var(--u)*2) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.3) calc(var(--u)*5);max-width:calc(var(--u)*118)}
 .prog li{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);padding-bottom:calc(var(--u)*1.1);border-bottom:2px solid #e3e7e8}
@@ -134,6 +134,19 @@ ol.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
 .cd span{font:800 max(48px,calc(var(--u)*9))/1 Montserrat,sans-serif;color:var(--yellow);font-variant-numeric:tabular-nums}
 .cdb{min-height:48px;padding:0 20px;border:2px solid var(--yellow);border-radius:12px;background:transparent;color:var(--yellow);font:700 16px Montserrat,sans-serif;cursor:pointer}
 @media(max-width:760px),(max-aspect-ratio:1/1){.prog{grid-template-columns:minmax(0,1fr)}}
+.pbg{display:grid;place-items:center;text-align:center;overflow:hidden}
+.pbgart{position:absolute;inset:0;pointer-events:none}
+.pbgart svg{width:100%;height:100%;display:block}
+.pc{position:relative;padding:calc(var(--u)*4)}
+.plogo{display:block;margin:0 auto calc(var(--u)*1.8);width:max(80px,calc(var(--u)*10));height:auto}
+.pclub{margin:0;font:700 max(18px,calc(var(--u)*2.8)) Montserrat,sans-serif;color:var(--yellow)}
+.pbg h1{font-size:max(52px,calc(var(--u)*10.5));margin:.12em 0 .3em}
+.pmeta{margin:0;font-size:max(18px,calc(var(--u)*2.6));color:#d6e2e8}
+.bar{transition:opacity .3s}
+.clean .bar{opacity:0}.clean .bar:hover,.clean .bar:focus-within{opacity:1}
+.clean #notes{display:none!important}
+.wodrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:calc(var(--u)*1.2) calc(var(--u)*3);margin-top:calc(var(--u)*1.6)}
+.wodrow .wod{margin-top:0;flex:1 1 20em;max-width:27em}.wodrow .sig{margin:0}
 #notes{position:fixed;left:max(12px,2vw);right:max(12px,2vw);bottom:calc(max(12px,2vh) + 64px);max-height:36vh;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;padding:14px 20px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:4;font-size:19px;line-height:1.5}
 #notes .h{margin:0 0 6px;font:700 13px Montserrat,sans-serif;color:var(--maroon)}
 #notes p{margin:0 0 .55em;max-width:75ch}
@@ -353,13 +366,13 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="gram" data-empty="To be confirmed">TM Rania Kabli</h2>
     <p class="meta"><mark>Tonight's type checker</mark></p>
     <p class="vibe">In vibe coding, a type checker makes sure every value is the right type. Tonight, it checks every word.</p>
-    <p class="does">Introduces the Word of the Day and notes who uses it. Listens for great phrases and slips in language, and reports at the end.</p>
-    <div class="wod">
+    <p class="does">Introduces the Word of the Day, notes who uses it, and reports on our language at the end.</p>
+    <div class="wodrow"><div class="wod">
       <p class="k">Word of the Day</p>
       <p class="w tbc" data-f="wotd" data-empty="To be announced">To be announced</p>
       <p class="d" data-opt hidden><span data-f="wotdm"></span></p>
     </div>
-    <p class="sig"><b>Introduction</b><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p>
+    <p class="sig" aria-label="Introduction: 1:00, 1:30, 2:00"><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p></div>
   </div>
   <div class="nt" hidden>
     <p>Our type checker makes sure every word is the right type. Tonight's Grammarian is <b data-f="gram" data-empty="our Grammarian">TM Rania Kabli</b>, who also brings us the Word of the Day: <b data-f="wotd" data-empty="(to be announced)">(to be announced)</b>.</p>
@@ -585,26 +598,17 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
   </div>
 </section>
 
-<section class="slide blue" id="photo" aria-label="Photo">
-  <div class="pad cover">
-    <div>
-      <p class="kick">Photo <span class="at">8:50 PM</span></p>
-      <h2 class="big">Commit this moment</h2>
-      <p class="lead">Everyone to the front for tonight's group photo.</p>
-    </div>
-    <svg viewBox="0 0 400 400" aria-hidden="true">
-      <ellipse cx="200" cy="336" rx="150" ry="13" fill="#00304b"/>
-      <rect x="150" y="92" width="100" height="44" rx="12" fill="#A9B2B1"/>
-      <rect x="56" y="118" width="288" height="200" rx="28" fill="#e8eded"/>
-      <path d="M200 118 h116 a28 28 0 0 1 28 28 v144 a28 28 0 0 1 -28 28 h-116z" fill="#cfd6d5"/>
-      <circle cx="200" cy="218" r="74" fill="#004165"/><circle cx="200" cy="218" r="52" fill="#002b44"/>
-      <circle cx="182" cy="198" r="14" fill="#fff" opacity=".7"/>
-      <rect x="282" y="140" width="40" height="18" rx="6" fill="#F2DF74"/>
-    </svg>
+<section class="slide blue pbg" id="photo" aria-label="Group photo backdrop" data-clean>
+  <div class="pbgart" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><rect x="100" y="90" width="90" height="16" rx="8" fill="#F2DF74" opacity=".22"/><rect x="100" y="128" width="47" height="16" rx="8" fill="#A9B2B1" opacity=".22"/><rect x="163" y="128" width="51" height="16" rx="8" fill="#ffffff" opacity=".3"/><rect x="230" y="128" width="48" height="16" rx="8" fill="#A9B2B1" opacity=".22"/><rect x="70" y="188" width="55" height="16" rx="8" fill="#A9B2B1" opacity=".4"/><rect x="141" y="188" width="120" height="16" rx="8" fill="#F2DF74" opacity=".4"/><rect x="277" y="188" width="114" height="16" rx="8" fill="#ffffff" opacity=".22"/><rect x="70" y="226" width="149" height="16" rx="8" fill="#A9B2B1" opacity=".3"/><rect x="235" y="226" width="93" height="16" rx="8" fill="#A9B2B1" opacity=".4"/><rect x="344" y="226" width="55" height="16" rx="8" fill="#c98793" opacity=".4"/><rect x="70" y="264" width="113" height="16" rx="8" fill="#A9B2B1" opacity=".3"/><rect x="199" y="264" width="52" height="16" rx="8" fill="#F2DF74" opacity=".4"/><rect x="267" y="264" width="47" height="16" rx="8" fill="#A9B2B1" opacity=".3"/><rect x="100" y="324" width="114" height="16" rx="8" fill="#ffffff" opacity=".3"/><rect x="230" y="324" width="78" height="16" rx="8" fill="#A9B2B1" opacity=".22"/><rect x="70" y="362" width="78" height="16" rx="8" fill="#ffffff" opacity=".3"/><rect x="164" y="362" width="133" height="16" rx="8" fill="#ffffff" opacity=".3"/><rect x="313" y="362" width="117" height="16" rx="8" fill="#F2DF74" opacity=".22"/><rect x="70" y="422" width="59" height="16" rx="8" fill="#ffffff" opacity=".3"/><rect x="145" y="422" width="45" height="16" rx="8" fill="#F2DF74" opacity=".4"/><rect x="100" y="466" width="84" height="16" rx="8" fill="#ffffff" opacity=".4"/><rect x="200" y="466" width="142" height="16" rx="8" fill="#ffffff" opacity=".22"/><rect x="100" y="504" width="129" height="16" rx="8" fill="#F2DF74" opacity=".22"/><rect x="245" y="504" width="133" height="16" rx="8" fill="#c98793" opacity=".4"/><rect x="100" y="564" width="89" height="16" rx="8" fill="#c98793" opacity=".22"/><rect x="205" y="564" width="99" height="16" rx="8" fill="#c98793" opacity=".22"/><rect x="320" y="564" width="118" height="16" rx="8" fill="#F2DF74" opacity=".3"/><rect x="70" y="602" width="56" height="16" rx="8" fill="#A9B2B1" opacity=".3"/><rect x="142" y="602" width="90" height="16" rx="8" fill="#ffffff" opacity=".22"/><rect x="130" y="640" width="110" height="16" rx="8" fill="#c98793" opacity=".22"/><rect x="256" y="640" width="144" height="16" rx="8" fill="#ffffff" opacity=".4"/><rect x="130" y="684" width="127" height="16" rx="8" fill="#ffffff" opacity=".22"/><rect x="273" y="684" width="59" height="16" rx="8" fill="#F2DF74" opacity=".22"/><rect x="70" y="722" width="69" height="16" rx="8" fill="#F2DF74" opacity=".3"/><rect x="155" y="722" width="146" height="16" rx="8" fill="#A9B2B1" opacity=".3"/><rect x="317" y="722" width="76" height="16" rx="8" fill="#F2DF74" opacity=".22"/><rect x="100" y="782" width="112" height="16" rx="8" fill="#c98793" opacity=".22"/><rect x="228" y="782" width="128" height="16" rx="8" fill="#F2DF74" opacity=".3"/><rect x="1190" y="90" width="90" height="16" rx="8" fill="#F2DF74" opacity=".3"/><rect x="1296" y="90" width="121" height="16" rx="8" fill="#ffffff" opacity=".22"/><rect x="1130" y="128" width="96" height="16" rx="8" fill="#A9B2B1" opacity=".22"/><rect x="1130" y="172" width="40" height="16" rx="8" fill="#A9B2B1" opacity=".4"/><rect x="1160" y="210" width="43" height="16" rx="8" fill="#F2DF74" opacity=".22"/><rect x="1219" y="210" width="118" height="16" rx="8" fill="#ffffff" opacity=".22"/><rect x="1353" y="210" width="121" height="16" rx="8" fill="#c98793" opacity=".3"/><rect x="1190" y="254" width="54" height="16" rx="8" fill="#ffffff" opacity=".3"/><rect x="1190" y="314" width="50" height="16" rx="8" fill="#A9B2B1" opacity=".22"/><rect x="1256" y="314" width="135" height="16" rx="8" fill="#c98793" opacity=".4"/><rect x="1190" y="358" width="60" height="16" rx="8" fill="#F2DF74" opacity=".22"/><rect x="1266" y="358" width="107" height="16" rx="8" fill="#c98793" opacity=".22"/><rect x="1389" y="358" width="128" height="16" rx="8" fill="#F2DF74" opacity=".4"/><rect x="1130" y="402" width="148" height="16" rx="8" fill="#c98793" opacity=".4"/><rect x="1294" y="402" width="86" height="16" rx="8" fill="#A9B2B1" opacity=".3"/><rect x="1160" y="440" width="68" height="16" rx="8" fill="#A9B2B1" opacity=".22"/><rect x="1244" y="440" width="144" height="16" rx="8" fill="#ffffff" opacity=".4"/><rect x="1130" y="478" width="103" height="16" rx="8" fill="#c98793" opacity=".4"/><rect x="1249" y="478" width="43" height="16" rx="8" fill="#F2DF74" opacity=".3"/><rect x="1308" y="478" width="100" height="16" rx="8" fill="#c98793" opacity=".22"/><rect x="1190" y="522" width="84" height="16" rx="8" fill="#c98793" opacity=".22"/><rect x="1290" y="522" width="68" height="16" rx="8" fill="#F2DF74" opacity=".22"/><rect x="1374" y="522" width="100" height="16" rx="8" fill="#A9B2B1" opacity=".3"/><rect x="1190" y="560" width="118" height="16" rx="8" fill="#F2DF74" opacity=".3"/><rect x="1324" y="560" width="123" height="16" rx="8" fill="#c98793" opacity=".4"/><rect x="1463" y="560" width="50" height="16" rx="8" fill="#F2DF74" opacity=".3"/><rect x="1190" y="598" width="95" height="16" rx="8" fill="#c98793" opacity=".22"/><rect x="1190" y="658" width="135" height="16" rx="8" fill="#F2DF74" opacity=".4"/><rect x="1341" y="658" width="60" height="16" rx="8" fill="#A9B2B1" opacity=".22"/><rect x="1130" y="696" width="99" height="16" rx="8" fill="#A9B2B1" opacity=".4"/><rect x="1245" y="696" width="145" height="16" rx="8" fill="#ffffff" opacity=".4"/><rect x="1406" y="696" width="84" height="16" rx="8" fill="#A9B2B1" opacity=".4"/><rect x="1130" y="734" width="142" height="16" rx="8" fill="#F2DF74" opacity=".4"/><rect x="1190" y="772" width="145" height="16" rx="8" fill="#A9B2B1" opacity=".22"/><rect x="1130" y="816" width="104" height="16" rx="8" fill="#A9B2B1" opacity=".4"/><rect x="1250" y="816" width="81" height="16" rx="8" fill="#c98793" opacity=".4"/><text x="250" y="860" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="120" fill="#F2DF74" opacity=".12">&lt;/&gt;</text><text x="1360" y="140" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="120" fill="#ffffff" opacity=".1">{ }</text></svg></div>
+  <div class="pc">
+    <img src="brand/tm-logo-white.svg" alt="Toastmasters International" class="plogo">
+    <p class="pclub">Tanglaw Toastmasters Club</p>
+    <h1>The Vibe Coders<span class="cur" aria-hidden="true"></span></h1>
+    <p class="pmeta">13th meeting · Monday, 21 December 2026 · JHUB, Jeddah</p>
   </div>
-  <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   <div class="nt" hidden>
-    <p>Before we take a break, let's commit this moment. Everyone, please come to the front for tonight's group photo!</p>
+    <p>Before we break, let's commit this moment. Everyone, please come to the front for tonight's group photo!</p>
+    <p>This slide is the photo backdrop. The slide controls stay hidden here until you point at them.</p>
   </div>
 </section>
 
@@ -1028,7 +1032,7 @@ const KEY='tanglaw-vibe-agenda-v3';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const DEF={tme:'TM Mujahid Haddad',ge:'TM Sultan Anwar',timer:'TM Shahad Almutairi',ah:'TM Bashaier Awal',gram:'TM Rania Kabli',vote:'TM Ahmed Jidda',ttm:'TM Amani Algahmdi',saa:'TM Saleem Kontar',pres:'DTM Marwan Dashash',
   s1:'TM Andrija Mihalic',s1title:'Motor Insurance in Saudi Arabia',s1path:'Presentation Mastery · Level 4 (Elective)',s1p:'Question-and-Answer Session',s1t:'15–20 min incl. Q&A',e1:'TM Hala Hfaiedh',
-  s2:'DTM² Saleh M. Ba-Khutma',s2title:'',s2path:'',s2p:'',s2t:'5–7 min',e2:'TM Riyadh Alsayed',wotd:'',wotdm:'',vurl:'https://mujahaddad.github.io/tanglaw/',wtt:'',wrole:'',weval:'',wspk:''};
+  s2:'DTM² Saleh M. Ba-Khutma',s2title:'',s2path:'',s2p:'',s2t:'5–7 min',e2:'TM Riyadh Alsayed',wotd:'Seamless',wotdm:'Smooth and continuous, with no awkward gaps or joins.',vurl:'https://mujahaddad.github.io/tanglaw/',wtt:'',wrole:'',weval:'',wspk:''};
 
 /* slides that reuse a role's drawing */
 $$('[data-art]').forEach(a=>{const src=document.querySelector('#'+a.dataset.art+' .art svg');if(src)a.prepend(src.cloneNode(true))});
@@ -1082,6 +1086,7 @@ function renderOrder(){
 function reorder(ids){const cur=slides[I].id;order=ids;setOrder(ids);I=Math.max(0,slides.findIndex(x=>x.id===cur));deck.scrollLeft=I*deck.clientWidth;upd();save();renderOrder()}
 function upd(){
   $('#pos').textContent=(I+1)+' / '+slides.length;
+  document.body.classList.toggle('clean',slides[I].hasAttribute('data-clean'));
   $('#prev').disabled=I===0;$('#next').disabled=I===slides.length-1;
   if(notes)fillNotes();
   try{history.replaceState(null,'','#'+slides[I].id)}catch(e){}
