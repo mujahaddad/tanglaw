@@ -250,6 +250,8 @@ function setup() {
   l.getRange('A1').setFormula('={"' + NONE + '"; IFERROR(FILTER(' + BALLOT + '!A' + FIRST_CATEGORY_ROW + ':A, ' +
     BALLOT + '!A' + FIRST_CATEGORY_ROW + ':A<>""), "' + NONE + '"); "' + END + '"}');
   l.hideSheet();
+  // Drop the old dropdown first: it may not allow the new values.
+  b.getRange('B1').clearDataValidations();
   const current = String(b.getRange('B1').getDisplayValue()).trim();
   const names = readBallotNames(b);
   if ([NONE, END].concat(names).indexOf(current) < 0) b.getRange('B1').setValue(NONE);
