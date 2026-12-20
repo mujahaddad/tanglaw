@@ -34,11 +34,16 @@
  * and opens each ballot. It asks for a PIN: setup prints it in the Execution
  * log. Run showPin() to see it again, or newPin() to change it.
  *
+ * Table Topics speakers: when the Timer stops her timer for a Table Topics
+ * speaker on timer.html, the name goes to the "Table Topics" tab, and the
+ * Timer's report slide in the deck shows it. Clearing the list on the timer
+ * page clears that tab too.
+ *
  * If you change this code later, use Deploy > Manage deployments > Edit >
  * Version: New version, so the /exec link stays the same.
  */
 
-const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists';
+const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists', TT = 'Table Topics';
 const NONE = 'No vote open', END = 'All voting closed';
 const FIRST_CATEGORY_ROW = 4;
 const ID_RE = /^[a-z0-9-]{8,40}$/i;
@@ -57,6 +62,7 @@ function doGet(e) {
   return safely(() => {
     const p = (e && e.parameter) || {};
     if (p.api === 'results') return results(p.pin);
+    if (p.api === 'ttnames') return { ok: true, names: ttNames() };
     if (p.api !== 'ballot') return { ok: false, msg: 'Unknown request.' };
     const id = validId(p.id);
     const setup = readBallot();
@@ -72,6 +78,8 @@ function doPost(e) {
     if (body.api === 'phase') return setPhaseByPin(body.pin, body.value);
     if (body.api === 'nominee') return nomineeByPin(body.pin, body.category, body.name, body.remove === true);
     if (body.api === 'clear') return clearByPin(body.pin);
+    if (body.api === 'ttname') return ttAdd(body.name);
+    if (body.api === 'ttclear') return ttClear();
     if (body.api !== 'vote') return { ok: false, msg: 'Unknown request.' };
     const id = validId(body.id);
     if (!id) return { ok: false, msg: 'This phone’s ballot could not be identified. Reload the page and try again.' };
@@ -289,6 +297,60 @@ function newPin() {
   console.log('New Vote Counter PIN: ' + pin);
 }
 
+/* ---------- Table Topics speakers, from the Timer's page to the slides ---------- */
+
+function ttSheet() {
+  const ss = book();
+  let t = ss.getSheetByName(TT);
+  if (!t) {
+    t = ss.insertSheet(TT);
+    t.getRange('A1:B1').setValues([['Timed at', 'Table Topics speaker']])
+      .setFontWeight('bold').setBackground('#004165').setFontColor('#ffffff');
+    t.setFrozenRows(1);
+    t.setColumnWidth(1, 160); t.setColumnWidth(2, 260);
+  }
+  return t;
+}
+
+function ttNames() {
+  const t = ttSheet(), last = t.getLastRow();
+  if (last < 2) return [];
+  const out = [];
+  for (const [n] of t.getRange(2, 2, last - 1, 1).getDisplayValues()) {
+    const name = String(n).trim();
+    if (name && !out.some(x => x.toLowerCase() === name.toLowerCase())) out.push(name);
+  }
+  return out;
+}
+
+function ttAdd(name) {
+  name = String(name || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!name) return { ok: false, msg: 'No name.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const names = ttNames();
+    if (names.length >= 30) return { ok: false, msg: 'The list is full.' };
+    if (!names.some(x => x.toLowerCase() === name.toLowerCase())) {
+      const t = ttSheet();
+      t.getRange(t.getLastRow() + 1, 1, 1, 2).setValues([[new Date(), name]]);
+      SpreadsheetApp.flush();
+    }
+  } finally { lock.releaseLock(); }
+  return { ok: true, names: ttNames() };
+}
+
+function ttClear() {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const t = ttSheet(), last = t.getLastRow();
+    if (last > 1) t.getRange(2, 1, last - 1, 2).clearContent();
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { ok: true, names: [] };
+}
+
 /* ---------- Sheet menu (only in a Sheet the script was made from) ---------- */
 
 function onOpen() {
@@ -386,6 +448,7 @@ function setup() {
     r.setColumnWidth(1, 220); r.setColumnWidth(2, 280);
   }
 
+  ttSheet();
   try { onOpen(); ss.setActiveSheet(b); } catch (e) { /* not opened from the Sheet */ }
   toast('Tabs are ready.');
   console.log('Voting Sheet: ' + ss.getUrl());

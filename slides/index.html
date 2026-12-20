@@ -150,7 +150,6 @@ ol.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
 .ttsig{margin:0 0 calc(var(--u)*1.6)!important}
 #timer-report-2 .name{font-size:max(26px,calc(var(--u)*4.4))}
 #timer-report-2 .meta{margin-bottom:calc(var(--u)*1)}
-.ttph{margin:0 0 1em;color:#7f898b;font-style:italic}
 .prog{list-style:none;margin:calc(var(--u)*2) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.3) calc(var(--u)*5);max-width:calc(var(--u)*118)}
 .prog li{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);padding-bottom:calc(var(--u)*1.1);border-bottom:2px solid #e3e7e8}
 .prog b{flex:none;min-width:3.4em;font:800 max(18px,calc(var(--u)*2.4)) Montserrat,sans-serif;color:var(--maroon)}
@@ -777,12 +776,11 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="meta"><mark>Table Topics</mark></p>
     <p class="sig ttsig"><b>Each speaker</b><i class=g>1:00</i><i class=y>1:30</i><i class=r>2:00</i></p>
     <ul class="trows" id="ttrows"></ul>
-    <p class="ttph" id="ttph">Add tonight’s Table Topics speakers under Names to mark each one here.</p>
     <p class="does">Within 30 seconds either side of the green and red times: eligible for votes.</p>
   </div>
   <div class="nt" hidden>
     <p>Thank you, <b data-f="ttm">TM Amani Algahmdi</b>, and thank you to every speaker who answered a live prompt! <b data-f="timer">TM Shahad Almutairi</b>, the Timer's report for Table Topics, please: who is eligible for votes?</p>
-    <p>Type the Table Topics speakers under Names (one per line) before this slide. After the report, click <b>Eligible</b> or <b>Not eligible</b> under each name to disclose it.</p>
+    <p>The names come from the Timer's page: each Table Topics speaker she times with a name appears here. After the report, click <b>Eligible</b> or <b>Not eligible</b> under each name to disclose it.</p>
   </div>
 </section>
 
@@ -1078,10 +1076,6 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
       <label>Time<input id="e-s2t" data-k="s2t" placeholder="To be announced"></label>
       <label>Evaluator<input id="e-e2" data-k="e2"></label>
     </div>
-    <h3>Table Topics</h3>
-    <div class="fg">
-      <label class="full">Table Topics speakers, one per line<textarea id="e-ttspk" data-k="ttspk" rows="4" placeholder="Shown on the Timer's report for Table Topics"></textarea></label>
-    </div>
     <h3>Voting</h3>
     <div class="fg">
       <label class="full">Voting page link<input id="e-vurl" data-k="vurl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
@@ -1113,7 +1107,7 @@ const KEY='tanglaw-vibe-agenda-v3';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const DEF={tme:'TM Mujahid Haddad',ge:'TM Sultan Anwar',timer:'TM Shahad Almutairi',ah:'TM Bashaier Awal',gram:'TM Rania Kabli',vote:'TM Ahmed Jidda',ttm:'TM Amani Algahmdi',saa:'TM Saleem Kontar',pres:'DTM Marwan Dashash',
   s1:'TM Andrija Mihalic',s1title:'Motor Insurance in Saudi Arabia',s1path:'Presentation Mastery · Level 4 (Elective)',s1p:'Question-and-Answer Session',s1t:'15–20 min incl. Q&A',e1:'TM Hala Hfaiedh',
-  s2:'DTM² Saleh M. Ba-Khutma',s2title:'Club Annual Contest',s2path:'Persuasive Influence, Level 5',s2p:'High Performance Leadership (2nd speech)',s2t:'5–7 min',e2:'TM Riyadh Alsayed',wotd:'Seamless',wotdm:'Smooth and continuous, with no awkward gaps or joins.',vurl:'https://mujahaddad.github.io/tanglaw/',wtt:'',wrole:'',weval:'',wspk:'',ttspk:''};
+  s2:'DTM² Saleh M. Ba-Khutma',s2title:'Club Annual Contest',s2path:'Persuasive Influence, Level 5',s2p:'High Performance Leadership (2nd speech)',s2t:'5–7 min',e2:'TM Riyadh Alsayed',wotd:'Seamless',wotdm:'Smooth and continuous, with no awkward gaps or joins.',vurl:'https://mujahaddad.github.io/tanglaw/',wtt:'',wrole:'',weval:'',wspk:''};
 
 /* slides that reuse a role's drawing */
 $$('[data-art]').forEach(a=>{const src=document.querySelector('#'+a.dataset.art+' .art svg');if(src)a.prepend(src.cloneNode(true))});
@@ -1127,6 +1121,18 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const val=k=>String(k in F?F[k]:(DEF[k]??'')).trim();
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Table Topics speakers come from the Timer's page, through the voting backend */
+const API_URL='https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
+let TTN=[],ttAt=0;
+async function ttFetch(){
+  if(Date.now()-ttAt<2000)return;ttAt=Date.now();
+  try{
+    const r=await fetch(API_URL+'?api=ttnames',{cache:'no-store'});const j=await r.json();
+    if(j&&j.ok&&Array.isArray(j.names)){TTN=j.names.map(n=>String(n).trim()).filter(Boolean);elAll()}
+  }catch(e){}
+}
+setInterval(()=>{if(!document.hidden&&slides[I]&&slides[I].id==='timer-report-2')ttFetch()},6000);
+ttFetch();
 /* Timer's report: Eligible / Not eligible, disclosed one name at a time */
 function elButtons(li){
   if(li.querySelector('.el'))return;
@@ -1143,9 +1149,8 @@ function elPaint(li){
   li.querySelector('.elb.no').setAttribute('aria-pressed',String(v==='no'));
 }
 function ttRows(){
-  const names=[...new Set(val('ttspk').split(/\n|,/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean))].slice(0,16);
+  const names=TTN.slice(0,16);
   const ul=$('#ttrows'),sig=names.join('\n');
-  $('#ttph').hidden=!!names.length;
   if(ul.dataset.sig===sig)return;
   ul.dataset.sig=sig;ul.textContent='';ul.classList.add('tight');ul.classList.toggle('two',names.length>4);
   names.forEach(n=>{const li=document.createElement('li');li.dataset.el='tt:'+n.toLowerCase();const sp=document.createElement('span');sp.textContent=n;li.appendChild(sp);ul.appendChild(li)});
@@ -1197,6 +1202,7 @@ function renderOrder(){
 function reorder(ids){const cur=slides[I].id;order=ids;setOrder(ids);I=Math.max(0,slides.findIndex(x=>x.id===cur));deck.scrollLeft=I*deck.clientWidth;upd();save();renderOrder()}
 function upd(){
   $('#pos').textContent=(I+1)+' / '+slides.length;
+  if(slides[I].id==='timer-report-2')ttFetch();
   document.body.classList.toggle('clean',slides[I].hasAttribute('data-clean'));
   $('#prev').disabled=I===0;$('#next').disabled=I===slides.length-1;
   if(notes)fillNotes();

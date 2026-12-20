@@ -86,7 +86,7 @@ input{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:48px;padding:8px
     <label>Yellow (min)<input id="cy" type="number" inputmode="decimal" min="0" step="0.5" value="5"></label>
     <label>Red (min)<input id="cr" type="number" inputmode="decimal" min="0" step="0.5" value="6"></label>
   </div>
-  <label class="name" id="namewrap">Speaker’s name (optional)<input id="nm" type="text" autocomplete="off" placeholder="For your report"></label>
+  <label class="name" id="namewrap"><span id="nmlbl">Speaker’s name (optional)</span><input id="nm" type="text" autocomplete="off" placeholder="For your report"></label>
 
   <div class="row"><button class="btn" id="start" type="button">Start</button></div>
   <div class="row"><button class="btn alt" id="demo" type="button">Show the signals</button></div>
@@ -126,6 +126,8 @@ const PRESETS = [
 const GRACE = 30;                     // seconds either side that still qualify
 const SPEED = Math.max(1, +new URLSearchParams(location.search).get('speed') || 1);  // for testing only
 const KEY = 'tanglaw-timer-v1';
+/* The voting backend (Google Apps Script). Table Topics names go there for the Timer's report slide. */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
 const $ = s => document.querySelector(s);
 const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const mins = m => (m % 1 ? fmt(m * 60) : m) ;
@@ -155,15 +157,16 @@ function renderPresets() {
   const p = PRESETS.find(x => x.id === sel) || PRESETS[0];
   $('#custom').hidden = !p.custom;
   $('#namewrap').hidden = !!p.fixed;
+  $('#nmlbl').textContent = p.id === 'tt' ? 'Speaker’s name (shows on the Timer’s report slide)' : 'Speaker’s name (optional)';
 }
 
 function plan() {
   const p = PRESETS.find(x => x.id === sel) || PRESETS[0];
   let g = p.g, y = p.y, r = p.r;
   if (p.custom) { g = +$('#cg').value || 0; y = +$('#cy').value || 0; r = +$('#cr').value || 0; }
-  const nm = $('#nm').value.trim();
+  const nm = $('#nm').value.replace(/\s+/g, ' ').trim();
   const who = p.fixed ? `${p.role} · ${p.name}` : (nm ? `${nm} · ${p.name === 'Custom' ? 'Custom' : p.name}` : p.name);
-  return { who, g: g * 60, y: y * 60, r: r * 60 };
+  return { who, tt: p.id === 'tt' ? nm : '', g: g * 60, y: y * 60, r: r * 60 };
 }
 
 const elapsed = () => (Date.now() - t0) / 1000 * SPEED;
@@ -213,8 +216,8 @@ function stop() {
   else if (s <= cur.r + GRACE) verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>, within the 30-second grace. Eligible for votes.`;
   else verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>. Not eligible for votes.`;
   const q = s >= cur.g - GRACE && s <= cur.r + GRACE;
-  log.unshift({ who: cur.who, s: Math.round(s), c, q, g: cur.g, r: cur.r });
-  save(); renderLog();
+  log.unshift({ who: cur.who, s: Math.round(s), c, q, g: cur.g, r: cur.r, tt: cur.tt || undefined, sent: cur.tt ? false : undefined });
+  save(); renderLog(); sendTT();
   $('#rwho').textContent = cur.who;
   $('#rtime').textContent = fmt(s);
   const names = { none: 'No signal yet', green: 'Reached green', yellow: 'Reached yellow', red: 'Reached red' };
@@ -222,6 +225,25 @@ function stop() {
   $('#rverdict').innerHTML = verdict;
   $('#setup').hidden = true; $('#result').hidden = false; $('#next').focus();
 }
+
+/* Table Topics names go to the Sheet, so the Timer's report slide can list them */
+let ttBusy = false;
+async function sendTT() {
+  if (ttBusy) return;
+  const x = log.slice().reverse().find(e => e.tt && e.sent === false);
+  if (!x) return;
+  ttBusy = true;
+  let done = false;
+  try {
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ api: 'ttname', name: x.tt }) });
+    const j = await r.json();
+    if (j.ok || j.msg === 'The list is full.') { x.sent = true; save(); done = true; }
+  } catch (e) {}
+  ttBusy = false;
+  if (done && log.some(e => e.tt && e.sent === false)) sendTT();
+}
+setInterval(sendTT, 15000);
+addEventListener('online', sendTT);
 
 function renderLog() {
   $('#clear').hidden = !log.length;
@@ -254,8 +276,9 @@ $('#clear').addEventListener('click', e => {
   const b = e.currentTarget;
   if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Tap again to delete all times'; clrT = setTimeout(() => { b.classList.remove('armed'); b.textContent = 'Clear the list'; }, 4000); return; }
   clearTimeout(clrT); b.classList.remove('armed'); b.textContent = 'Clear the list'; log = []; save(); renderLog();
+  fetch(API_URL, { method: 'POST', body: JSON.stringify({ api: 'ttclear' }) }).catch(() => {});
 });
-renderPresets(); renderLog();
+renderPresets(); renderLog(); sendTT();
 }
 </script>
 </body>
