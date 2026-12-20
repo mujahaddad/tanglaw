@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Vibe Coders · Tanglaw Toastmasters Club</title>
+<meta name="description" content="Tanglaw Toastmasters Club, 13th meeting: The Vibe Coders. Tonight's line-up and the members' vote.">
+<meta name="theme-color" content="#004165">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#004165;--maroon:#772432;--gray:#A9B2B1;--yellow:#F2DF74;--ink:#1e2327;--sub:#495156;--line:#dde3e4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#eef1f2;color:var(--ink);font:17px/1.45 'Source Sans 3','Myriad Pro',system-ui,sans-serif}
+h1,h2,h3,legend,button,.club,.tag,.kick{font-family:Montserrat,Gotham,'Segoe UI',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;padding:calc(22px + env(safe-area-inset-top)) 18px 30px}
+.in{max-width:640px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+.brand img{width:54px;height:auto;flex:none}
+.club{margin:0;font-weight:700;font-size:15px;line-height:1.25}
+.club span{display:block;font-weight:600;font-size:13px;color:#b9cbd6;font-family:'Source Sans 3',system-ui,sans-serif}
+.kick{margin:0;font-weight:700;font-size:15px;color:var(--yellow)}
+h1{margin:4px 0 10px;font-weight:800;font-size:clamp(38px,11vw,58px);line-height:1;letter-spacing:-.02em}
+.when{margin:0;color:#d6e2e8;font-size:17px}
+.when b{color:#fff;font-weight:600}
+.jump{display:inline-flex;align-items:center;margin-top:18px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--yellow);color:var(--blue);font:700 16px Montserrat,sans-serif;text-decoration:none}
+main{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+main.voting{padding-bottom:130px}
+.sec{margin:6px 0 10px;font-weight:800;font-size:24px;color:var(--blue)}
+.card{background:#fff;border:0;border-radius:16px;padding:18px 16px 10px;margin:0 0 14px;min-inline-size:0}
+legend{float:left;width:100%;padding:0;margin:0 0 12px;font-weight:800;font-size:19px;line-height:1.2;color:var(--maroon)}
+legend+*{clear:both}
+.opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 14px;margin:0 0 8px;border:2px solid var(--line);border-radius:12px;cursor:pointer;font-size:18px;line-height:1.25}
+.opt input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--blue)}
+.opt b{display:block;font-weight:700}
+.opt small{display:block;font-size:15px;color:var(--sub)}
+.opt.on{border-color:var(--blue);background:#e6f0f5}
+.none{margin:0 0 12px;color:var(--sub)}
+.msg{text-align:center;padding:24px 16px 20px;background:#fff;border-radius:16px;margin:0 0 14px}
+.msg svg{width:min(120px,34vw);height:auto}
+.msg h3{margin:10px 0 6px;font-weight:800;font-size:24px;line-height:1.15;color:var(--blue)}
+.msg p{margin:0 auto 14px;max-width:34ch;color:var(--sub)}
+.mine{list-style:none;margin:0 auto 18px;padding:0;max-width:420px;text-align:left}
+.mine li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mine span{color:var(--sub)}
+.mine b{text-align:right}
+.note{min-height:1.4em;margin:4px 0 0;font-weight:600;color:var(--maroon)}
+.foot{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -6px 24px rgba(0,30,48,.14);padding:12px 14px calc(12px + env(safe-area-inset-bottom));z-index:2}
+.foot .in{display:flex;align-items:center;gap:12px}
+.foot p{margin:0;flex:1;font-size:15px;color:var(--sub)}
+.btn{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.team{list-style:none;margin:0;padding:4px 16px;background:#fff;border-radius:16px}
+.team li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.team li:last-child{border-bottom:0}
+.team .r{color:var(--sub);font-size:15px}
+.team .n{font-weight:700;text-align:right}
+.team .x{grid-column:1/-1;font-size:14px;color:var(--sub)}
+.team .tbc{color:#7f898b;font-weight:600}
+.spk{border-left:4px solid var(--maroon);padding-left:10px!important;margin-left:-14px}
+footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="brand"><img src="tm-logo-white.svg" alt="Toastmasters International"><p class="club">Tanglaw Toastmasters Club<span>13th meeting · 2026–2027</span></p></div>
+  <p class="kick">Tonight's theme</p>
+  <h1>The Vibe Coders</h1>
+  <p class="when"><b>Monday, 21 December 2026</b> · 7:45 PM · J-Hub</p>
+  <a class="jump" href="#vote">Go to the vote</a>
+</div></header>
+
+<main id="main">
+  <h2 class="sec" id="vote">Vote</h2>
+  <div id="app" aria-live="polite"><div class="msg"><p>Loading the ballot…</p></div></div>
+
+  <h2 class="sec">Tonight's line-up</h2>
+  <ul class="team" id="team"></ul>
+</main>
+<footer>Tanglaw Toastmasters Club · The Vibe Coders</footer>
+<div class="foot" id="foot" hidden><div class="in"><p id="cnt"></p><button class="btn" id="go" type="button">Submit vote</button></div></div>
+
+<script>
+{
+/* Paste the Google Apps Script Web app link (ends in /exec) here: */
+const API_URL = 'PASTE_YOUR_EXEC_LINK_HERE';
+
+const TEAM = [
+  ['Toastmaster of the Evening', 'Mujahid Haddad'],
+  ['General Evaluator', 'Sultan Anwar'],
+  ['Timer', 'Shahad Almutairi'],
+  ['Ah-Counter', 'Bashaier Awal'],
+  ['Grammarian', ''],
+  ['Vote Counter', 'Ahmad Jidda'],
+  ['Table Topics Master', 'Amani Algahmdi'],
+  ['Speaker 1', 'TM Andrija', 'Level 4 · Presentation + Q&A Session · Evaluator: TM Hala Hfaiedh'],
+  ['Speaker 2', 'DTM² Saleh Ba-khutma', 'Evaluator: TM Riyadh Alsayed'],
+];
+
+const CHECK = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#F2DF74"/><path d="M200 50a150 150 0 0 1 0 300z" fill="#e6cf55"/><path d="M128 204l50 50l96 -106" fill="none" stroke="#004165" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const WAIT = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#dfe7ea"/><circle cx="200" cy="200" r="104" fill="#fff"/><path d="M200 128v76l52 30" fill="none" stroke="#004165" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const LOCK = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#dfe7ea"/><path d="M150 186v-34a50 50 0 0 1 100 0v34" fill="none" stroke="#004165" stroke-width="24"/><rect x="128" y="182" width="144" height="110" rx="18" fill="#004165"/><circle cx="200" cy="232" r="14" fill="#F2DF74"/></svg>';
+
+const $ = s => document.querySelector(s);
+const app = $('#app'), foot = $('#foot'), cnt = $('#cnt'), go = $('#go'), main = $('#main');
+let timer = null;
+
+function h(tag, props, kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (v == null || v === false) continue;
+    if (k === 'text') e.textContent = v;
+    else if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids || []) if (c != null && c !== false) e.append(c);
+  return e;
+}
+const parts = n => { const p = String(n).split(' · '); return [p[0], p.slice(1).join(' · ')]; };
+function later(fn, ms) { clearTimeout(timer); timer = setTimeout(() => document.hidden ? later(fn, ms) : fn(), ms); }
+
+/* line-up */
+$('#team').append(...TEAM.map(([r, n, x]) => h('li', { class: r.startsWith('Speaker') ? 'spk' : '' }, [
+  h('span', { class: 'r', text: r }),
+  h('span', { class: 'n' + (n ? '' : ' tbc'), text: n || 'To be confirmed' }),
+  x ? h('span', { class: 'x', text: x }) : null,
+])));
+
+/* talking to the Google Sheet */
+const ready = /^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL);
+async function api(params, post) {
+  const r = post
+    ? await fetch(API_URL, { method: 'POST', body: JSON.stringify(params) })
+    : await fetch(API_URL + '?' + new URLSearchParams(params), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+/* ballot id: one per phone */
+const KEY = 'tanglaw-ballot-id';
+let id = null;
+try { id = localStorage.getItem(KEY); } catch (e) {}
+if (!id || !/^[a-z0-9-]{8,40}$/i.test(id)) {
+  id = crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 14);
+  try { localStorage.setItem(KEY, id); } catch (e) {}
+}
+
+let S = null, picks = {}, editing = false, sig = '', view = '';
+
+function panel(svg, title, text, extra) {
+  app.textContent = ''; foot.hidden = true; main.classList.remove('voting');
+  const d = h('div', { class: 'msg' });
+  if (svg) d.innerHTML = svg;
+  d.append(h('h3', { text: title }));
+  if (text) d.append(h('p', { text }));
+  for (const x of extra || []) d.append(x);
+  app.append(d);
+}
+
+async function load() {
+  try {
+    const r = await api({ api: 'ballot', id });
+    if (!r.ok) throw new Error(r.msg || 'failed');
+    S = r.state; route();
+  } catch (e) {
+    if (view === 'ballot') { later(load, 15000); return; }
+    view = 'error';
+    panel(WAIT, 'Can’t reach the ballot box', 'Check your internet connection, then try again.',
+      [h('button', { class: 'btn', type: 'button', text: 'Try again', onclick: () => { panel(null, 'Loading…'); load(); } })]);
+  }
+}
+
+function route() {
+  if (S.phase !== 'open') {
+    editing = false;
+    if (S.phase === 'before') { view = 'wait'; panel(WAIT, 'Voting opens later tonight', 'Keep this page open. Your ballot appears here as soon as the Vote Counter opens voting.'); later(load, 7000); }
+    else if (S.mine) { view = 'closed'; panel(CHECK, 'Voting is closed', 'Your vote was counted. The winners are announced before the meeting ends.'); later(load, 20000); }
+    else { view = 'closed'; panel(LOCK, 'Voting is closed', 'The Vote Counter is counting the ballots. The winners are announced before the meeting ends.'); later(load, 20000); }
+    return;
+  }
+  if (S.mine && !editing) { done(); later(load, 20000); return; }
+  const nsig = JSON.stringify(S.categories);
+  if (view !== 'ballot' || nsig !== sig) { sig = nsig; ballot(); }
+  later(load, 15000);
+}
+
+function ballot() {
+  const y = scrollY; view = 'ballot'; app.textContent = '';
+  const form = h('form', { onsubmit: e => { e.preventDefault(); send(); } });
+  S.categories.forEach((c, ci) => {
+    const fs = h('fieldset', { class: 'card' }, [h('legend', { text: c.name })]);
+    if (picks[c.name] && !c.nominees.includes(picks[c.name])) delete picks[c.name];
+    if (!c.nominees.length) fs.append(h('p', { class: 'none', text: 'Names are added during the meeting.' }));
+    c.nominees.forEach((n, ni) => {
+      const [nm, role] = parts(n), oid = `o${ci}-${ni}`;
+      const inp = h('input', { type: 'radio', name: 'c' + ci, id: oid, value: n });
+      inp.checked = picks[c.name] === n;
+      inp.addEventListener('change', () => {
+        picks[c.name] = n;
+        fs.querySelectorAll('.opt').forEach(l => l.classList.toggle('on', l.querySelector('input').checked));
+        count();
+      });
+      fs.append(h('label', { class: 'opt' + (inp.checked ? ' on' : ''), for: oid }, [inp, h('span', null, [h('b', { text: nm }), role ? h('small', { text: role }) : null])]));
+    });
+    form.append(fs);
+  });
+  form.append(h('p', { class: 'note', id: 'note', role: 'status' }));
+  app.append(form);
+  foot.hidden = false; main.classList.add('voting');
+  go.disabled = false; go.textContent = 'Submit vote'; count();
+  scrollTo(0, y);
+}
+function count() {
+  const n = Object.keys(picks).length, t = S.categories.length;
+  cnt.textContent = n ? `${n} of ${t} categories picked` : 'Pick one person in each category';
+  go.disabled = !n;
+}
+const note = t => { const e = $('#note'); if (e) e.textContent = t; };
+
+async function send() {
+  if (!Object.keys(picks).length) return;
+  go.disabled = true; go.textContent = 'Sending…'; note('');
+  try {
+    const r = await api({ api: 'vote', id, picks }, true);
+    if (r.ok) { S.mine = r.mine; editing = false; done(); $('#vote').scrollIntoView(); later(load, 20000); return; }
+    go.disabled = false; go.textContent = 'Submit vote';
+    note(r.msg || 'Your vote did not go through. Tap Submit again.');
+    if (r.closed) { S.phase = 'closed'; route(); }
+  } catch (e) {
+    go.disabled = false; go.textContent = 'Submit vote';
+    note('Your vote did not go through. Check your connection and tap Submit again.');
+  }
+}
+
+function done() {
+  view = 'done';
+  const list = h('ul', { class: 'mine' });
+  for (const c of S.categories) { const v = S.mine[c.name]; if (v) list.append(h('li', null, [h('span', { text: c.name }), h('b', { text: parts(v)[0] })])); }
+  panel(CHECK, 'Your vote is in', 'Thank you! The winners are announced before the meeting ends.', [list,
+    h('button', { class: 'btn alt', type: 'button', text: 'Change my vote', onclick: () => { editing = true; picks = { ...S.mine }; sig = ''; ballot(); $('#vote').scrollIntoView(); } })]);
+}
+
+go.addEventListener('click', send);
+if (ready) load();
+else { view = 'setup'; panel(WAIT, 'Voting isn’t set up yet', 'The Vote Counter will share the ballot here before voting opens.'); }
+}
+</script>
+</body>
+</html>
