@@ -147,6 +147,7 @@ ol.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
 .clean #notes{display:none!important}
 .wodrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:calc(var(--u)*1.2) calc(var(--u)*3);margin-top:calc(var(--u)*1.6)}
 .wodrow .wod{margin-top:0;flex:1 1 20em;max-width:27em}.wodrow .sig{margin:0}
+ol.steps li:only-child{grid-template-columns:minmax(0,1fr);column-gap:0}ol.steps li:only-child::before{display:none}
 #notes{position:fixed;left:max(12px,2vw);right:max(12px,2vw);bottom:calc(max(12px,2vh) + 64px);max-height:36vh;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;padding:14px 20px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:4;font-size:19px;line-height:1.5}
 #notes .h{margin:0 0 6px;font:700 13px Montserrat,sans-serif;color:var(--maroon)}
 #notes p{margin:0 0 .55em;max-width:75ch}
@@ -332,7 +333,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">General Evaluator <span class="at">8:03 PM</span></p>
+    <p class="lbl">General Evaluator</p>
     <h2 class="name" data-f="ge">TM Sultan Anwar</h2>
     <p class="meta"><mark>Tonight's code reviewer-in-chief</mark></p>
     <p class="vibe">In vibe coding, every build gets a code review: kind, specific, and aimed at the next release.</p>
@@ -362,7 +363,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Grammarian <span class="at">8:06 PM</span></p>
+    <p class="lbl">Grammarian</p>
     <h2 class="name" data-f="gram" data-empty="To be confirmed">TM Rania Kabli</h2>
     <p class="meta"><mark>Tonight's type checker</mark></p>
     <p class="vibe">In vibe coding, a type checker makes sure every value is the right type. Tonight, it checks every word.</p>
@@ -398,7 +399,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Ah-Counter <span class="at">8:09 PM</span></p>
+    <p class="lbl">Ah-Counter</p>
     <h2 class="name" data-f="ah">TM Bashaier Awal</h2>
     <p class="meta"><mark>Tonight's linter</mark></p>
     <p class="vibe">In vibe coding, a linter flags the small slips before the code ships. Tonight, it flags the ums and ahs.</p>
@@ -429,7 +430,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Timer <span class="at">8:11 PM</span></p>
+    <p class="lbl">Timer</p>
     <h2 class="name" data-f="timer">TM Shahad Almutairi</h2>
     <p class="meta"><mark>Tonight's profiler</mark></p>
     <p class="vibe">In vibe coding, a profiler measures how long every part of the app takes. Tonight, every speech gets profiled.</p>
@@ -457,7 +458,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Vote Counter <span class="at">8:13 PM</span></p>
+    <p class="lbl">Vote Counter</p>
     <h2 class="name" data-f="vote">TM Ahmed Jidda</h2>
     <p class="meta"><mark>Tonight's build server</mark></p>
     <p class="vibe">In vibe coding, the build server compiles everything and decides what gets deployed. Tonight, it compiles the ballots.</p>
@@ -475,7 +476,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">1st Evaluator <span class="at">8:15 PM</span></p>
+    <p class="lbl">1st Evaluator</p>
     <h2 class="name" data-f="e1">TM Hala Hfaiedh</h2>
     <p class="meta"><mark>Code reviewer for the first feature</mark></p>
     <p class="vibe">Before a feature ships, its reviewer reads the spec. Our evaluator shares what the speaker is aiming for.</p>
@@ -505,7 +506,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">1st Speaker <span class="at">8:17 PM</span></p>
+    <p class="lbl">1st Speaker</p>
     <h2 class="name" data-f="s1">TM Andrija Mihalic</h2>
     <p class="meta"><mark>Shipping the first feature</mark></p>
     
@@ -532,7 +533,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">2nd Evaluator <span class="at">8:38 PM</span></p>
+    <p class="lbl">2nd Evaluator</p>
     <h2 class="name" data-f="e2">TM Riyadh Alsayed</h2>
     <p class="meta"><mark>Code reviewer for the second feature</mark></p>
     <p class="vibe">Before a feature ships, its reviewer reads the spec. Our evaluator shares what the speaker is aiming for.</p>
@@ -562,7 +563,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">2nd Speaker <span class="at">8:40 PM</span></p>
+    <p class="lbl">2nd Speaker</p>
     <h2 class="name" data-f="s2">DTM² Saleh M. Ba-Khutma</h2>
     <p class="meta"><mark>Shipping the second feature</mark></p>
     
@@ -587,7 +588,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Timer's report <span class="at">8:48 PM</span></p>
+    <p class="lbl">Timer's report</p>
     <h2 class="name" data-f="timer">TM Shahad Almutairi</h2>
     <p class="meta"><mark>Prepared speeches</mark></p>
     <ul class="trows"><li><span><span data-f="s1">TM Andrija Mihalic</span></span><span class="sig"><i class=g>15:00</i><i class=y>17:30</i><i class=r>20:00</i></span></li><li><span><span data-f="s2">DTM² Saleh M. Ba-Khutma</span></span><span class="sig"><i class=g>5:00</i><i class=y>6:00</i><i class=r>7:00</i></span></li></ul>
@@ -615,7 +616,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
 <section class="slide blue" id="break" aria-label="Break">
   <div class="pad cover">
     <div>
-      <p class="kick">Break <span class="at">8:56 PM</span></p>
+      <p class="kick">Break</p>
       <h2 class="big">Back at 9:11 PM</h2>
       <p class="lead">15 minutes to stretch, refill and network. Keep your voting page open.</p>
       <div class="cd"><span id="cd">15:00</span><button type="button" class="cdb" id="cdb">Start the countdown</button></div>
@@ -651,7 +652,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Sergeant at Arms <span class="at">9:11 PM</span></p>
+    <p class="lbl">Sergeant at Arms</p>
     <h2 class="name" data-f="saa">TM Saleem Kontar</h2>
     <p class="meta"><mark>Restarting the server</mark></p>
     <p class="does">Calls everyone back to their seats and reconvenes the meeting.</p>
@@ -674,7 +675,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Table Topics Master <span class="at">9:12 PM</span></p>
+    <p class="lbl">Table Topics Master</p>
     <h2 class="name" data-f="ttm">TM Amani Algahmdi</h2>
     <p class="meta"><mark>Tonight's prompt engineer</mark></p>
     <p class="vibe">In vibe coding, everything starts with a prompt. A Table Topic is a prompt answered live, with no time to prepare.</p>
@@ -722,7 +723,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Timer's report <span class="at">9:34 PM</span></p>
+    <p class="lbl">Timer's report</p>
     <h2 class="name" data-f="timer">TM Shahad Almutairi</h2>
     <p class="meta"><mark>Table Topics</mark></p>
     <ul class="trows"><li><span>Each Table Topics speaker</span><span class="sig"><i class=g>1:00</i><i class=y>1:30</i><i class=r>2:00</i></span></li></ul>
@@ -742,7 +743,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Voting <span class="at">9:36 PM</span></p>
+    <p class="lbl">Voting</p>
     <h2 class="name">Speeches and Table Topics</h2>
     <ol class="steps">
       <li><b>Vote Counter</b><span data-f="vote">TM Ahmed Jidda</span><small>Opens each ballot and collects the votes</small></li>
@@ -761,7 +762,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">General Evaluator <span class="at">9:38 PM</span></p>
+    <p class="lbl">General Evaluator</p>
     <h2 class="name" data-f="ge">TM Sultan Anwar</h2>
     <p class="meta"><mark>Opening the code review</mark></p>
     <p class="vibe">In vibe coding, nothing ships without review. Now the reviewers report back.</p>
@@ -778,7 +779,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">1st Evaluator · Speech evaluation <span class="at">9:42 PM</span></p>
+    <p class="lbl">1st Evaluator · Speech evaluation</p>
     <h2 class="name" data-f="e1">TM Hala Hfaiedh</h2>
     <p class="meta"><mark>Code review</mark></p>
     <dl class="facts">
@@ -797,7 +798,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">2nd Evaluator · Speech evaluation <span class="at">9:46 PM</span></p>
+    <p class="lbl">2nd Evaluator · Speech evaluation</p>
     <h2 class="name" data-f="e2">TM Riyadh Alsayed</h2>
     <p class="meta"><mark>Code review</mark></p>
     <dl class="facts">
@@ -816,7 +817,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Timer's report <span class="at">9:50 PM</span></p>
+    <p class="lbl">Timer's report</p>
     <h2 class="name" data-f="timer">TM Shahad Almutairi</h2>
     <p class="meta"><mark>Evaluations</mark></p>
     <ul class="trows"><li><span><span data-f="e1">TM Hala Hfaiedh</span></span><span class="sig"><i class=g>2:00</i><i class=y>2:30</i><i class=r>3:00</i></span></li><li><span><span data-f="e2">TM Riyadh Alsayed</span></span><span class="sig"><i class=g>2:00</i><i class=y>2:30</i><i class=r>3:00</i></span></li></ul>
@@ -827,7 +828,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
   </div>
 </section>
 
-<section class="slide role" id="vote-2" aria-label="Voting: Evaluations and role players">
+<section class="slide role" id="vote-2" aria-label="Voting: Evaluations">
   <div class="art">
     <div class="qrw">
       <div class="qr"><p class="qrph">Add the voting page link under Names to show its QR code here.</p></div>
@@ -836,16 +837,16 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Voting <span class="at">9:52 PM</span></p>
-    <h2 class="name">Evaluations and role players</h2>
+    <p class="lbl">Voting</p>
+    <h2 class="name">Evaluations</h2>
     <ol class="steps">
-      <li><b>Vote Counter</b><span data-f="vote">TM Ahmed Jidda</span><small>Opens each ballot and collects the votes</small></li>
+      <li><b>Vote Counter</b><span data-f="vote">TM Ahmed Jidda</span><small>Opens the ballot and collects the votes</small></li>
     </ol>
-    <ul class="vcats"><li>Best Evaluator</li><li>Best Role Player</li></ul>
+    <ul class="vcats"><li>Best Evaluator</li></ul>
     <p class="does">Keep your voting page open: the new ballot appears on it by itself.</p>
   </div>
   <div class="nt" hidden>
-    <p>Time to vote again. <b data-f="vote">TM Ahmed Jidda</b>, please open the ballot for Best Evaluator, then for Best Role Player.</p>
+    <p>Time to vote again. <b data-f="vote">TM Ahmed Jidda</b>, please open the ballot for Best Evaluator.</p>
     <p>If your voting page is open, the ballot appears there by itself. Not voting yet? Scan the code now.</p>
   </div>
 </section>
@@ -855,7 +856,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Grammarian's report <span class="at">9:54 PM</span></p>
+    <p class="lbl">Grammarian's report</p>
     <h2 class="name" data-f="gram">TM Rania Kabli</h2>
     <p class="meta"><mark>Type check results</mark></p>
     
@@ -873,7 +874,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">Ah-Counter's report <span class="at">9:57 PM</span></p>
+    <p class="lbl">Ah-Counter's report</p>
     <h2 class="name" data-f="ah">TM Bashaier Awal</h2>
     <p class="meta"><mark>Lint results</mark></p>
     
@@ -890,7 +891,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   </div>
   <div class="txt">
-    <p class="lbl">General Evaluator's report <span class="at">10:00 PM</span></p>
+    <p class="lbl">General Evaluator's report</p>
     <h2 class="name" data-f="ge">TM Sultan Anwar</h2>
     <p class="meta"><mark>The full code review</mark></p>
     
@@ -899,13 +900,36 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
   </div>
   <div class="nt" hidden>
     <p><b data-f="ge">TM Sultan Anwar</b> gives the General Evaluator's report, then hands back to you.</p>
-    <p>Then: Thank you, <b data-f="ge">TM Sultan Anwar</b>. And now, the moment you've been waiting for. <b data-f="vote">TM Ahmed Jidda</b>, our Vote Counter, please come up for the results.</p>
+
+  </div>
+</section>
+
+<section class="slide role" id="vote-3" aria-label="Voting: Role players">
+  <div class="art">
+    <div class="qrw">
+      <div class="qr"><p class="qrph">Add the voting page link under Names to show its QR code here.</p></div>
+      <p class="qrcap">Not voting yet? Scan here</p>
+    </div>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Voting</p>
+    <h2 class="name">Role players</h2>
+    <ol class="steps">
+      <li><b>Vote Counter</b><span data-f="vote">TM Ahmed Jidda</span><small>Opens the ballot and collects the votes</small></li>
+    </ol>
+    <ul class="vcats"><li>Best Role Player</li></ul>
+    <p class="does">Keep your voting page open: the new ballot appears on it by itself.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Thank you, <b data-f="ge">TM Sultan Anwar</b>. Before the results, one last vote. <b data-f="vote">TM Ahmed Jidda</b>, please open the ballot for Best Role Player.</p>
+    <p>Your voting page shows the ballot by itself. Not voting yet? Scan the code now.</p>
   </div>
 </section>
 
 <section class="slide blue" id="awards" aria-label="Awards">
   <div class="pad">
-    <p class="kick">Vote Counter's report · <span data-f="vote">TM Ahmed Jidda</span> <span class="at">10:06 PM</span></p>
+    <p class="kick">Vote Counter's report · <span data-f="vote">TM Ahmed Jidda</span></p>
     <h2>And the winners are…</h2>
     <div class="awards">
       <button class="aw" type="button" aria-expanded="false"><span class="c">Best Table Topics Speaker</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="wtt" data-empty="To be announced"></span></button>
@@ -924,7 +948,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
 <section class="slide blue" id="thank-you" aria-label="Closing">
   <div class="pad cover">
     <div>
-      <p class="kick">Closing <span class="at">10:18 PM</span></p>
+      <p class="kick">Closing</p>
       <h2 class="big">Keep prompting. Keep iterating. Keep shipping your best self.</h2>
       <div class="when">
         <span><b>Tanglaw Toastmasters Club</b> · 13th meeting</span>
@@ -953,7 +977,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
 
 <nav class="bar" aria-label="Slide controls">
   <button id="prev" class="arw" aria-label="Previous slide">‹</button>
-  <span class="pos" id="pos">1 / 30</span>
+  <span class="pos" id="pos">1 / 31</span>
   <button id="next" class="arw" aria-label="Next slide">›</button>
   <button id="nbtn" aria-pressed="false">Script</button>
   <button id="ebtn">Names</button>
