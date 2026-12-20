@@ -28,7 +28,9 @@ h1{margin:4px 0 10px;font-weight:800;font-size:clamp(38px,11vw,58px);line-height
 .when b{color:#fff;font-weight:600}
 .wotd{margin:6px 0 0;color:#d6e2e8;font-size:17px}
 .wotd b{color:var(--yellow);font-weight:700}
-.jump{display:inline-flex;align-items:center;margin-top:18px;min-height:48px;padding:0 20px;border-radius:12px;background:var(--yellow);color:var(--blue);font:700 16px Montserrat,sans-serif;text-decoration:none}
+.jumps{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.jump{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:12px;background:var(--yellow);color:var(--blue);font:700 16px Montserrat,sans-serif;text-decoration:none;border:2px solid var(--yellow)}
+.jump.alt{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 main{max-width:640px;margin:0 auto;padding:18px 14px 40px}
 main.voting{padding-bottom:130px}
 .sec{margin:6px 0 10px;font-weight:800;font-size:24px;color:var(--blue)}
@@ -66,7 +68,7 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
   <h1>The Vibe Coders</h1>
   <p class="when"><b>Monday, 21 December 2026</b> · 7:45 PM · JHUB</p>
   <p class="wotd">Word of the Day: <b>Seamless</b></p>
-  <a class="jump" href="#vote">Go to the vote</a>
+  <div class="jumps"><a class="jump" href="#vote">Go to the vote</a><a class="jump alt" href="agenda.html">View the agenda</a></div>
 </div></header>
 
 <main id="main">
