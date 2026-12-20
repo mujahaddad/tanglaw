@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grammarian · The Vibe Coders</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#004165">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#004165;--maroon:#772432;--yellow:#F2DF74;--ink:#1e2327;--sub:#495156;--line:#dde3e4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#eef1f2;color:var(--ink);font:17px/1.45 'Source Sans 3',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,button,.club,.n{font-family:Montserrat,'Segoe UI',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 22px}
+.in{max-width:560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.brand img{width:46px;height:auto;flex:none}
+.club{margin:0;font-weight:700;font-size:14px;line-height:1.25}
+.club span{display:block;font:600 13px 'Source Sans 3',system-ui,sans-serif;color:#b9cbd6}
+h1{margin:0;font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05}
+.hero p{margin:6px 0 0;color:#d6e2e8}
+.hero p b{color:var(--yellow)}
+main{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:18px 16px;margin:0 0 14px}
+h2{margin:0 0 6px;font-weight:800;font-size:20px;color:var(--blue)}
+.lbl{margin:0;text-align:center;color:var(--sub);font-weight:600}
+.n{margin:4px 0 14px;text-align:center;font-weight:800;font-size:clamp(88px,30vw,140px);line-height:1;color:var(--blue);font-variant-numeric:tabular-nums}
+.plus{display:block;width:100%;min-height:96px;border:0;border-radius:18px;background:var(--yellow);color:var(--blue);font-weight:800;font-size:28px;cursor:pointer;touch-action:manipulation}
+.plus:active{transform:scale(.98)}
+.minus{display:block;width:100%;min-height:52px;margin-top:10px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--sub);font-weight:700;font-size:16px;cursor:pointer}
+.st{min-height:1.4em;margin:12px 0 0;text-align:center;font-size:15px;color:var(--sub)}
+.st.warn{color:var(--maroon);font-weight:600}
+.hint{margin:0 0 12px;color:var(--sub);font-size:15px}
+.danger{width:100%;min-height:52px;border:2px solid var(--maroon);border-radius:12px;background:#fff;color:var(--maroon);font:700 16px Montserrat,sans-serif;cursor:pointer}
+.danger.arm{background:var(--maroon);color:#fff}
+@media(prefers-reduced-motion:reduce){.plus:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="brand"><img src="tm-logo-white.svg" alt="Toastmasters International"><p class="club">Tanglaw Toastmasters Club<span>The Vibe Coders · 21 December 2026</span></p></div>
+  <h1>Grammarian</h1>
+  <p>Word of the Day: <b>Seamless</b></p>
+</div></header>
+
+<main>
+  <section class="card">
+    <p class="lbl">Times the Word of the Day was used</p>
+    <p class="n" id="n" aria-live="polite">0</p>
+    <button class="plus" id="plus" type="button">+1 Used it</button>
+    <button class="minus" id="minus" type="button">−1 Undo</button>
+    <p class="st" id="st" role="status"></p>
+  </section>
+  <section class="card">
+    <h2>In your report</h2>
+    <p class="hint">The total is hidden until your last report. On the Grammarian’s report slide, a click rolls the numbers up to it.</p>
+  </section>
+  <section class="card">
+    <h2>Test run</h2>
+    <p class="hint">Sets the count back to 0. Use it after practising, before the meeting starts.</p>
+    <button class="danger" id="reset" type="button">Reset to 0</button>
+  </section>
+</main>
+
+<script>
+{
+/* The voting backend (Google Apps Script) */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
+const KEY = 'tanglaw-grammarian-v1';
+const $ = s => document.querySelector(s);
+let n = 0, dirty = false, sending = false, tmr = 0;
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); n = +s.n || 0; dirty = !!s.dirty; } catch (e) {}
+const keep = () => { try { localStorage.setItem(KEY, JSON.stringify({ n, dirty })); } catch (e) {} };
+const show = () => { $('#n').textContent = n; $('#minus').disabled = n === 0; };
+const st = (t, warn) => { $('#st').textContent = t; $('#st').classList.toggle('warn', !!warn); };
+
+async function send() {
+  if (!dirty || sending) return;
+  sending = true; const v = n; st('Saving…');
+  try {
+    const r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ api: 'report', values: { wod: v } }) })).json();
+    if (!r.ok) throw new Error(r.msg);
+    if (n === v) { dirty = false; keep(); }
+    st('Saved');
+  } catch (e) { st('Not saved yet: check the connection. It keeps trying.', true); }
+  sending = false;
+  if (dirty) { clearTimeout(tmr); tmr = setTimeout(send, navigator.onLine ? 800 : 5000); }
+}
+function change(d) {
+  n = Math.max(0, Math.min(999, n + d)); dirty = true; keep(); show();
+  if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
+  clearTimeout(tmr); tmr = setTimeout(send, 500);
+}
+async function load() {
+  if (dirty) { send(); return; }
+  try {
+    const r = await (await fetch(API_URL + '?api=reports', { cache: 'no-store' })).json();
+    if (r.ok && !dirty) { n = r.reports.wod || 0; keep(); show(); st('Saved'); }
+  } catch (e) { st('Offline: your taps are kept on this phone.', true); }
+}
+$('#plus').addEventListener('click', () => change(1));
+$('#minus').addEventListener('click', () => change(-1));
+let armed = false, armT = 0;
+$('#reset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!armed) { armed = true; b.classList.add('arm'); b.textContent = 'Tap again to reset to 0'; armT = setTimeout(() => { armed = false; b.classList.remove('arm'); b.textContent = 'Reset to 0'; }, 4000); return; }
+  clearTimeout(armT); armed = false; b.classList.remove('arm'); b.textContent = 'Reset to 0';
+  change(-n);
+});
+addEventListener('online', send);
+setInterval(send, 10000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+show(); load();
+}
+</script>
+</body>
+</html>

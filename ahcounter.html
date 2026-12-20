@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ah-Counter · The Vibe Coders</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#004165">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#004165;--maroon:#772432;--yellow:#F2DF74;--ink:#1e2327;--sub:#495156;--line:#dde3e4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#eef1f2;color:var(--ink);font:17px/1.45 'Source Sans 3',system-ui,sans-serif}
+h1,h2,button,.club{font-family:Montserrat,'Segoe UI',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 22px}
+.in{max-width:560px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.brand img{width:46px;height:auto;flex:none}
+.club{margin:0;font-weight:700;font-size:14px;line-height:1.25}
+.club span{display:block;font:600 13px 'Source Sans 3',system-ui,sans-serif;color:#b9cbd6}
+h1{margin:0;font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05}
+.hero p{margin:6px 0 0;color:#d6e2e8}
+main{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:18px 16px;margin:0 0 14px}
+h2{margin:0 0 12px;font-weight:800;font-size:20px;color:var(--maroon)}
+label{display:grid;gap:4px;margin:0 0 12px;font-weight:600}
+label small{font-weight:400;color:var(--sub)}
+input{font:18px 'Source Sans 3',system-ui,sans-serif;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;width:100%}
+input:focus{border-color:var(--blue)}
+.btn{width:100%;min-height:56px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:800;font-size:18px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.st{min-height:1.4em;margin:10px 0 0;text-align:center;font-size:15px;color:var(--sub)}
+.st.warn{color:var(--maroon);font-weight:600}
+.hint{margin:0 0 12px;color:var(--sub);font-size:15px}
+.danger{width:100%;min-height:52px;border:2px solid var(--maroon);border-radius:12px;background:#fff;color:var(--maroon);font:700 16px Montserrat,sans-serif;cursor:pointer}
+.danger.arm{background:var(--maroon);color:#fff}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="brand"><img src="tm-logo-white.svg" alt="Toastmasters International"><p class="club">Tanglaw Toastmasters Club<span>The Vibe Coders · 21 December 2026</span></p></div>
+  <h1>Ah-Counter</h1>
+  <p>Tarzan and Jane of the evening</p>
+</div></header>
+
+<main>
+  <form id="f">
+    <section class="card">
+      <h2>Tarzan of the evening</h2>
+      <label>Name<input id="tarzan" maxlength="80" autocomplete="off" placeholder="e.g. TM Omar Khalid"></label>
+      <label>Why <small>(optional)</small><input id="tarzanWhy" maxlength="80" autocomplete="off" placeholder="e.g. 14 “umm”s"></label>
+    </section>
+    <section class="card">
+      <h2>Jane of the evening</h2>
+      <label>Name<input id="jane" maxlength="80" autocomplete="off" placeholder="e.g. TM Sara Ahmed"></label>
+      <label>Why <small>(optional)</small><input id="janeWhy" maxlength="80" autocomplete="off" placeholder="e.g. 9 “so”s"></label>
+    </section>
+    <section class="card">
+      <button class="btn" id="save" type="submit">Save</button>
+      <p class="st" id="st" role="status"></p>
+      <p class="hint" style="margin:12px 0 0">Hidden until your last report. On the Ah-Counter’s report slide, a click on each card discloses the name.</p>
+    </section>
+  </form>
+  <section class="card">
+    <h2 style="color:var(--blue)">Test run</h2>
+    <p class="hint">Empties both names. Use it after practising, before the meeting starts.</p>
+    <button class="danger" id="reset" type="button">Clear both</button>
+  </section>
+</main>
+
+<script>
+{
+/* The voting backend (Google Apps Script) */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
+const KEYS = ['tarzan', 'tarzanWhy', 'jane', 'janeWhy'];
+const $ = s => document.querySelector(s);
+let saved = {}, busy = false;
+const st = (t, warn) => { $('#st').textContent = t; $('#st').classList.toggle('warn', !!warn); };
+const vals = () => Object.fromEntries(KEYS.map(k => [k, $('#' + k).value.replace(/\s+/g, ' ').trim()]));
+const changed = () => KEYS.some(k => (vals()[k] || '') !== (saved[k] || ''));
+
+async function save(v) {
+  busy = true; $('#save').disabled = true; st('Saving…');
+  try {
+    const r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ api: 'report', values: v }) })).json();
+    if (!r.ok) throw new Error(r.msg);
+    saved = r.reports; st('Saved');
+  } catch (e) { st('Not saved: check the connection and tap Save again.', true); }
+  busy = false; $('#save').disabled = false;
+}
+async function load() {
+  try {
+    const r = await (await fetch(API_URL + '?api=reports', { cache: 'no-store' })).json();
+    if (!r.ok) return;
+    const typing = changed();
+    saved = r.reports;
+    if (!typing) KEYS.forEach(k => { $('#' + k).value = saved[k] || ''; });
+    st(typing ? 'You have changes: tap Save.' : 'Saved');
+  } catch (e) { st('Offline: type your names and tap Save when connected.', true); }
+}
+$('#f').addEventListener('submit', e => { e.preventDefault(); if (!busy) save(vals()); });
+$('#f').addEventListener('input', () => { if (changed()) st('You have changes: tap Save.'); });
+let armed = false, armT = 0;
+$('#reset').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!armed) { armed = true; b.classList.add('arm'); b.textContent = 'Tap again to clear both'; armT = setTimeout(() => { armed = false; b.classList.remove('arm'); b.textContent = 'Clear both'; }, 4000); return; }
+  clearTimeout(armT); armed = false; b.classList.remove('arm'); b.textContent = 'Clear both';
+  KEYS.forEach(k => { $('#' + k).value = ''; }); save(vals());
+});
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+load();
+}
+</script>
+</body>
+</html>

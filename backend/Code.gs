@@ -39,11 +39,15 @@
  * Timer's report slide in the deck shows it. Clearing the list on the timer
  * page clears that tab too.
  *
+ * Grammarian and Ah-Counter: grammarian.html keeps the Word of the Day count
+ * and ahcounter.html the Tarzan and Jane of the evening, in the "Reports" tab.
+ * Their report slides in the deck show them when clicked.
+ *
  * If you change this code later, use Deploy > Manage deployments > Edit >
  * Version: New version, so the /exec link stays the same.
  */
 
-const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists', TT = 'Table Topics';
+const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists', TT = 'Table Topics', REPORTS = 'Reports';
 const NONE = 'No vote open', END = 'All voting closed';
 const FIRST_CATEGORY_ROW = 4;
 const ID_RE = /^[a-z0-9-]{8,40}$/i;
@@ -63,6 +67,7 @@ function doGet(e) {
     const p = (e && e.parameter) || {};
     if (p.api === 'results') return results(p.pin);
     if (p.api === 'ttnames') return { ok: true, names: ttNames() };
+    if (p.api === 'reports') return { ok: true, reports: readReports() };
     if (p.api !== 'ballot') return { ok: false, msg: 'Unknown request.' };
     const id = validId(p.id);
     const setup = readBallot();
@@ -80,6 +85,7 @@ function doPost(e) {
     if (body.api === 'clear') return clearByPin(body.pin);
     if (body.api === 'ttname') return ttAdd(body.name);
     if (body.api === 'ttclear') return ttClear();
+    if (body.api === 'report') return saveReport(body.values);
     if (body.api !== 'vote') return { ok: false, msg: 'Unknown request.' };
     const id = validId(body.id);
     if (!id) return { ok: false, msg: 'This phone’s ballot could not be identified. Reload the page and try again.' };
@@ -351,6 +357,56 @@ function ttClear() {
   return { ok: true, names: [] };
 }
 
+/* ---------- Grammarian's and Ah-Counter's results, for their report slides ---------- */
+
+const REPORT_KEYS = { wod: 'Word of the Day: times used', tarzan: 'Tarzan of the evening', tarzanWhy: 'Tarzan: why',
+  jane: 'Jane of the evening', janeWhy: 'Jane: why' };
+
+function reportsSheet() {
+  const ss = book();
+  let t = ss.getSheetByName(REPORTS);
+  if (!t) {
+    t = ss.insertSheet(REPORTS);
+    t.getRange('A1:C1').setValues([['Key', 'What', 'Value']])
+      .setFontWeight('bold').setBackground('#004165').setFontColor('#ffffff');
+    const keys = Object.keys(REPORT_KEYS);
+    t.getRange(2, 1, keys.length, 3).setValues(keys.map(k => [k, REPORT_KEYS[k], k === 'wod' ? 0 : '']));
+    t.setFrozenRows(1);
+    t.setColumnWidth(1, 110); t.setColumnWidth(2, 220); t.setColumnWidth(3, 260);
+  }
+  return t;
+}
+
+function readReports() {
+  const t = reportsSheet(), last = t.getLastRow(), out = { wod: 0, tarzan: '', tarzanWhy: '', jane: '', janeWhy: '' };
+  if (last < 2) return out;
+  for (const [k, , v] of t.getRange(2, 1, last - 1, 3).getDisplayValues()) {
+    if (!(k in out)) continue;
+    out[k] = k === 'wod' ? Math.max(0, Math.min(999, parseInt(v, 10) || 0)) : String(v).trim();
+  }
+  return out;
+}
+
+function saveReport(values) {
+  if (!values || typeof values !== 'object') return { ok: false, msg: 'Nothing to save.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const t = reportsSheet(), last = t.getLastRow();
+    const keys = last > 1 ? t.getRange(2, 1, last - 1, 1).getDisplayValues().map(r => r[0]) : [];
+    for (const k of Object.keys(values)) {
+      if (!(k in REPORT_KEYS)) continue;
+      let v = values[k];
+      v = k === 'wod' ? Math.max(0, Math.min(999, parseInt(v, 10) || 0)) : String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, 80);
+      const i = keys.indexOf(k);
+      if (i >= 0) t.getRange(i + 2, 3).setValue(v);
+      else { t.getRange(t.getLastRow() + 1, 1, 1, 3).setValues([[k, REPORT_KEYS[k], v]]); keys.push(k); }
+    }
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { ok: true, reports: readReports() };
+}
+
 /* ---------- Sheet menu (only in a Sheet the script was made from) ---------- */
 
 function onOpen() {
@@ -448,7 +504,7 @@ function setup() {
     r.setColumnWidth(1, 220); r.setColumnWidth(2, 280);
   }
 
-  ttSheet();
+  ttSheet(); reportsSheet();
   try { onOpen(); ss.setActiveSheet(b); } catch (e) { /* not opened from the Sheet */ }
   toast('Tabs are ready.');
   console.log('Voting Sheet: ' + ss.getUrl());
