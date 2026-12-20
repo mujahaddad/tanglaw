@@ -150,7 +150,14 @@ if (!id || !/^[a-z0-9-]{8,40}$/i.test(id)) {
   try { localStorage.setItem(KEY, id); } catch (e) {}
 }
 
-let S = null, picks = {}, editing = false, sig = '', view = '';
+let S = null, picks = {}, editing = false, sig = '', view = '', shown = [];
+const openCats = () => S.categories.filter(c => c.open);
+
+function mineList() {
+  const l = h('ul', { class: 'mine' });
+  for (const c of S.categories) { const v = S.mine[c.name]; if (v) l.append(h('li', null, [h('span', { text: c.name }), h('b', { text: parts(v)[0] })])); }
+  return l.children.length ? l : null;
+}
 
 function panel(svg, title, text, extra) {
   app.textContent = ''; foot.hidden = true; main.classList.remove('voting');
@@ -158,7 +165,7 @@ function panel(svg, title, text, extra) {
   if (svg) d.innerHTML = svg;
   d.append(h('h3', { text: title }));
   if (text) d.append(h('p', { text }));
-  for (const x of extra || []) d.append(x);
+  for (const x of extra || []) if (x) d.append(x);
   app.append(d);
 }
 
@@ -166,9 +173,9 @@ async function load() {
   try {
     const r = await api({ api: 'ballot', id });
     if (!r.ok) throw new Error(r.msg || 'failed');
-    S = r.state; route();
+    S = r.state; S.mine = S.mine || {}; route();
   } catch (e) {
-    if (view === 'ballot') { later(load, 15000); return; }
+    if (view === 'ballot') { later(load, 12000); return; }
     view = 'error';
     panel(WAIT, 'Can’t reach the ballot box', 'Check your internet connection, then try again.',
       [h('button', { class: 'btn', type: 'button', text: 'Try again', onclick: () => { panel(null, 'Loading…'); load(); } })]);
@@ -176,26 +183,34 @@ async function load() {
 }
 
 function route() {
-  if (S.phase !== 'open') {
+  const open = openCats();
+  if (!open.length) {
     editing = false;
-    if (S.phase === 'before') { view = 'wait'; panel(WAIT, 'Voting opens later tonight', 'Keep this page open. Your ballot appears here as soon as the Vote Counter opens voting.'); later(load, 7000); }
-    else if (S.mine) { view = 'closed'; panel(CHECK, 'Voting is closed', 'Your vote was counted. The winners are announced before the meeting ends.'); later(load, 20000); }
-    else { view = 'closed'; panel(LOCK, 'Voting is closed', 'The Vote Counter is counting the ballots. The winners are announced before the meeting ends.'); later(load, 20000); }
-    return;
+    const any = Object.keys(S.mine).length;
+    if (view !== 'wait' || sig !== 'wait' + any) {
+      view = 'wait'; sig = 'wait' + any;
+      panel(any ? CHECK : WAIT, any ? 'Thanks for voting' : 'Voting opens after each segment',
+        any ? 'The next ballot opens after the next segment. Keep this page open.' : 'Keep this page open. After each segment, its ballot appears here.',
+        [mineList()]);
+    }
+    later(load, 7000); return;
   }
-  if (S.mine && !editing) { done(); later(load, 20000); return; }
-  const nsig = JSON.stringify(S.categories);
-  if (view !== 'ballot' || nsig !== sig) { sig = nsig; ballot(); }
-  later(load, 15000);
+  const todo = open.filter(c => !S.mine[c.name]);
+  if (!todo.length && !editing) { if (view !== 'done') done(); later(load, 10000); return; }
+  const list = editing ? open : todo;
+  const nsig = JSON.stringify(list);
+  if (view !== 'ballot' || nsig !== sig) { sig = nsig; shown = list; ballot(); }
+  later(load, 12000);
 }
 
 function ballot() {
   const y = scrollY; view = 'ballot'; app.textContent = '';
   const form = h('form', { onsubmit: e => { e.preventDefault(); send(); } });
-  S.categories.forEach((c, ci) => {
+  for (const k of Object.keys(picks)) if (!shown.some(c => c.name === k)) delete picks[k];
+  shown.forEach((c, ci) => {
     const fs = h('fieldset', { class: 'card' }, [h('legend', { text: c.name })]);
     if (picks[c.name] && !c.nominees.includes(picks[c.name])) delete picks[c.name];
-    if (!c.nominees.length) fs.append(h('p', { class: 'none', text: 'Names are added during the meeting.' }));
+    if (!c.nominees.length) fs.append(h('p', { class: 'none', text: 'No eligible names yet.' }));
     c.nominees.forEach((n, ni) => {
       const [nm, role] = parts(n), oid = `o${ci}-${ni}`;
       const inp = h('input', { type: 'radio', name: 'c' + ci, id: oid, value: n });
@@ -216,21 +231,23 @@ function ballot() {
   scrollTo(0, y);
 }
 function count() {
-  const n = Object.keys(picks).length, t = S.categories.length;
-  cnt.textContent = n ? `${n} of ${t} categories picked` : 'Pick one person in each category';
+  const n = shown.filter(c => picks[c.name]).length, t = shown.length;
+  cnt.textContent = t === 1 ? (n ? 'Ready to submit' : 'Pick one person') : (n ? `${n} of ${t} picked` : 'Pick one person in each');
   go.disabled = !n;
 }
 const note = t => { const e = $('#note'); if (e) e.textContent = t; };
 
 async function send() {
-  if (!Object.keys(picks).length) return;
+  const out = {};
+  for (const c of shown) if (picks[c.name]) out[c.name] = picks[c.name];
+  if (!Object.keys(out).length) return;
   go.disabled = true; go.textContent = 'Sending…'; note('');
   try {
-    const r = await api({ api: 'vote', id, picks }, true);
-    if (r.ok) { S.mine = r.mine; editing = false; done(); $('#vote').scrollIntoView(); later(load, 20000); return; }
+    const r = await api({ api: 'vote', id, picks: out }, true);
+    if (r.ok) { S.mine = r.mine || S.mine; editing = false; picks = {}; done(); $('#vote').scrollIntoView(); later(load, 10000); return; }
     go.disabled = false; go.textContent = 'Submit vote';
     note(r.msg || 'Your vote did not go through. Tap Submit again.');
-    if (r.closed) { S.phase = 'closed'; route(); }
+    if (r.closed || /closed/.test(r.msg || '')) { view = ''; load(); }
   } catch (e) {
     go.disabled = false; go.textContent = 'Submit vote';
     note('Your vote did not go through. Check your connection and tap Submit again.');
@@ -239,10 +256,11 @@ async function send() {
 
 function done() {
   view = 'done';
-  const list = h('ul', { class: 'mine' });
-  for (const c of S.categories) { const v = S.mine[c.name]; if (v) list.append(h('li', null, [h('span', { text: c.name }), h('b', { text: parts(v)[0] })])); }
-  panel(CHECK, 'Your vote is in', 'Thank you! The winners are announced before the meeting ends.', [list,
-    h('button', { class: 'btn alt', type: 'button', text: 'Change my vote', onclick: () => { editing = true; picks = { ...S.mine }; sig = ''; ballot(); $('#vote').scrollIntoView(); } })]);
+  const open = S.categories.filter(c => c.open);
+  panel(CHECK, 'Your vote is in', 'Thank you! The next ballot opens after the next segment. Keep this page open.', [mineList(),
+    open.length ? h('button', { class: 'btn alt', type: 'button', text: 'Change my vote', onclick: () => {
+      editing = true; picks = {}; for (const c of open) if (S.mine[c.name]) picks[c.name] = S.mine[c.name];
+      sig = ''; route(); $('#vote').scrollIntoView(); } }) : null]);
 }
 
 go.addEventListener('click', send);

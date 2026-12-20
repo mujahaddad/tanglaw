@@ -91,7 +91,7 @@ input{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:48px;padding:8px
   <div class="row"><button class="btn" id="start" type="button">Start</button></div>
   <div class="row"><button class="btn alt" id="demo" type="button">Show the signals</button></div>
 
-  <h2>Tonight’s times</h2>
+  <h2>Tonight’s times: your report</h2>
   <ul class="log" id="log"></ul>
   <button class="clr" id="clear" type="button" hidden>Clear the list</button>
 </div>
@@ -205,11 +205,11 @@ function stop() {
   const s = elapsed(), c = colourAt(s, cur);
   $('#run').hidden = true;
   let verdict;
-  if (s < cur.g - GRACE) verdict = `Under the minimum by <b>${fmt(cur.g - s)}</b>. Does not qualify.`;
-  else if (s < cur.g) verdict = `Under the minimum by <b>${fmt(cur.g - s)}</b>, within the 30-second grace. Qualifies.`;
-  else if (s <= cur.r) verdict = '<b>Within time.</b> Qualifies.';
-  else if (s <= cur.r + GRACE) verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>, within the 30-second grace. Qualifies.`;
-  else verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>. Does not qualify.`;
+  if (s < cur.g - GRACE) verdict = `Under the minimum by <b>${fmt(cur.g - s)}</b>. Not eligible for votes.`;
+  else if (s < cur.g) verdict = `Under the minimum by <b>${fmt(cur.g - s)}</b>, within the 30-second grace. Eligible for votes.`;
+  else if (s <= cur.r) verdict = '<b>Within time.</b> Eligible for votes.';
+  else if (s <= cur.r + GRACE) verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>, within the 30-second grace. Eligible for votes.`;
+  else verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>. Not eligible for votes.`;
   const q = s >= cur.g - GRACE && s <= cur.r + GRACE;
   log.unshift({ who: cur.who, s: Math.round(s), c, q, g: cur.g, r: cur.r });
   save(); renderLog();
@@ -226,7 +226,7 @@ function renderLog() {
   if (!log.length) { $('#log').replaceChildren(h('li', { class: 'empty', text: 'Times appear here as you stop the timer.' })); return; }
   $('#log').replaceChildren(...log.map(x => h('li', null, [
     h('span', { class: 'c', style: 'background:' + COLORS[x.c] }),
-    h('span', null, [x.who, h('small', { text: x.q ? 'Qualifies' : 'Does not qualify' })]),
+    h('span', null, [x.who, h('small', { text: x.q ? 'Eligible for votes' : 'Not eligible' })]),
     h('span', { class: 't', text: fmt(x.s) }),
   ])));
 }
