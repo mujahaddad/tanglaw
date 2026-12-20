@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Vibe Coders · Tanglaw Toastmasters Club</title>
-<meta name="description" content="Tanglaw Toastmasters Club, 13th meeting: The Vibe Coders. Tonight's line-up and the members' vote.">
+<meta name="description" content="Tanglaw Toastmasters Club, 13th meeting: The Vibe Coders. The members' vote.">
 <meta name="theme-color" content="#004165">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,14 +56,6 @@ legend+*{clear:both}
 .btn{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
 .btn:disabled{opacity:.45;cursor:default}
 .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
-.team{list-style:none;margin:0;padding:4px 16px;background:#fff;border-radius:16px}
-.team li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.team li:last-child{border-bottom:0}
-.team .r{color:var(--sub);font-size:15px}
-.team .n{font-weight:700;text-align:right}
-.team .x{grid-column:1/-1;font-size:14px;color:var(--sub)}
-.team .tbc{color:#7f898b;font-weight:600}
-.spk{border-left:4px solid var(--maroon);padding-left:10px!important;margin-left:-14px}
 footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:14px}
 </style>
 </head>
@@ -81,8 +73,6 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
   <h2 class="sec" id="vote">Vote</h2>
   <div id="app" aria-live="polite"><div class="msg"><p>Loading the ballot…</p></div></div>
 
-  <h2 class="sec">Tonight's line-up</h2>
-  <ul class="team" id="team"></ul>
 </main>
 <footer>Tanglaw Toastmasters Club · The Vibe Coders</footer>
 <div class="foot" id="foot" hidden><div class="in"><p id="cnt"></p><button class="btn" id="go" type="button">Submit vote</button></div></div>
@@ -91,18 +81,6 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
 {
 /* Paste the Google Apps Script Web app link (ends in /exec) here: */
 const API_URL = 'https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
-
-const TEAM = [
-  ['Toastmaster of the Evening', 'TM Mujahid Haddad'],
-  ['General Evaluator', 'TM Sultan Anwar'],
-  ['Timer', 'TM Shahad Almutairi'],
-  ['Ah-Counter', 'TM Bashaier Awal'],
-  ['Grammarian', 'TM Rania Kabli'],
-  ['Vote Counter', 'TM Ahmed Jidda'],
-  ['Table Topics Master', 'TM Amani Algahmdi'],
-  ['Speaker 1', 'TM Andrija Mihalic', 'Motor Insurance in Saudi Arabia · Presentation Mastery, Level 4 · Evaluator: TM Hala Hfaiedh'],
-  ['Speaker 2', 'DTM² Saleh M. Ba-Khutma', 'Evaluator: TM Riyadh Alsayed'],
-];
 
 const CHECK = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#F2DF74"/><path d="M200 50a150 150 0 0 1 0 300z" fill="#e6cf55"/><path d="M128 204l50 50l96 -106" fill="none" stroke="#004165" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const WAIT = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#dfe7ea"/><circle cx="200" cy="200" r="104" fill="#fff"/><path d="M200 128v76l52 30" fill="none" stroke="#004165" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -126,13 +104,6 @@ function h(tag, props, kids) {
 }
 const parts = n => { const p = String(n).split(' · '); return [p[0], p.slice(1).join(' · ')]; };
 function later(fn, ms) { clearTimeout(timer); timer = setTimeout(() => document.hidden ? later(fn, ms) : fn(), ms); }
-
-/* line-up */
-$('#team').append(...TEAM.map(([r, n, x]) => h('li', { class: r.startsWith('Speaker') ? 'spk' : '' }, [
-  h('span', { class: 'r', text: r }),
-  h('span', { class: 'n' + (n ? '' : ' tbc'), text: n || 'To be confirmed' }),
-  x ? h('span', { class: 'x', text: x }) : null,
-])));
 
 /* talking to the Google Sheet */
 const ready = /^https:\/\/script\.google\.com\/.+\/exec$/.test(API_URL);
