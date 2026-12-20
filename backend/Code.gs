@@ -9,6 +9,11 @@
  *       Ballot  - the voting switch, the categories and the nominees
  *       Votes   - one row per category per ballot (filled in by the page)
  *       Results - a live count of the votes
+ *     If you made the script at script.google.com instead of from a Sheet,
+ *     setup makes a Sheet called "Tanglaw voting · The Vibe Coders" in your
+ *     Drive and prints its link in the Execution log. Use that Sheet.
+ *     (The Voting menu only appears in a Sheet the script was made from;
+ *     use the dropdown in Ballot!B1 instead.)
  *  4. Click Deploy > New deployment > Select type: Web app.
  *       Execute as: Me
  *       Who has access: Anyone
@@ -153,8 +158,22 @@ function readMine(id) {
   return mine;
 }
 
+// The Sheet this script uses: the one it is attached to (made from
+// Extensions > Apps Script), or else the one setup created for it.
+function book() {
+  const active = SpreadsheetApp.getActive();
+  if (active) return active;
+  const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  if (id) return SpreadsheetApp.openById(id);
+  throw new Error('No Sheet yet. Run setup first.');
+}
+
+function toast(text) {
+  try { book().toast(text, 'Voting', 6); } catch (e) { /* no open Sheet to show it in */ }
+}
+
 function sheet(name) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(name);
+  const sh = book().getSheetByName(name);
   if (!sh) throw new Error('Missing tab "' + name + '". Run setup first.');
   return sh;
 }
@@ -178,25 +197,33 @@ function resetPhase() { setPhase('Not open yet'); }
 
 function setPhase(word) {
   sheet(BALLOT).getRange('B1').setValue(word);
-  SpreadsheetApp.getActive().toast('Voting is now: ' + word, 'Voting', 4);
+  toast('Voting is now: ' + word);
 }
 
 function clearVotes() {
-  const ui = SpreadsheetApp.getUi();
-  if (ui.alert('Clear all votes?', 'This deletes every vote in the Votes tab. It cannot be undone.', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
+  let ui = null;
+  try { ui = SpreadsheetApp.getUi(); } catch (e) { /* run from the script editor */ }
+  if (ui && ui.alert('Clear all votes?', 'This deletes every vote in the Votes tab. It cannot be undone.', ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
     const sh = sheet(VOTES), last = sh.getLastRow();
     if (last > 1) sh.getRange(2, 1, last - 1, 4).clearContent();
   } finally { lock.releaseLock(); }
-  SpreadsheetApp.getActive().toast('All votes cleared.', 'Voting', 4);
+  toast('All votes cleared.');
 }
 
 /* ---------- first-time set-up ---------- */
 
 function setup() {
-  const ss = SpreadsheetApp.getActive();
+  let ss = SpreadsheetApp.getActive();
+  if (!ss) {
+    // Script made at script.google.com, not from a Sheet: use (or make) its own Sheet.
+    const props = PropertiesService.getScriptProperties();
+    const id = props.getProperty('SHEET_ID');
+    ss = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('Tanglaw voting · The Vibe Coders');
+    props.setProperty('SHEET_ID', ss.getId());
+  }
 
   let b = ss.getSheetByName(BALLOT);
   if (!b) {
@@ -237,7 +264,7 @@ function setup() {
     r.setColumnWidth(1, 220); r.setColumnWidth(2, 280);
   }
 
-  onOpen();
-  ss.setActiveSheet(b);
-  ss.toast('Tabs are ready. Next: Deploy > New deployment > Web app.', 'Voting', 8);
+  try { onOpen(); ss.setActiveSheet(b); } catch (e) { /* not opened from the Sheet */ }
+  toast('Tabs are ready. Next: Deploy > New deployment > Web app.');
+  console.log('Voting Sheet: ' + ss.getUrl());
 }
