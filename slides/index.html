@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Vibe Coders meeting</title>
+<meta name="claude:search" content="A slide presenter for a Toastmasters club meeting themed The Vibe Coders. The Toastmaster of the Evening opens with the theme, explains vibe coding, then introduces each role player and speaker, one slide each, with the vibe-coding comparison for every role, a Table Topics prompt picker called The Mystery of Words with five categories of questions, a private script panel and a panel to reorder the slides. Styled in Toastmasters brand colours, Loyal Blue, True Maroon, Cool Gray and Happy Yellow, with the Toastmasters logo beside the club name and flat illustrations of a microphone, timing light, ballot box and lectern. A voting slide shows a QR code that opens the club's online ballot, and an awards slide reveals each winner in turn. Also known as a TME deck, role player introductions or meeting opener.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#004165;--maroon:#772432;--gray:#A9B2B1;--yellow:#F2DF74;--ink:#1e2327;--sub:#495156;--u:min(1vw,1.8vh)}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--blue);color:var(--ink);font:400 17px/1.45 'Source Sans 3','Source Sans Pro','Myriad Pro',system-ui,sans-serif;overflow:hidden}
+h1,h2,.name,.lbl,.kick,.meta,button,.foot{font-family:Montserrat,Gotham,'Segoe UI',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.blue :focus-visible{outline-color:var(--yellow)}
+
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;width:100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow-y:auto;overflow-x:hidden}
+.blue{background:var(--blue);color:#fff}
+.white{background:#fff}
+.pad{min-height:100%;display:flex;flex-direction:column;justify-content:safe center;padding:calc(var(--u)*6) max(20px,calc(var(--u)*7)) max(100px,calc(var(--u)*9))}
+.kick{margin:0;font-weight:700;font-size:max(15px,calc(var(--u)*1.8));color:var(--maroon)}
+.blue .kick{color:var(--yellow)}
+h1{margin:.18em 0 .2em;font-weight:800;font-size:max(46px,calc(var(--u)*8.6));line-height:1;letter-spacing:-.02em}
+h2{margin:.2em 0 .35em;font-weight:800;font-size:max(32px,calc(var(--u)*4.8));line-height:1.05;letter-spacing:-.015em;color:var(--blue)}
+.blue h2{color:#fff}
+h2.big{font-size:max(36px,calc(var(--u)*6));max-width:14em}
+.lead{margin:0;font-size:max(18px,calc(var(--u)*2.2));max-width:40ch;color:var(--sub)}
+.blue .lead{color:#d6e2e8}
+.cur{display:inline-block;width:.36em;height:.78em;margin-left:.08em;background:var(--yellow);vertical-align:-.03em;animation:blink 1.06s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.foot{position:absolute;left:max(20px,calc(var(--u)*3));bottom:max(18px,calc(var(--u)*2.2));margin:0;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;line-height:1.2;color:rgba(255,255,255,.85)}
+.foot::before{content:"";flex:none;width:46px;height:38px;background:url(brand/tm-logo-white.svg) center/contain no-repeat}
+.white .foot::before{background-image:url(brand/tm-logo-color.svg)}
+.kick.brand{display:flex;align-items:center;gap:.7em}
+.kick.brand::before{content:"";flex:none;width:2.4em;height:2em;background:url(brand/tm-logo-white.svg) center/contain no-repeat}
+.white .foot{color:var(--blue)}
+
+.cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;gap:calc(var(--u)*4)}
+.cover svg{width:100%;max-height:68vh;display:block}
+.when{margin:calc(var(--u)*2.4) 0 0;display:grid;gap:.25em;font-size:max(17px,calc(var(--u)*2.05));color:#d6e2e8}
+.when b{color:#fff;font-weight:600}
+
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:calc(var(--u)*1.2);margin:calc(var(--u)*4) 0 calc(var(--u)*3)}
+.steps span{font:800 max(20px,calc(var(--u)*3))/1 Montserrat,sans-serif;padding:.55em .85em;border-radius:.35em}
+.steps i{font:700 max(20px,calc(var(--u)*2.6)) Montserrat,sans-serif;font-style:normal;color:var(--gray)}
+.s1{background:var(--blue);color:#fff}.s2{background:var(--maroon);color:#fff}.s3{background:var(--gray);color:var(--ink)}.s4{background:var(--yellow);color:var(--blue)}
+.src{margin:0;font-size:max(14px,calc(var(--u)*1.4));color:#5d666b;max-width:70ch}
+
+
+
+.role{display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);background:#fff}
+.art{--sh:#00304b;position:relative;background:var(--blue);display:grid;place-items:center;padding:calc(var(--u)*4) calc(var(--u)*4) calc(var(--u)*7)}
+.mar .art{--sh:#55161f;background:var(--maroon)}
+.art svg{width:min(100%,calc(var(--u)*36));height:auto;display:block}
+.art .foot{color:#fff}
+.txt{display:flex;flex-direction:column;justify-content:safe center;padding:calc(var(--u)*4) max(20px,calc(var(--u)*6)) max(92px,calc(var(--u)*8.5)) max(20px,calc(var(--u)*5))}
+.lbl{margin:0;font-weight:700;font-size:max(16px,calc(var(--u)*2));color:var(--maroon)}
+.name{margin:.14em 0 .26em;font-weight:800;font-size:max(36px,calc(var(--u)*5.6));line-height:1.02;letter-spacing:-.015em;color:var(--blue)}
+.tbc{color:#7f898b!important}
+.meta{margin:0 0 .6em;font-weight:700;font-size:max(19px,calc(var(--u)*2.3));line-height:1.2;color:var(--ink)}
+mark{background:linear-gradient(transparent 58%,var(--yellow) 58%);color:inherit;padding:0 .08em}
+.vibe{margin:0 0 .7em;font-size:max(18px,calc(var(--u)*1.95));line-height:1.4;max-width:42ch;color:var(--ink);font-weight:600}
+.does{margin:0;font-size:max(17px,calc(var(--u)*1.8));max-width:42ch;color:var(--sub)}
+.facts{display:flex;flex-wrap:wrap;gap:calc(var(--u)*1.2) calc(var(--u)*3.6);margin:calc(var(--u)*2.2) 0 0}
+.facts dt{font-size:max(14px,calc(var(--u)*1.4));color:#5d666b}
+.facts dd{margin:0;font:700 max(17px,calc(var(--u)*2))/1.25 Montserrat,sans-serif;color:var(--blue)}
+#timer .art{align-content:center;gap:calc(var(--u)*1.4);padding-top:calc(var(--u)*2.5)}
+#timer .art svg{width:min(100%,calc(var(--u)*25))}
+.sigs{display:grid;gap:calc(var(--u)*.7);margin:0;width:min(100%,calc(var(--u)*36))}
+.sigs div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:calc(var(--u)*.6);border-bottom:1px solid rgba(255,255,255,.18)}
+.sigs dt{font:700 max(14px,calc(var(--u)*1.6)) Montserrat,sans-serif;color:#fff}
+.sigs dd{margin:0;display:flex;gap:6px}
+.sigs i{display:grid;place-items:center;min-width:2.5em;height:1.9em;padding:0 .4em;border-radius:.5em;font:700 max(13px,calc(var(--u)*1.45)) Montserrat,sans-serif;font-style:normal;color:#fff}
+.sigs .g{background:#1f9d55}.sigs .y{background:#f5c400;color:#3a2d00}.sigs .r{background:#c8102e}
+.qt::before{content:"“"}.qt::after{content:"”"}
+.wod{margin-top:calc(var(--u)*2);padding:calc(var(--u)*1.3) calc(var(--u)*2.2);background:var(--blue);color:#fff;border-radius:calc(var(--u)*1.2);max-width:36em}
+.wod p{margin:0}
+.wod .k{font:700 max(14px,calc(var(--u)*1.45)) Montserrat,sans-serif;color:var(--yellow)}
+.wod .w{font:800 max(24px,calc(var(--u)*3.1))/1.1 Montserrat,sans-serif;margin:.1em 0}
+.wod .w.tbc{color:#c9d3d6!important}
+.wod .d{font-size:max(17px,calc(var(--u)*1.9));color:#d6e2e8}
+.qrw{display:grid;justify-items:center;gap:calc(var(--u)*1.4);width:min(100%,max(220px,calc(var(--u)*36)))}
+.qr{width:100%;aspect-ratio:1;background:#fff;border-radius:calc(var(--u)*1.6);padding:calc(var(--u)*1.6);display:grid;place-items:center}
+.art .qr svg{width:100%;height:100%;display:block}
+.qrph{margin:0;padding:0 8%;text-align:center;color:#5d666b;font:700 max(15px,calc(var(--u)*1.8))/1.3 Montserrat,sans-serif;overflow-wrap:anywhere}
+.qrcap{margin:0;color:#fff;font:700 max(15px,calc(var(--u)*1.8)) Montserrat,sans-serif;text-align:center}
+.steps{list-style:none;margin:calc(var(--u)*.6) 0 calc(var(--u)*1.6);padding:0;display:grid;gap:calc(var(--u)*1.1);counter-reset:st}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:calc(var(--u)*1.4);align-items:center;counter-increment:st}
+.steps li>*{grid-column:2;margin:0;padding:0;display:block}
+.steps li::before{content:counter(st);grid-row:1/4;display:grid;place-items:center;width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);min-width:34px;min-height:34px;border-radius:50%;background:var(--maroon);color:#fff;font:800 max(15px,calc(var(--u)*2)) Montserrat,sans-serif}
+.steps b{font:700 max(13px,calc(var(--u)*1.4)) Montserrat,sans-serif;color:var(--maroon);text-transform:uppercase;letter-spacing:.04em}
+.steps span{font:800 max(18px,calc(var(--u)*2.6))/1.15 Montserrat,sans-serif;color:var(--blue)}
+.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
+.vcats{list-style:none;margin:0 0 calc(var(--u)*1.8);padding:0;display:flex;flex-wrap:wrap;gap:calc(var(--u)*.9)}
+.vcats li{padding:.35em .8em;border-radius:.4em;background:#e9eff2;color:var(--blue);font:700 max(15px,calc(var(--u)*1.75)) Montserrat,sans-serif}
+.awards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*2);margin-top:calc(var(--u)*2.4);max-width:calc(var(--u)*124)}
+.aw{display:flex;flex-direction:column;justify-content:center;gap:.3em;min-height:calc(var(--u)*12.5);padding:calc(var(--u)*2) calc(var(--u)*2.6);border:0;border-radius:calc(var(--u)*1.4);background:#00304b;color:#fff;text-align:left;cursor:pointer;transition:background .35s}
+.aw .c{font:700 max(15px,calc(var(--u)*1.9))/1.2 Montserrat,sans-serif;color:var(--yellow)}
+.aw .w,.aw .q{font:800 max(24px,calc(var(--u)*3.6))/1.08 Montserrat,sans-serif;letter-spacing:-.01em}
+.aw .w{color:var(--blue)}
+.aw .q{color:#4f7c95}
+.aw:not(.on) .w,.aw.on .q{display:none}
+.aw.on{background:#fff}
+.aw.on .c{color:var(--maroon)}
+.fg .full{grid-column:1/-1}
+@media(max-width:760px),(max-aspect-ratio:1/1){
+  .awards{grid-template-columns:minmax(0,1fr)}
+  .cover{grid-template-columns:minmax(0,1fr)}.cover svg{max-height:32vh;order:-1}
+  .role{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto}
+  .art{padding:28px 20px 52px}.art svg{width:min(64vw,32vh)}
+}
+
+#notes{position:fixed;left:max(12px,2vw);right:max(12px,2vw);bottom:calc(max(12px,2vh) + 64px);max-height:36vh;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;padding:14px 20px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:4;font-size:19px;line-height:1.5}
+#notes .h{margin:0 0 6px;font:700 13px Montserrat,sans-serif;color:var(--maroon)}
+#notes p{margin:0 0 .55em;max-width:75ch}
+#notes p:last-child{margin:0}
+#notes b{color:var(--blue)}
+
+.bar{position:fixed;right:max(12px,2vw);bottom:max(12px,2vh);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:2px;background:rgba(255,255,255,.96);border-radius:12px;padding:4px;box-shadow:0 6px 24px rgba(0,0,0,.22);max-width:calc(100vw - 24px)}
+.bar button{min-height:44px;min-width:44px;padding:0 12px;border:0;border-radius:9px;background:transparent;color:var(--blue);font-weight:700;font-size:14px;cursor:pointer}
+.bar button:hover{background:#e8eef0}
+.bar button[aria-pressed=true]{background:var(--blue);color:#fff}
+.bar button:disabled{opacity:.35;cursor:default}
+.bar .arw{font-size:20px}
+.pos{font:700 14px Montserrat,sans-serif;color:var(--blue);min-width:4.4em;text-align:center}
+claude-share{display:inline-flex}
+@media(max-width:560px){.bar .wide{display:none}}
+
+dialog{border:0;border-radius:16px;padding:0;width:min(760px,calc(100vw - 24px));max-height:calc(100% - 24px);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,30,48,.62)}
+dialog form{padding:22px 24px 24px}
+dialog h2{font-size:26px;margin:0 0 2px}
+dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 8px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px}
+.fg label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+.fg input{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:44px;padding:8px 12px;border:1px solid var(--gray);border-radius:10px;color:var(--ink);width:100%;background:#fff}
+.drow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--gray);background:#fff;color:var(--blue);font-weight:700;font-size:15px;cursor:pointer}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.note{font-size:14px;color:var(--sub);margin:6px 0 0}
+#olist{list-style:none;margin:14px 0 0;padding:0;counter-reset:o}
+#olist li{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #e3e7e8;counter-increment:o}
+#olist li::before{content:counter(o);width:1.8em;flex:none;color:var(--sub);font:700 14px Montserrat,sans-serif}
+#olist span{flex:1;font-weight:600;font-size:17px}
+#olist .btn{min-width:44px;padding:0;font-size:18px}
+#olist .btn:disabled{opacity:.3;cursor:default}
+
+.tt{--gold:#f3d18b;--gold2:#e9c47d;--lav:#c7b8db;background:radial-gradient(ellipse at 50% 0,#4a2f70 0,#382455 25%,#100c20 78%);color:#f8edda;display:flex;flex-direction:column;justify-content:safe center;padding:calc(var(--u)*2.2) max(20px,calc(var(--u)*5)) max(70px,calc(var(--u)*6.8))}
+.tt::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 78%,rgba(233,196,125,.10),transparent 32%),radial-gradient(circle at 88% 22%,rgba(150,110,210,.18),transparent 35%)}
+.tth{position:relative;text-align:center;margin-bottom:calc(var(--u)*1.4)}
+.tth .star{margin:0;font-size:max(22px,calc(var(--u)*2.6));line-height:1;color:var(--gold)}
+.tmimg{display:block;margin:0 auto;height:max(30px,calc(var(--u)*2.8));width:auto}
+.tth .eb{margin:.5em 0 0;letter-spacing:.22em;font:600 max(11px,calc(var(--u)*1.25)) 'Source Sans 3',sans-serif;color:var(--gold2);text-transform:uppercase}
+.tth h2{margin:.12em 0 .12em;font:700 max(34px,calc(var(--u)*4.7))/1.02 Georgia,'Times New Roman',serif;color:var(--gold);letter-spacing:0;text-shadow:0 0 28px rgba(243,209,139,.25)}
+.tth .sub{margin:0;font-size:max(16px,calc(var(--u)*1.75));color:var(--lav)}
+.ttb{position:relative;display:grid;grid-template-columns:minmax(0,44fr) minmax(0,56fr);gap:calc(var(--u)*3);align-items:stretch}
+.ttl{display:flex;flex-direction:column;gap:calc(var(--u)*.8)}
+.ttl input{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:46px;padding:10px 14px;border:1px solid #695583;border-radius:12px;background:#1c152e;color:#fff;width:100%}
+.ttl input::placeholder{color:#a898bd}
+.ttl input:focus-visible,.tt button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*.9)}
+.tt button{min-height:44px;border:1px solid #8b70a6;border-radius:14px;background:#2b2044;color:#fff;cursor:pointer;font:600 max(15px,calc(var(--u)*1.55))/1.15 system-ui,'Segoe UI',sans-serif;padding:8px 12px;touch-action:manipulation;transition:background .2s,transform .15s,border-color .2s}
+.cats button{display:flex;align-items:center;gap:12px;text-align:left;padding:calc(var(--u)*.45) 14px}
+.cats button:last-child{grid-column:span 2;justify-content:center}
+.cats button:last-child .lb{flex:none}
+.cats button:hover:not(:disabled){background:#3a2b5c;border-color:var(--gold2);transform:translateY(-2px)}
+.cats .em{flex:none;font-size:max(24px,calc(var(--u)*2.8));line-height:1;font-family:'Segoe UI Emoji','Apple Color Emoji','Noto Color Emoji',sans-serif}
+.cats .lb{flex:1;font-weight:700}
+.cats small{display:block;margin-top:3px;font-size:12px;font-weight:400;color:var(--lav)}
+.tt button:disabled{opacity:.4;cursor:default;transform:none}
+.tta{display:flex;gap:8px}
+.tta button{flex:1}
+.tta .go{background:var(--gold2);border-color:var(--gold2);color:#211731;font-weight:700}
+.tta .go:hover:not(:disabled){background:var(--gold)}
+.ttc{display:flex;align-items:center;gap:10px;margin:0;font-size:13px;color:var(--lav)}
+.ttc .bar2{flex:1;height:5px;border-radius:10px;background:#443554;overflow:hidden}
+.ttc .bar2 b{display:block;height:100%;background:var(--gold2);transition:width .3s}
+.ttc button{border:0;background:none;text-decoration:underline;color:var(--gold2);font-size:13px;padding:0 4px}
+.ttq{display:flex;flex-direction:column}
+.panel{flex:1;border:1px solid #9a784b;border-radius:20px;background:rgba(33,23,49,.88);box-shadow:0 0 40px rgba(233,196,125,.08) inset,0 18px 50px rgba(0,0,0,.35);padding:calc(var(--u)*3) calc(var(--u)*3.2);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:0}
+.panel .eb{margin:0;letter-spacing:.22em;font:600 max(12px,calc(var(--u)*1.3)) 'Source Sans 3',sans-serif;color:var(--gold2);text-transform:uppercase}
+.panel .q{margin:.45em 0 .4em;font:400 max(24px,calc(var(--u)*3.3))/1.25 Georgia,'Times New Roman',serif;color:#fff8ea}
+.panel .q.idle{color:#e9dcc6}
+.panel .who{margin:0;font-size:max(16px,calc(var(--u)*1.9));color:var(--lav)}
+.panel .who b{color:var(--gold)}
+.reveal{animation:reveal .65s ease both}
+@keyframes reveal{from{opacity:0;transform:scale(.94) translateY(8px);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+.ttq details{margin-top:6px;font-size:14px;color:#d9c9e8;text-align:left}
+.ttq summary{cursor:pointer;color:var(--gold2);min-height:28px}
+.ttq ol{margin:4px 0 0;padding-left:1.4em;max-height:18vh;overflow:auto}
+.ttq li{padding:3px 0}
+.credit{margin:2px 0 0;font-size:13px;line-height:1.3;color:var(--gold2)}
+.credit small{color:var(--lav)}
+@media(max-width:760px),(max-aspect-ratio:1/1){.ttb{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.reveal{animation:none}.cats button:hover:not(:disabled){transform:none}}
+@media(prefers-reduced-motion:reduce){.cur{animation:none}.aw{transition:none}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck" aria-label="The Vibe Coders: theme and role players">
+
+<section class="slide blue" id="welcome" aria-label="Welcome">
+  <div class="pad cover">
+    <div>
+      <p class="kick brand">Tanglaw Toastmasters Club</p>
+      <h1>The Vibe Coders<span class="cur" aria-hidden="true"></span></h1>
+      <p class="lead">13th meeting of the Toastmasters year 2026–2027</p>
+      <div class="when">
+        <span><b>Monday, 21 December 2026</b></span>
+        <span>7:45 PM – 10:30 PM · J-Hub</span>
+        <span>Toastmaster of the Evening: <b data-f="tme">Mujahid Haddad</b></span>
+      </div>
+    </div>
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="338" rx="168" ry="14" fill="#00304b"/>
+      <rect x="70" y="128" width="260" height="172" rx="14" fill="#e8eded"/>
+      <path d="M200 128 h116 a14 14 0 0 1 14 14 v144 a14 14 0 0 1 -14 14 h-116z" fill="#cfd6d5"/>
+      <rect x="84" y="142" width="232" height="144" rx="6" fill="#002b44"/>
+      <rect x="100" y="160" width="54" height="10" rx="5" fill="#F2DF74"/><rect x="162" y="160" width="86" height="10" rx="5" fill="#fff" opacity=".85"/>
+      <rect x="118" y="182" width="112" height="10" rx="5" fill="#A9B2B1"/>
+      <rect x="118" y="204" width="66" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="192" y="204" width="48" height="10" rx="5" fill="#F2DF74"/>
+      <rect x="100" y="226" width="40" height="10" rx="5" fill="#c98793"/><rect x="148" y="226" width="96" height="10" rx="5" fill="#A9B2B1"/>
+      <rect x="100" y="250" width="16" height="18" fill="#F2DF74"/>
+      <path d="M36 300 h328 l-22 26 h-284 z" fill="#d6dcdb"/>
+      <path d="M36 300 h328 l-4 5 h-320 z" fill="#f3f6f6"/>
+      <rect x="170" y="300" width="60" height="7" rx="3" fill="#A9B2B1"/>
+      <path d="M232 30 h132 a20 20 0 0 1 20 20 v54 a20 20 0 0 1 -20 20 h-74 l-30 26 v-26 h-28 a20 20 0 0 1 -20 -20 v-54 a20 20 0 0 1 20 -20z" fill="#fff"/>
+      <text x="298" y="94" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="44" fill="#772432">&lt;/&gt;</text>
+    </svg>
+  </div>
+  <div class="nt" hidden>
+    <p>Good evening, fellow Toastmasters and dear guests! Welcome to the 13th meeting of our Toastmasters year at Tanglaw Toastmasters Club.</p>
+    <p>I'm <b data-f="tme">Mujahid Haddad</b>, your Toastmaster of the Evening, and tonight we are all The Vibe Coders.</p>
+  </div>
+</section>
+
+<section class="slide white" id="theme" aria-label="Tonight's theme">
+  <div class="pad">
+    <p class="kick">Tonight's theme</p>
+    <h2>What is vibe coding?</h2>
+    <p class="lead">You describe what you want in plain words, an AI writes the code, and you steer by feel until it works.</p>
+    <div class="steps" aria-label="How vibe coding works">
+      <span class="s1">Describe</span><i aria-hidden="true">→</i><span class="s2">Generate</span><i aria-hidden="true">→</i><span class="s3">Test</span><i aria-hidden="true">→</i><span class="s4">Ship</span>
+    </div>
+    <p class="src">The phrase was coined by AI researcher Andrej Karpathy in early 2025, and Collins Dictionary named "vibe coding" its Word of the Year for 2025.</p>
+  </div>
+  <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  <div class="nt" hidden>
+    <p>Tonight's theme is The Vibe Coders. Vibe coding is a way of building software where you don't type every line yourself.</p>
+    <p>You describe what you want in plain words, an AI writes the code, and you steer by feel: try it, test it, ship it.</p>
+    <p>AI researcher Andrej Karpathy coined the phrase in early 2025, and by the end of that year Collins Dictionary had named it its Word of the Year.</p>
+  </div>
+</section>
+
+<section class="slide role" id="general-evaluator" aria-label="General Evaluator">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="206" cy="364" rx="128" ry="12" fill="var(--sh)"/>
+      <rect x="92" y="62" width="196" height="290" rx="16" fill="#A9B2B1"/>
+      <path d="M190 62 h82 a16 16 0 0 1 16 16 v258 a16 16 0 0 1 -16 16 h-82z" fill="#8f9b9a"/>
+      <rect x="110" y="96" width="160" height="238" rx="6" fill="#fff"/>
+      <rect x="150" y="46" width="80" height="34" rx="10" fill="#772432"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M128 136 l10 10 l18 -20" stroke="#004165" stroke-width="7"/><path d="M174 136 h74" stroke="#A9B2B1" stroke-width="8"/>
+        <path d="M128 184 l10 10 l18 -20" stroke="#004165" stroke-width="7"/><path d="M174 184 h56" stroke="#A9B2B1" stroke-width="8"/>
+        <path d="M128 232 l10 10 l18 -20" stroke="#004165" stroke-width="7"/><path d="M174 232 h66" stroke="#A9B2B1" stroke-width="8"/>
+        <path d="M134 284 h0" stroke="#A9B2B1" stroke-width="12"/><path d="M174 284 h44" stroke="#A9B2B1" stroke-width="8"/>
+      </g>
+      <circle cx="268" cy="252" r="58" fill="#fff" fill-opacity=".3" stroke="#F2DF74" stroke-width="16"/>
+      <path d="M236 224 a40 40 0 0 1 30 -16" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+      <path d="M310 294 l44 44" stroke="#772432" stroke-width="24" stroke-linecap="round"/>
+    </svg>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">General Evaluator</p>
+    <h2 class="name" data-f="ge">Sultan Anwar</h2>
+    <p class="meta"><mark>Tonight's code reviewer-in-chief</mark></p>
+    <p class="vibe">In vibe coding, every build gets a code review: kind, specific, and aimed at the next release.</p>
+    <p class="does">Reviews the whole meeting: every role, every transition, every detail. Leads the evaluation team and closes with the General Evaluator's report.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Every build needs a reviewer. Our General Evaluator tonight is <b data-f="ge">Sultan Anwar</b>, who will review the whole meeting, from the first word to the last.</p>
+    <p><b data-f="ge">Sultan Anwar</b>, please tell us about your role.</p>
+  </div>
+</section>
+
+<section class="slide role" id="timer" aria-label="Timer">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="368" rx="150" ry="12" fill="var(--sh)"/>
+      <g transform="rotate(-14 96 220)"><rect x="40" y="96" width="112" height="226" rx="18" fill="#16232b"/><rect x="48" y="112" width="96" height="194" rx="10" fill="#1f9d55"/><text x="96" y="214" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="17" fill="#fff">GREEN</text></g>
+      <g transform="rotate(14 304 220)"><rect x="248" y="96" width="112" height="226" rx="18" fill="#16232b"/><rect x="256" y="112" width="96" height="194" rx="10" fill="#c8102e"/><text x="304" y="214" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="17" fill="#fff">RED</text></g>
+      <rect x="140" y="70" width="120" height="242" rx="20" fill="#0f1a20"/><rect x="149" y="87" width="102" height="208" rx="11" fill="#f5c400"/><rect x="186" y="77" width="28" height="5" rx="2.5" fill="#2b3a43"/><text x="200" y="196" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="18" fill="#3a2d00">YELLOW</text>
+    </svg>
+    <dl class="sigs">
+        <div><dt>Speaker 1 · Andrija</dt><dd><i class="g">15</i><i class="y">17</i><i class="r">20</i></dd></div>
+        <div><dt>Speaker 2 · Saleh</dt><dd><i class="g">5</i><i class="y">6</i><i class="r">7</i></dd></div>
+        <div><dt>Table Topics</dt><dd><i class="g">1</i><i class="y">1:30</i><i class="r">2</i></dd></div>
+        <div><dt>Evaluations</dt><dd><i class="g">2</i><i class="y">2:30</i><i class="r">3</i></dd></div>
+    </dl>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Timer</p>
+    <h2 class="name" data-f="timer">Shahad Almutairi</h2>
+    <p class="meta"><mark>Tonight's profiler</mark></p>
+    <p class="vibe">In vibe coding, a profiler measures how long every part of the app takes. Tonight, every speech gets profiled.</p>
+    <p class="does">Her phone shows each signal on its whole screen. She reports every time and who is eligible for votes.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Every app needs a profiler, someone watching performance second by second. Ours tonight is <b data-f="timer">Shahad Almutairi</b>.</p>
+    <p><b data-f="timer">Shahad Almutairi</b>, please explain the timing rules and show us the signals on your phone.</p>
+  </div>
+</section>
+
+<section class="slide role" id="ah-counter" aria-label="Ah-Counter">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="206" cy="366" rx="112" ry="12" fill="var(--sh)"/>
+      <rect x="186" y="66" width="28" height="36" fill="#A9B2B1"/>
+      <rect x="166" y="46" width="68" height="28" rx="8" fill="#772432"/>
+      <circle cx="206" cy="226" r="128" fill="#eef2f2"/>
+      <path d="M206 98 a128 128 0 0 1 0 256z" fill="#cdd4d3"/>
+      <circle cx="206" cy="226" r="104" fill="none" stroke="#A9B2B1" stroke-width="6"/>
+      <rect x="128" y="190" width="156" height="72" rx="10" fill="#16232b"/>
+      <text x="206" y="242" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="50" letter-spacing="6" fill="#F2DF74">003</text>
+      <path d="M30 40 h104 a18 18 0 0 1 18 18 v38 a18 18 0 0 1 -18 18 h-52 l-24 22 v-22 h-28 a18 18 0 0 1 -18 -18 v-38 a18 18 0 0 1 18 -18z" fill="#fff"/>
+      <text x="82" y="92" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="40" fill="#004165">um</text>
+      <path d="M44 80 h76" stroke="#772432" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Ah-Counter</p>
+    <h2 class="name" data-f="ah">Bashaier Awal</h2>
+    <p class="meta"><mark>Tonight's linter</mark></p>
+    <p class="vibe">In vibe coding, a linter flags the small slips before the code ships. Tonight, it flags the ums and ahs.</p>
+    <p class="does">Listens for filler sounds and words, like ah, um, er, so and you know, and for repeated words. Reports the count so each of us can speak with fewer crutches.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>A good linter catches the little problems before they ship. Ours tonight is <b data-f="ah">Bashaier Awal</b>, listening for every ah, um and so.</p>
+    <p><b data-f="ah">Bashaier Awal</b>, please explain your role.</p>
+  </div>
+</section>
+
+<section class="slide role" id="grammarian" aria-label="Grammarian">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="354" rx="156" ry="13" fill="var(--sh)"/>
+      <path d="M40 146 Q120 124 200 152 Q280 124 360 146 V340 Q280 318 200 346 Q120 318 40 340Z" fill="#772432"/>
+      <path d="M54 134 Q128 112 200 140 V328 Q128 302 54 320Z" fill="#fff"/>
+      <path d="M346 134 Q272 112 200 140 V328 Q272 302 346 320Z" fill="#dfe5e4"/>
+      <g fill="none" stroke="#A9B2B1" stroke-width="6" stroke-linecap="round">
+        <path d="M78 168 Q130 154 178 172"/><path d="M78 198 Q130 184 178 202"/><path d="M78 228 Q130 214 178 232"/><path d="M78 258 Q118 246 150 254"/>
+        <path d="M222 172 Q270 154 322 168"/><path d="M222 202 Q270 184 322 198"/><path d="M222 232 Q270 214 300 222"/>
+      </g>
+      <path d="M266 124 v124 l14 -14 l14 14 v-134z" fill="#F2DF74"/>
+      <text x="200" y="98" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="80" fill="#F2DF74">Aa</text>
+    </svg>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Grammarian</p>
+    <h2 class="name" data-f="gram" data-empty="To be confirmed">Rania Kabli</h2>
+    <p class="meta"><mark>Tonight's type checker</mark></p>
+    <p class="vibe">In vibe coding, a type checker makes sure every value is the right type. Tonight, it checks every word.</p>
+    <p class="does">Introduces the Word of the Day and notes who uses it. Listens for great phrases and slips in language, and reports at the end.</p>
+    <div class="wod">
+      <p class="k">Word of the Day</p>
+      <p class="w tbc" data-f="wotd" data-empty="To be announced">To be announced</p>
+      <p class="d" data-opt hidden><span data-f="wotdm"></span></p>
+    </div>
+  </div>
+  <div class="nt" hidden>
+    <p>Our type checker makes sure every word is the right type. Tonight's Grammarian is <b data-f="gram" data-empty="our Grammarian">Rania Kabli</b>, who also brings us the Word of the Day: <b data-f="wotd" data-empty="(to be announced)">(to be announced)</b>.</p>
+    <p>Please share the Word of the Day and explain your role.</p>
+  </div>
+</section>
+
+<section class="slide role" id="vote-counter" aria-label="Vote Counter">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="206" cy="360" rx="144" ry="13" fill="var(--sh)"/>
+      <g transform="rotate(-16 200 112)"><rect x="162" y="38" width="80" height="108" rx="6" fill="#fff"/><path d="M182 92 l14 14 l26 -30" fill="none" stroke="#772432" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <path d="M86 178 L200 142 L322 178 L208 216Z" fill="#e3e8e8"/>
+      <path d="M150 182 L236 154" stroke="#16232b" stroke-width="11" stroke-linecap="round"/>
+      <path d="M86 178 L208 216 V348 L86 308Z" fill="#fff"/>
+      <path d="M208 216 L322 178 V308 L208 348Z" fill="#c6cecd"/>
+      <path d="M86 240 L208 278 V300 L86 262Z" fill="#004165"/>
+      <path d="M208 278 L322 240 V262 L208 300Z" fill="#002b44"/>
+    </svg>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Vote Counter</p>
+    <h2 class="name" data-f="vote">Ahmad Jidda</h2>
+    <p class="meta"><mark>Tonight's build server</mark></p>
+    <p class="vibe">In vibe coding, the build server compiles everything and decides what gets deployed. Tonight, it compiles the ballots.</p>
+    <p class="does">Runs tonight's online ballot, counts the votes and compiles the results for the awards.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Every build runs through a server that decides what gets deployed. Ours tonight is <b data-f="vote">Ahmad Jidda</b>, who will compile every ballot for tonight's awards.</p>
+    <p><b data-f="vote">Ahmad Jidda</b>, please explain how voting works tonight.</p>
+  </div>
+</section>
+
+<section class="slide role" id="table-topics" aria-label="Table Topics Master">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="356" rx="132" ry="13" fill="var(--sh)"/>
+      <rect x="110" y="78" width="180" height="250" rx="18" fill="#A9B2B1" transform="rotate(-12 200 203)"/>
+      <rect x="110" y="78" width="180" height="250" rx="18" fill="#dbe1e0" transform="rotate(6 200 203)"/>
+      <rect x="110" y="78" width="180" height="250" rx="18" fill="#fff"/>
+      <text x="200" y="268" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="200" fill="#772432">?</text>
+      <g stroke="#F2DF74" stroke-width="9" stroke-linecap="round"><path d="M318 66 l14 -22"/><path d="M336 96 l26 -8"/><path d="M298 50 l-2 -26"/></g>
+    </svg>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Table Topics Master</p>
+    <h2 class="name" data-f="ttm">Amani Algahmdi</h2>
+    <p class="meta"><mark>Tonight's prompt engineer</mark></p>
+    <p class="vibe">In vibe coding, everything starts with a prompt. A Table Topic is a prompt answered live, with no time to prepare.</p>
+    <p class="does">Leads Table Topics and hands out the prompts. Each speaker has one to two minutes. Tonight, the speaker is the AI.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Every vibe coder starts with a prompt. Our prompt engineer tonight is <b data-f="ttm">Amani Algahmdi</b>. When Amani hands you a prompt, there's no time to prepare: tonight, you are the AI.</p>
+    <p><b data-f="ttm">Amani Algahmdi</b>, please tell us about Table Topics.</p>
+  </div>
+</section>
+
+<section class="slide tt" id="tt-game" aria-label="Table Topics: The Mystery of Words">
+  <div class="tth">
+    <p class="star"><img src="brand/tm-logo-white.svg" alt="Toastmasters International" class="tmimg"></p>
+    <p class="eb">Tanglaw Toastmasters · The Vibe Coders</p>
+    <h2>The Mystery of Words</h2>
+    <p class="sub">Choose your destiny. Speak your mind.</p>
+  </div>
+  <div class="ttb">
+    <div class="ttl">
+      <input id="tt-name" maxlength="80" autocomplete="off" placeholder="Speaker's name (optional)" aria-label="Speaker's name">
+      <div class="cats" id="tt-cats"></div>
+      <div class="tta"><button class="go" id="tt-rand">✦ Surprise me</button><button id="tt-next">Next speaker</button></div>
+      <p class="ttc"><span id="tt-count">0 / 50 questions revealed</span><span class="bar2"><b id="tt-bar" style="width:0"></b></span><button id="tt-reset">Reset</button></p>
+      <p class="credit">Created by <span data-f="ttm">Amani Algahmdi</span><br><small>Table Topics Master · Tanglaw Toastmasters</small></p>
+    </div>
+    <div class="ttq">
+      <div class="panel" id="tt-panel" aria-live="polite">
+        <p class="eb" id="tt-tag">Your adventure awaits</p>
+        <p class="q idle" id="tt-q">Choose a world to reveal your challenge.</p>
+        <p class="who" id="tt-who"></p>
+      </div>
+      <details><summary id="tt-sum">Session history (0)</summary><ol id="tt-hist"></ol></details>
+    </div>
+  </div>
+  <div class="nt" hidden>
+    <p>Type the speaker's name, then pick a world or press Surprise me. Each question is used once. Next speaker clears the name.</p>
+  </div>
+</section>
+
+<section class="slide role" id="voting" aria-label="Report and vote: Table Topics">
+  <div class="art">
+    <div class="qrw">
+      <div class="qr"><p class="qrph">Add the voting page link under Names to show its QR code here.</p></div>
+      <p class="qrcap">Point your phone camera here</p>
+    </div>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Report and vote</p>
+    <h2 class="name">Table Topics</h2>
+    <ol class="steps">
+      <li><b>Timer</b><span data-f="timer">Shahad Almutairi</span><small>Reports each time and who is eligible</small></li>
+      <li><b>Vote Counter</b><span data-f="vote">Ahmad Jidda</span><small>Opens the ballot and collects the votes</small></li>
+    </ol>
+    <ul class="vcats"><li>Best Table Topics Speaker</li></ul>
+    <p class="does">Scan once and keep the page open: each ballot appears on your phone after its segment.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Before we ship the Table Topics session, let's check the build. <b data-f="timer">Shahad Almutairi</b>, our Timer, please tell us the times and who is eligible.</p>
+    <p>Thank you. <b data-f="vote">Ahmad Jidda</b>, our Vote Counter, please open the ballot. Take out your phone and point the camera at the code on the screen. Keep that page open: every ballot tonight appears on it.</p>
+  </div>
+</section>
+<section class="slide role mar" id="speaker-1" aria-label="Speaker 1">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <polygon points="168,0 232,0 336,372 64,372" fill="#F2DF74" opacity=".16"/>
+      <ellipse cx="200" cy="362" rx="122" ry="13" fill="var(--sh)"/>
+      <path d="M232 134 q6 -46 -32 -62" fill="none" stroke="#A9B2B1" stroke-width="7" stroke-linecap="round"/>
+      <rect x="170" y="52" width="38" height="26" rx="13" fill="#eef2f2" transform="rotate(-24 189 65)"/>
+      <path d="M96 134 L304 134 L322 178 L78 178Z" fill="#eef2f2"/>
+      <path d="M200 134 L304 134 L322 178 L200 178Z" fill="#cdd4d3"/>
+      <path d="M112 178 L288 178 L272 340 L128 340Z" fill="#fff"/>
+      <path d="M200 178 L288 178 L272 340 L200 340Z" fill="#d9dfde"/>
+      <path d="M116 212 L284 212 L282 234 L118 234Z" fill="#004165"/>
+      <rect x="104" y="336" width="192" height="16" rx="4" fill="#A9B2B1"/>
+    </svg>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Speaker 1</p>
+    <h2 class="name" data-f="s1">TM Andrija</h2>
+    <p class="meta"><mark>Shipping the first feature</mark></p>
+    <p class="vibe">A prepared speech is a feature we have been building for weeks. Tonight it ships, and its evaluator gives it a code review.</p>
+    <p class="does" data-opt hidden><span class="qt" data-f="s1title"></span></p>
+    <dl class="facts">
+      <div><dt>Project</dt><dd data-f="s1p" data-empty="To be announced">Level 4 · Presentation + Q&amp;A Session</dd></div>
+      <div><dt>Time</dt><dd data-f="s1t" data-empty="To be announced">15–20 min incl. Q&amp;A</dd></div>
+      <div><dt>Evaluator</dt><dd data-f="e1">TM Hala Hfaiedh</dd></div>
+    </dl>
+  </div>
+  <div class="nt" hidden>
+    <p>Our first feature is ready to ship. <b data-f="s1">TM Andrija</b> is working on a Level 4 project: <b data-f="s1p" data-empty="(project to be announced)">Level 4 · Presentation + Q&amp;A Session</b>.</p>
+    <p>Time: <b data-f="s1t" data-empty="(to be announced)">15–20 min incl. Q&amp;A</b>. Evaluator: <b data-f="e1">TM Hala Hfaiedh</b>.</p>
+    <p>Please welcome <b data-f="s1">TM Andrija</b>!</p>
+  </div>
+</section>
+
+<section class="slide role mar" id="speaker-2" aria-label="Speaker 2">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <polygon points="168,0 232,0 336,372 64,372" fill="#F2DF74" opacity=".16"/>
+      <ellipse cx="200" cy="362" rx="122" ry="13" fill="var(--sh)"/>
+      <path d="M232 134 q6 -46 -32 -62" fill="none" stroke="#A9B2B1" stroke-width="7" stroke-linecap="round"/>
+      <rect x="170" y="52" width="38" height="26" rx="13" fill="#eef2f2" transform="rotate(-24 189 65)"/>
+      <path d="M96 134 L304 134 L322 178 L78 178Z" fill="#eef2f2"/>
+      <path d="M200 134 L304 134 L322 178 L200 178Z" fill="#cdd4d3"/>
+      <path d="M112 178 L288 178 L272 340 L128 340Z" fill="#fff"/>
+      <path d="M200 178 L288 178 L272 340 L200 340Z" fill="#d9dfde"/>
+      <path d="M116 212 L284 212 L282 234 L118 234Z" fill="#004165"/>
+      <rect x="104" y="336" width="192" height="16" rx="4" fill="#A9B2B1"/>
+    </svg>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Speaker 2</p>
+    <h2 class="name" data-f="s2">DTM² Saleh Ba-khutma</h2>
+    <p class="meta"><mark>Shipping the second feature</mark></p>
+    <p class="vibe">A prepared speech is a feature we have been building for weeks. Tonight it ships, and its evaluator gives it a code review.</p>
+    <p class="does" data-opt hidden><span class="qt" data-f="s2title"></span></p>
+    <dl class="facts">
+      <div><dt>Project</dt><dd class="tbc" data-f="s2p" data-empty="To be announced">To be announced</dd></div>
+      <div><dt>Time</dt><dd data-f="s2t" data-empty="To be announced">5–7 min</dd></div>
+      <div><dt>Evaluator</dt><dd data-f="e2">TM Riyadh Alsayed</dd></div>
+    </dl>
+  </div>
+  <div class="nt" hidden>
+    <p>Our second feature comes from a two-time Distinguished Toastmaster, <b data-f="s2">DTM² Saleh Ba-khutma</b>.</p>
+    <p>Project: <b data-f="s2p" data-empty="(to be announced)">(to be announced)</b>. Time: <b data-f="s2t" data-empty="(to be announced)">5–7 min</b>. Evaluator: <b data-f="e2">TM Riyadh Alsayed</b>.</p>
+    <p>Please welcome <b data-f="s2">DTM² Saleh Ba-khutma</b>!</p>
+  </div>
+</section>
+
+
+<section class="slide role" id="vote-speeches" aria-label="Report and vote: Speeches">
+  <div class="art">
+    <div class="qrw">
+      <div class="qr"><p class="qrph">Add the voting page link under Names to show its QR code here.</p></div>
+      <p class="qrcap">Not voting yet? Scan here</p>
+    </div>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Report and vote</p>
+    <h2 class="name">Speeches</h2>
+    <ol class="steps">
+      <li><b>Timer</b><span data-f="timer">Shahad Almutairi</span><small>Reports each time and who is eligible</small></li>
+      <li><b>Vote Counter</b><span data-f="vote">Ahmad Jidda</span><small>Opens the ballot and collects the votes</small></li>
+    </ol>
+    <ul class="vcats"><li>Best Speaker</li></ul>
+    <p class="does">Keep your voting page open: the new ballot appears on it by itself.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Before we ship the prepared speeches, let's check the build. <b data-f="timer">Shahad Almutairi</b>, our Timer, please tell us the times and who is eligible.</p>
+    <p>Thank you. <b data-f="vote">Ahmad Jidda</b>, our Vote Counter, please open the ballot. If you have not scanned the code yet, scan it now. If your voting page is open, the ballot appears there.</p>
+  </div>
+</section>
+<section class="slide role" id="vote-evals" aria-label="Report and vote: Evaluations">
+  <div class="art">
+    <div class="qrw">
+      <div class="qr"><p class="qrph">Add the voting page link under Names to show its QR code here.</p></div>
+      <p class="qrcap">Not voting yet? Scan here</p>
+    </div>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Report and vote</p>
+    <h2 class="name">Evaluations</h2>
+    <ol class="steps">
+      <li><b>Timer</b><span data-f="timer">Shahad Almutairi</span><small>Reports each time and who is eligible</small></li>
+      <li><b>Vote Counter</b><span data-f="vote">Ahmad Jidda</span><small>Opens the ballot and collects the votes</small></li>
+    </ol>
+    <ul class="vcats"><li>Best Evaluator</li></ul>
+    <p class="does">Keep your voting page open: the new ballot appears on it by itself.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Before we ship the evaluations, let's check the build. <b data-f="timer">Shahad Almutairi</b>, our Timer, please tell us the times and who is eligible.</p>
+    <p>Thank you. <b data-f="vote">Ahmad Jidda</b>, our Vote Counter, please open the ballot. If you have not scanned the code yet, scan it now. If your voting page is open, the ballot appears there.</p>
+  </div>
+</section>
+<section class="slide role" id="vote-roles" aria-label="Report and vote: Role players">
+  <div class="art">
+    <div class="qrw">
+      <div class="qr"><p class="qrph">Add the voting page link under Names to show its QR code here.</p></div>
+      <p class="qrcap">Not voting yet? Scan here</p>
+    </div>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Report and vote</p>
+    <h2 class="name">Role players</h2>
+    <ol class="steps">
+      <li><b>Timer</b><span data-f="timer">Shahad Almutairi</span><small>Reports each time and who is eligible</small></li>
+      <li><b>Vote Counter</b><span data-f="vote">Ahmad Jidda</span><small>Opens the ballot and collects the votes</small></li>
+    </ol>
+    <ul class="vcats"><li>Best Role Player</li></ul>
+    <p class="does">Keep your voting page open: the new ballot appears on it by itself.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Before we ship the role players’ work, let's check the build. <b data-f="timer">Shahad Almutairi</b>, our Timer, please tell us the times and who is eligible.</p>
+    <p>Thank you. <b data-f="vote">Ahmad Jidda</b>, our Vote Counter, please open the ballot. If you have not scanned the code yet, scan it now. If your voting page is open, the ballot appears there.</p>
+  </div>
+</section>
+<section class="slide blue" id="awards" aria-label="Awards">
+  <div class="pad">
+    <p class="kick">Tonight's awards</p>
+    <h2>And the winners are…</h2>
+    <div class="awards">
+      <button class="aw" type="button" aria-expanded="false"><span class="c">Best Table Topics Speaker</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="wtt" data-empty="To be announced"></span></button>
+      <button class="aw" type="button" aria-expanded="false"><span class="c">Best Role Player</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="wrole" data-empty="To be announced"></span></button>
+      <button class="aw" type="button" aria-expanded="false"><span class="c">Best Evaluator</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="weval" data-empty="To be announced"></span></button>
+      <button class="aw" type="button" aria-expanded="false"><span class="c">Best Speaker</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="wspk" data-empty="To be announced"></span></button>
+    </div>
+  </div>
+  <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  <div class="nt" hidden>
+    <p>Each press of Next reveals one winner. Once all four are showing, Next moves on. You can also click a card.</p>
+    <p>Our build server has compiled the results. Best Table Topics Speaker: <b data-f="wtt" data-empty="…">…</b>. Best Role Player: <b data-f="wrole" data-empty="…">…</b>. Best Evaluator: <b data-f="weval" data-empty="…">…</b>. And Best Speaker: <b data-f="wspk" data-empty="…">…</b>!</p>
+  </div>
+</section>
+
+<section class="slide blue" id="thank-you" aria-label="Closing">
+  <div class="pad cover">
+    <div>
+      <p class="kick">Closing</p>
+      <h2 class="big">Keep prompting. Keep iterating. Keep shipping your best self.</h2>
+      <div class="when">
+        <span><b>Tanglaw Toastmasters Club</b> · 13th meeting</span>
+        <span>Monday, 21 December 2026 · J-Hub</span>
+      </div>
+    </div>
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="350" rx="120" ry="13" fill="#00304b"/>
+      <circle cx="200" cy="196" r="130" fill="#F2DF74"/>
+      <path d="M200 66 a130 130 0 0 1 0 260z" fill="#e6cf55"/>
+      <path d="M140 198 l42 42 l82 -90" fill="none" stroke="#004165" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  <div class="nt" hidden>
+    <p>Tonight we proved you don't need to be an engineer to build something great. You need a clear voice, the courage to try, and people around you who'll help fix the bugs. That's Tanglaw.</p>
+    <p>Until next meeting, keep prompting, keep iterating, and keep shipping your best self.</p>
+    <p>Back to you, Mr./Madam President…</p>
+  </div>
+</section>
+
+</main>
+
+<aside id="notes" hidden aria-label="Your script"><p class="h">Your script · press S to hide it</p><div id="nbody"></div></aside>
+
+<nav class="bar" aria-label="Slide controls">
+  <button id="prev" class="arw" aria-label="Previous slide">‹</button>
+  <span class="pos" id="pos">1 / 14</span>
+  <button id="next" class="arw" aria-label="Next slide">›</button>
+  <button id="nbtn" aria-pressed="false">Script</button>
+  <button id="ebtn">Names</button>
+  <button id="obtn">Order</button>
+  <button id="fbtn" class="wide">Full screen</button>
+  <claude-share></claude-share>
+</nav>
+
+<dialog id="ed" aria-labelledby="ed-h">
+  <form id="edf">
+    <h2 id="ed-h">Names and details</h2>
+    <p class="note">Fill in anything still missing. Changes show on the slides straight away and are kept in this browser.</p>
+    <h3>Role players</h3>
+    <div class="fg">
+      <label>Toastmaster of the Evening<input id="e-tme" data-k="tme"></label>
+      <label>General Evaluator<input id="e-ge" data-k="ge"></label>
+      <label>Timer<input id="e-timer" data-k="timer"></label>
+      <label>Ah-Counter<input id="e-ah" data-k="ah"></label>
+      <label>Grammarian<input id="e-gram" data-k="gram" placeholder="To be confirmed"></label>
+      <label>Vote Counter<input id="e-vote" data-k="vote"></label>
+      <label>Table Topics Master<input id="e-ttm" data-k="ttm"></label>
+    </div>
+    <h3>Word of the Day</h3>
+    <div class="fg">
+      <label>Word<input id="e-wotd" data-k="wotd" placeholder="To be announced"></label>
+      <label>Meaning<input id="e-wotdm" data-k="wotdm"></label>
+    </div>
+    <h3>Speaker 1</h3>
+    <div class="fg">
+      <label>Name<input id="e-s1" data-k="s1"></label>
+      <label>Speech title<input id="e-s1title" data-k="s1title"></label>
+      <label>Project<input id="e-s1p" data-k="s1p"></label>
+      <label>Time<input id="e-s1t" data-k="s1t"></label>
+      <label>Evaluator<input id="e-e1" data-k="e1"></label>
+    </div>
+    <h3>Speaker 2</h3>
+    <div class="fg">
+      <label>Name<input id="e-s2" data-k="s2"></label>
+      <label>Speech title<input id="e-s2title" data-k="s2title"></label>
+      <label>Project<input id="e-s2p" data-k="s2p" placeholder="To be announced"></label>
+      <label>Time<input id="e-s2t" data-k="s2t" placeholder="To be announced"></label>
+      <label>Evaluator<input id="e-e2" data-k="e2"></label>
+    </div>
+    <h3>Voting</h3>
+    <div class="fg">
+      <label class="full">Voting page link<input id="e-vurl" data-k="vurl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
+    </div>
+    <p class="note">Paste the Web app link from Google Apps Script. The QR code on the Voting slide updates straight away.</p>
+    <h3>Winners</h3>
+    <div class="fg">
+      <label>Best Table Topics Speaker<input id="e-wtt" data-k="wtt"></label>
+      <label>Best Role Player<input id="e-wrole" data-k="wrole"></label>
+      <label>Best Evaluator<input id="e-weval" data-k="weval"></label>
+      <label>Best Speaker<input id="e-wspk" data-k="wspk"></label>
+    </div>
+    <div class="drow"><button class="btn pri" id="e-done">Done</button><button type="button" class="btn" id="e-reset">Back to the original program</button></div>
+  </form>
+</dialog>
+
+<dialog id="od" aria-labelledby="od-h">
+  <form id="odf">
+    <h2 id="od-h">Slide order</h2>
+    <p class="note">Move the slides to match the final agenda. The order is kept in this browser.</p>
+    <ol id="olist"></ol>
+    <div class="drow"><button class="btn pri">Done</button><button type="button" class="btn" id="o-reset">Original order</button></div>
+  </form>
+</dialog>
+
+<script>
+{
+const KEY='tanglaw-vibe-intro-v2';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const DEF={tme:'Mujahid Haddad',ge:'Sultan Anwar',timer:'Shahad Almutairi',ah:'Bashaier Awal',gram:'Rania Kabli',vote:'Ahmad Jidda',ttm:'Amani Algahmdi',
+  s1:'TM Andrija',s1title:'',s1p:'Level 4 · Presentation + Q&A Session',s1t:'15–20 min incl. Q&A',e1:'TM Hala Hfaiedh',
+  s2:'DTM² Saleh Ba-khutma',s2title:'',s2p:'',s2t:'5–7 min',e2:'TM Riyadh Alsayed',wotd:'',wotdm:'',vurl:'https://mujahaddad.github.io/tanglaw/',wtt:'',wrole:'',weval:'',wspk:''};
+const deck=$('#deck'),ORIG=$$('.slide').map(x=>x.id);
+let slides=$$('.slide'),F={},I=0,notes=false,order=null;
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const val=k=>String(k in F?F[k]:(DEF[k]??'')).trim();
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function apply(){
+  $$('[data-f]').forEach(el=>{
+    const v=val(el.dataset.f);
+    el.textContent=v||el.dataset.empty||'';
+    el.classList.toggle('tbc',!v&&!!el.dataset.empty);
+    const w=el.closest('[data-opt]');if(w)w.hidden=!v;
+  });
+  if(notes)fillNotes();
+  drawQR();
+}
+let qrLib='loading';
+function drawQR(){$$('.qr').forEach(qrBox)}
+function qrBox(box){
+  const u=val('vurl'),ph=t=>{box.dataset.u='';box.textContent='';const p=document.createElement('p');p.className='qrph';p.textContent=t;box.appendChild(p)};
+  if(!/^https:[/][/][^ ]+$/.test(u))return ph('Add the voting page link under Names to show its QR code here.');
+  if(box.dataset.u===u)return;
+  if(qrLib==='loading')return ph('Loading the QR code…');
+  if(qrLib==='failed'||typeof window.qrcode!=='function')return ph(u);
+  try{
+    const q=window.qrcode(0,'M');q.addData(u);q.make();
+    const n=q.getModuleCount(),m=2;let d='';
+    for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+='M'+(c+m)+' '+(r+m)+'h1v1h-1z';
+    box.innerHTML='<svg viewBox="0 0 '+(n+2*m)+' '+(n+2*m)+'" shape-rendering="crispEdges" role="img" aria-label="QR code that opens the voting page"><path d="'+d+'" fill="#00263b"/></svg>';
+    box.dataset.u=u;
+  }catch(e){ph(u)}
+}
+function fillNotes(){const n=slides[I].querySelector('.nt');$('#nbody').innerHTML=n?n.innerHTML:''}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({F,notes,order}))}catch(e){}}
+function setOrder(ids){
+  const by=Object.fromEntries(ORIG.map(id=>[id,document.getElementById(id)])),seen=new Set(),list=[];
+  (Array.isArray(ids)?ids:[]).forEach(id=>{if(by[id]&&!seen.has(id)){seen.add(id);list.push(by[id])}});
+  ORIG.forEach((id,k)=>{if(seen.has(id))return;const p=k?list.indexOf(by[ORIG[k-1]]):-1;list.splice(p+1,0,by[id]);seen.add(id)});
+  list.forEach(x=>deck.appendChild(x));slides=list;
+}
+function renderOrder(){
+  $('#olist').innerHTML=slides.map((x,i)=>{const t=esc(x.getAttribute('aria-label'));return `<li><span>${t}</span><button type="button" class="btn" data-mv="-1" data-id="${x.id}" aria-label="Move ${t} earlier"${i===0?' disabled':''}>↑</button><button type="button" class="btn" data-mv="1" data-id="${x.id}" aria-label="Move ${t} later"${i===slides.length-1?' disabled':''}>↓</button></li>`}).join('');
+}
+function reorder(ids){const cur=slides[I].id;order=ids;setOrder(ids);I=Math.max(0,slides.findIndex(x=>x.id===cur));deck.scrollLeft=I*deck.clientWidth;upd();save();renderOrder()}
+function upd(){
+  $('#pos').textContent=(I+1)+' / '+slides.length;
+  $('#prev').disabled=I===0;$('#next').disabled=I===slides.length-1;
+  if(notes)fillNotes();
+  try{history.replaceState(null,'','#'+slides[I].id)}catch(e){}
+}
+function awReveal(b,on){b.classList.toggle('on',on);b.setAttribute('aria-expanded',String(on))}
+function go(i){
+  if(i===I+1){const aw=slides[I].querySelector('.aw:not(.on)');if(aw){awReveal(aw,true);return}}
+  I=Math.max(0,Math.min(slides.length-1,i));
+  deck.scrollTo({left:I*deck.clientWidth,behavior:reduced()?'auto':'smooth'});
+  slides[I].scrollTop=0;upd();
+}
+function setNotes(on){notes=on;$('#notes').hidden=!on;$('#nbtn').setAttribute('aria-pressed',String(on));if(on)fillNotes();save()}
+function fs(){try{if(document.fullscreenElement){const p=document.exitFullscreen();p&&p.catch&&p.catch(()=>{})}else{const p=document.documentElement.requestFullscreen();p&&p.catch&&p.catch(()=>{})}}catch(e){}}
+
+deck.addEventListener('scroll',()=>{const w=deck.clientWidth;if(!w)return;const i=Math.round(deck.scrollLeft/w);if(i!==I&&i>=0&&i<slides.length){I=i;upd()}},{passive:true});
+const ro=new ResizeObserver(()=>{deck.scrollLeft=I*deck.clientWidth});ro.observe(deck);
+
+$('#prev').addEventListener('click',()=>go(I-1));
+deck.addEventListener('click',e=>{const b=e.target.closest('.aw');if(b)awReveal(b,!b.classList.contains('on'))});
+$('#next').addEventListener('click',()=>go(I+1));
+$('#nbtn').addEventListener('click',()=>setNotes(!notes));
+$('#fbtn').addEventListener('click',fs);
+document.addEventListener('fullscreenchange',()=>{$('#fbtn').textContent=document.fullscreenElement?'Exit full screen':'Full screen'});
+const od=$('#od');
+$('#obtn').addEventListener('click',()=>{renderOrder();try{od.showModal()}catch(e){od.setAttribute('open','')}});
+$('#odf').addEventListener('submit',e=>{e.preventDefault();od.close?od.close():od.removeAttribute('open')});
+$('#olist').addEventListener('click',e=>{
+  const b=e.target.closest('[data-mv]');if(!b)return;
+  const ids=slides.map(x=>x.id),i=ids.indexOf(b.dataset.id),j=i+(+b.dataset.mv);if(i<0||j<0||j>=ids.length)return;
+  [ids[i],ids[j]]=[ids[j],ids[i]];reorder(ids);
+  const nb=$(`#olist [data-id="${b.dataset.id}"][data-mv="${b.dataset.mv}"]`);
+  (nb&&!nb.disabled?nb:$(`#olist [data-id="${b.dataset.id}"]:not([disabled])`))?.focus();
+});
+$('#o-reset').addEventListener('click',()=>{reorder(null);order=null;save()});
+
+const dlg=$('#ed');
+function fillForm(){$$('#edf [data-k]').forEach(i=>{i.value=val(i.dataset.k)})}
+$('#ebtn').addEventListener('click',()=>{fillForm();try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}});
+$('#edf').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;F[k]=e.target.value;apply();save()});
+$('#edf').addEventListener('submit',e=>{e.preventDefault();dlg.close?dlg.close():dlg.removeAttribute('open')});
+$('#e-reset').addEventListener('click',()=>{const u=F.vurl;F={};if(u)F.vurl=u;fillForm();apply();save()});
+
+document.addEventListener('keydown',e=>{
+  if(dlg.open||od.open||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.target.closest&&e.target.closest('input,textarea,select'))return;
+  const k=e.key;
+  if(k===' '&&e.target.closest&&e.target.closest('button,summary'))return;
+  if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(I+1)}
+  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(I-1)}
+  else if(k==='Home'){e.preventDefault();go(0)}
+  else if(k==='End'){e.preventDefault();go(slides.length-1)}
+  else if(k==='s'||k==='S'||k==='n'||k==='N'){setNotes(!notes)}
+  else if(k==='f'||k==='F'){fs()}
+});
+document.addEventListener('keyup',e=>{if(e.key===' '&&!dlg.open&&!od.open&&!(e.target.closest&&e.target.closest('input,textarea,select,button,summary')))e.preventDefault()});
+
+/* Table Topics: The Mystery of Words (questions by the Table Topics Master) */
+const TTK='tanglaw-tt-mystery-v1';
+const W=[['Imagination','🔮',['If you could step into any fictional world for one day, where would you go?','If animals could speak, what secret would they reveal about humans?','Imagine a city floating in the sky. What would life there be like?','If you could invent a new holiday, how would people celebrate it?','If your dreams became movies, what genre would they be?','You discover a door to another universe. Would you open it?','If you could give everyone one magical ability, what would it be?','Imagine a world where colors have sounds. What would your favorite color sound like?','If you could bring one fictional character to dinner, who would it be and why?','If you could redesign the moon, what would you make it look like?']],
+ ['Technology','🤖',['If AI could solve one problem in your life, what would it be?','What invention would you bring back from the year 2050?','Would you trust a robot to make an important decision for you?','If your phone could give you life advice, what would it say?','What technology would you happily live without?','If you could build an app for kindness, how would it work?','Would you rather have a robot assistant or a time machine?','How might AI change the way we make friends?','If you could teach a robot one human quality, what would it be?','What should never be automated, and why?']],
+ ['Funny Questions','🎭',['If your life had a warning label, what would it say?','What would you do if you woke up invisible for one hour?','If your pet became your boss, what would your workday look like?','What is the funniest excuse for being late to a meeting?','If vegetables could complain, which one would complain the most?','What ridiculous talent would you like to become famous for?','If you had to wear a costume every Monday, what would you choose?','Imagine your refrigerator could talk. What would it say about you?','If you could replace your alarm clock with a celebrity voice, who would you choose?','What would happen if everyone had to sing instead of speaking for a day?']],
+ ['Deep Thoughts','💭',['What is one thing money cannot buy?','What does courage mean to you?','Is success more about achievement or peace of mind?','What small act can change someone’s day?','What would you tell your younger self about failure?','Is it more important to be understood or to understand others?','What makes an ordinary day extraordinary?','When is changing your mind a sign of strength?','What does a meaningful life look like to you?','What is one belief you have changed over time?']],
+ ['Mystery','🗝️',['If you received a letter from your future self, what would it say?','You find a key with no lock. What do you hope it opens?','A stranger gives you a map with one marked location. Would you follow it?','If you could ask the universe one question, what would it be?','You find a book that predicts tomorrow. Would you read it?','A mysterious gift arrives with no sender. What do you imagine is inside?','If you could recover one forgotten memory, what would you choose?','You have one minute to send a message to the entire world. What do you say?','If a mirror showed your greatest potential, what would you see?','What would you attempt if you knew you could not fail?']]];
+const TOTAL=W.reduce((a,w)=>a+w[2].length,0);
+let TH=[],rstT=0;
+try{const s=JSON.parse(localStorage.getItem(TTK)||'[]');if(Array.isArray(s))TH=s.filter(x=>x&&W[x.w]&&W[x.w][2][x.q]!==undefined)}catch(e){}
+const left=w=>W[w][2].map((_,i)=>i).filter(i=>!TH.some(h=>h.w===w&&h.q===i));
+function ttSave(){try{localStorage.setItem(TTK,JSON.stringify(TH))}catch(e){}}
+function ttRender(){
+  $('#tt-cats').innerHTML=W.map((w,i)=>{const n=left(i).length;return `<button type="button" data-w="${i}"${n?'':' disabled'}><span class="em" aria-hidden="true">${w[1]}</span><span class="lb">${esc(w[0])}<small>${n} questions left</small></span></button>`}).join('');
+  $('#tt-count').textContent=TH.length+' / '+TOTAL+' questions revealed';
+  $('#tt-bar').style.width=(TH.length/TOTAL*100)+'%';
+  $('#tt-rand').disabled=TH.length>=TOTAL;
+  $('#tt-sum').textContent='Session history ('+TH.length+')';
+  $('#tt-hist').innerHTML=TH.map(h=>`<li><b>${esc(h.name||'Guest')}</b> · ${esc(W[h.w][0])}: ${esc(W[h.w][2][h.q])}</li>`).join('');
+}
+function ttShow(h,anim){
+  $('#tt-tag').textContent=W[h.w][1]+' '+W[h.w][0];
+  const q=$('#tt-q');q.textContent=W[h.w][2][h.q];q.classList.remove('idle');
+  $('#tt-who').innerHTML=h.name?'Your turn, <b>'+esc(h.name)+'</b>!':'Your turn to speak!';
+  const p=$('#tt-panel');p.classList.remove('reveal');if(anim){void p.offsetWidth;p.classList.add('reveal')}
+}
+function ttDraw(pool){if(!pool.length)return;const h=pool[Math.floor(Math.random()*pool.length)];h.name=$('#tt-name').value.trim();TH.push(h);ttSave();ttRender();ttShow(h,true)}
+function ttClear(){$('#tt-name').value='';$('#tt-tag').textContent='Your adventure awaits';const q=$('#tt-q');q.textContent='Choose a world to reveal your challenge.';q.classList.add('idle');$('#tt-who').textContent=''}
+$('#tt-cats').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){const w=+b.dataset.w;ttDraw(left(w).map(q=>({w,q})))}});
+$('#tt-rand').addEventListener('click',()=>ttDraw(W.flatMap((_,w)=>left(w).map(q=>({w,q})))));
+$('#tt-next').addEventListener('click',()=>{ttClear();$('#tt-name').focus()});
+$('#tt-reset').addEventListener('click',e=>{const b=e.currentTarget;if(!rstT){b.textContent='Tap again to restore all 50';rstT=setTimeout(()=>{rstT=0;b.textContent='Reset'},3500);return}clearTimeout(rstT);rstT=0;b.textContent='Reset';TH=[];ttSave();ttClear();ttRender()});
+ttRender();if(TH.length)ttShow(TH[TH.length-1],false);
+
+function start(d){
+  let s=d&&d.F?d:null;
+  if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){s=null}}
+  if(s){F=s.F&&typeof s.F==='object'?s.F:{};notes=!!s.notes;order=Array.isArray(s.order)?s.order:null}
+  if(order)setOrder(order);
+  const hi=slides.findIndex(x=>x.id===location.hash.slice(1));
+  if(d&&typeof d.I==='number')I=d.I;else if(hi>=0)I=hi;
+  I=Math.max(0,Math.min(slides.length-1,I));
+  apply();setNotes(notes);
+  requestAnimationFrame(()=>{deck.scrollLeft=I*deck.clientWidth;upd()});
+  try{window.claude?.hot?.snapshot?.(()=>({F,I,notes,order}))}catch(e){}
+}
+const qs=document.createElement('script');
+qs.src='qrcode.js'; /* qrcode-generator 1.4.4 (MIT), bundled so the QR code works without internet access to a CDN */
+qs.onload=()=>{qrLib='ready';drawQR()};qs.onerror=()=>{qrLib='failed';drawQR()};
+document.head.appendChild(qs);
+const H=window.claude?.hot;
+H?.ready?H.ready(start):start(H?.data??null);
+}
+</script>
+</body>
+</html>
