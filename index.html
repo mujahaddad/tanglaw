@@ -94,7 +94,7 @@ const TEAM = [
   ['General Evaluator', 'Sultan Anwar'],
   ['Timer', 'Shahad Almutairi'],
   ['Ah-Counter', 'Bashaier Awal'],
-  ['Grammarian', ''],
+  ['Grammarian', 'Rania Kabli'],
   ['Vote Counter', 'Ahmad Jidda'],
   ['Table Topics Master', 'Amani Algahmdi'],
   ['Speaker 1', 'TM Andrija', 'Level 4 · Presentation + Q&A Session · Evaluator: TM Hala Hfaiedh'],
@@ -200,7 +200,7 @@ function ballot() {
   S.categories.forEach((c, ci) => {
     const fs = h('fieldset', { class: 'card' }, [h('legend', { text: c.name })]);
     if (picks[c.name] && !c.nominees.includes(picks[c.name])) delete picks[c.name];
-    if (!c.nominees.length) fs.append(h('p', { class: 'none', text: 'Names are added during the meeting.' }));
+    if (!c.nominees.length) fs.append(h('p', { class: 'none', text: 'No eligible names yet.' }));
     c.nominees.forEach((n, ni) => {
       const [nm, role] = parts(n), oid = `o${ci}-${ni}`;
       const inp = h('input', { type: 'radio', name: 'c' + ci, id: oid, value: n });

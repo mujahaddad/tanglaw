@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timer · The Vibe Coders</title>
+<meta name="theme-color" content="#004165">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--blue:#004165;--deep:#002b44;--maroon:#772432;--yellow:#F2DF74;--g:#1f9d55;--y:#f5c400;--r:#c8102e;--ink:#fff;--sub:#b9cbd6}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--blue);color:var(--ink);font:17px/1.45 'Source Sans 3','Myriad Pro',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,button,.n,.big{font-family:Montserrat,Gotham,'Segoe UI',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:560px;margin:0 auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.top img{width:48px;flex:none}
+.top p{margin:0;font-weight:700;font-size:14px;line-height:1.25;font-family:Montserrat,sans-serif}
+.top span{display:block;color:var(--sub);font:600 13px 'Source Sans 3',sans-serif}
+h1{margin:0 0 4px;font-size:34px;font-weight:800;line-height:1.05}
+.lead{margin:0 0 18px;color:var(--sub)}
+h2{margin:22px 0 10px;font-size:15px;font-weight:700;color:var(--yellow)}
+.presets{display:grid;gap:10px}
+.pre{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;min-height:64px;padding:12px 14px;border:2px solid transparent;border-radius:14px;background:var(--deep);color:#fff;text-align:left;cursor:pointer}
+.pre[aria-pressed=true]{border-color:var(--yellow);background:#00334f}
+.pre b{font-size:17px}
+.pre small{grid-column:1;display:block;color:var(--sub);font:600 14px 'Source Sans 3',sans-serif}
+.dots{grid-row:1/3;grid-column:2;display:flex;gap:6px;font:700 13px Montserrat,sans-serif}
+.dots i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-style:normal;color:#10202a}
+.dg{background:var(--g);color:#fff!important}.dy{background:var(--y)}.dr{background:var(--r);color:#fff!important}
+.custom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+label{display:grid;gap:4px;font-size:14px;color:var(--sub)}
+input{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:48px;padding:8px 12px;border:1.5px solid #3d6b85;border-radius:12px;background:#002235;color:#fff;width:100%}
+.name{margin-top:14px}
+.btn{min-height:56px;padding:0 22px;border:0;border-radius:14px;background:var(--yellow);color:var(--blue);font-weight:800;font-size:18px;cursor:pointer;width:100%}
+.btn.alt{background:transparent;color:#fff;border:2px solid #5d8aa3;font-weight:700;font-size:16px;min-height:50px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
+.row .btn:only-child{grid-column:1/-1}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1d5878}
+.log .c{width:14px;height:14px;border-radius:50%;background:#53636d}
+.log .t{font:800 18px Montserrat,sans-serif}
+.log small{display:block;color:var(--sub);font-size:14px}
+.empty{color:var(--sub);margin:0}
+.clr{margin-top:12px;background:none;border:0;color:var(--sub);text-decoration:underline;font:600 14px 'Source Sans 3',sans-serif;min-height:44px;cursor:pointer;padding:0}
+.clr.armed{color:#ff8a98}
+
+/* running: the whole screen is the signal */
+#run{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));background:#0b0f12;transition:background .4s;z-index:5;user-select:none}
+#run.green{background:var(--g)}#run.yellow{background:var(--y)}#run.red{background:var(--r)}
+#run .who{margin:0;font:700 15px Montserrat,sans-serif;opacity:.75;text-align:center}
+#run.yellow .who,#run.yellow .hint{color:#3a2d00}
+#run .hint{margin:0;font:600 16px 'Source Sans 3',sans-serif;opacity:.7;display:flex;align-items:center;gap:10px}
+#run .pulse{width:12px;height:12px;border-radius:50%;background:currentColor;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{opacity:.2}}
+#stop{width:min(100%,420px);min-height:64px;border:0;border-radius:18px;background:rgba(0,0,0,.35);color:#fff;font:800 20px Montserrat,sans-serif;cursor:pointer}
+#run.yellow #stop{background:rgba(0,0,0,.18);color:#2a2100}
+#run.demo #stop{background:rgba(0,0,0,.35)}
+
+/* result */
+.res{text-align:center;padding:18px 0 4px}
+.res .lbl{margin:0;color:var(--sub);font-weight:600}
+.big{margin:4px 0 8px;font-size:clamp(64px,22vw,108px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font:700 15px Montserrat,sans-serif;background:var(--deep)}
+.badge i{width:14px;height:14px;border-radius:50%}
+.verdict{margin:14px auto 0;max-width:30ch;font-size:18px}
+.verdict b{color:var(--yellow)}
+#run.demo .hint{font:800 clamp(26px,8vw,40px)/1.15 Montserrat,sans-serif;opacity:1;text-align:center;max-width:12em}
+@media(prefers-reduced-motion:reduce){#run{transition:none}#run .pulse{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="setup">
+  <div class="top"><img src="tm-logo-white.svg" alt="Toastmasters International"><p>Tanglaw Toastmasters Club<span>The Vibe Coders · 21 December 2026</span></p></div>
+  <h1>Timer</h1>
+  <p class="lead">Pick who is speaking and press Start. The screen shows only the signal colour; the time appears when you stop.</p>
+
+  <h2>Who is speaking?</h2>
+  <div class="presets" id="presets"></div>
+  <div class="custom" id="custom" hidden>
+    <label>Green (min)<input id="cg" type="number" inputmode="decimal" min="0" step="0.5" value="4"></label>
+    <label>Yellow (min)<input id="cy" type="number" inputmode="decimal" min="0" step="0.5" value="5"></label>
+    <label>Red (min)<input id="cr" type="number" inputmode="decimal" min="0" step="0.5" value="6"></label>
+  </div>
+  <label class="name" id="namewrap">Speaker’s name (optional)<input id="nm" type="text" autocomplete="off" placeholder="For your report"></label>
+
+  <div class="row"><button class="btn" id="start" type="button">Start</button></div>
+  <div class="row"><button class="btn alt" id="demo" type="button">Show the signals</button></div>
+
+  <h2>Tonight’s times: your report</h2>
+  <ul class="log" id="log"></ul>
+  <button class="clr" id="clear" type="button" hidden>Clear the list</button>
+</div>
+
+<div class="wrap" id="result" hidden>
+  <div class="res">
+    <p class="lbl" id="rwho"></p>
+    <p class="big" id="rtime">0:00</p>
+    <span class="badge" id="rbadge"></span>
+    <p class="verdict" id="rverdict"></p>
+  </div>
+  <div class="row"><button class="btn" id="next" type="button">Next speaker</button></div>
+</div>
+
+<div id="run" hidden aria-live="polite">
+  <p class="who" id="who"></p>
+  <p class="hint" id="hint"><span class="pulse"></span><span id="hintt">Timing</span></p>
+  <button id="stop" type="button">Stop</button>
+</div>
+
+<script>
+{
+const PRESETS = [
+  { id: 's1', name: 'TM Andrija', role: 'Speaker 1', g: 15, y: 17, r: 20, fixed: true },
+  { id: 's2', name: 'DTM² Saleh Ba-khutma', role: 'Speaker 2', g: 5, y: 6, r: 7, fixed: true },
+  { id: 'tt', name: 'Table Topics', role: 'Each speaker', g: 1, y: 1.5, r: 2 },
+  { id: 'ev', name: 'Evaluator', role: 'Speech evaluation', g: 2, y: 2.5, r: 3 },
+  { id: 'cu', name: 'Custom', role: 'Set your own signals', custom: true },
+];
+const GRACE = 30;                     // seconds either side that still qualify
+const SPEED = Math.max(1, +new URLSearchParams(location.search).get('speed') || 1);  // for testing only
+const KEY = 'tanglaw-timer-v1';
+const $ = s => document.querySelector(s);
+const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const mins = m => (m % 1 ? fmt(m * 60) : m) ;
+const COLORS = { green: 'var(--g)', yellow: 'var(--y)', red: 'var(--r)', none: '#53636d' };
+
+let sel = 's1', log = [], t0 = 0, tick = null, cur = null, lock = null, demoT = null, clrT = null;
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Array.isArray(s.log)) log = s.log; if (s.sel) sel = s.sel; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ log, sel })); } catch (e) {} };
+
+function h(tag, props, kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) { if (v == null) continue; if (k === 'text') e.textContent = v; else if (k === 'class') e.className = v; else e.setAttribute(k, v); }
+  for (const c of kids || []) if (c != null) e.append(c);
+  return e;
+}
+
+function renderPresets() {
+  $('#presets').replaceChildren(...PRESETS.map(p => {
+    const b = h('button', { class: 'pre', type: 'button', 'aria-pressed': String(p.id === sel), 'data-id': p.id }, [
+      h('span', null, [h('b', { text: p.name }), h('small', { text: p.role })]),
+      p.custom ? null : h('span', { class: 'dots', 'aria-label': `green ${p.g}, yellow ${p.y}, red ${p.r} minutes` },
+        [h('i', { class: 'dg', text: mins(p.g) }), h('i', { class: 'dy', text: mins(p.y) }), h('i', { class: 'dr', text: mins(p.r) })]),
+    ]);
+    b.addEventListener('click', () => { sel = p.id; save(); renderPresets(); });
+    return b;
+  }));
+  const p = PRESETS.find(x => x.id === sel) || PRESETS[0];
+  $('#custom').hidden = !p.custom;
+  $('#namewrap').hidden = !!p.fixed;
+}
+
+function plan() {
+  const p = PRESETS.find(x => x.id === sel) || PRESETS[0];
+  let g = p.g, y = p.y, r = p.r;
+  if (p.custom) { g = +$('#cg').value || 0; y = +$('#cy').value || 0; r = +$('#cr').value || 0; }
+  const nm = $('#nm').value.trim();
+  const who = p.fixed ? `${p.role} · ${p.name}` : (nm ? `${nm} · ${p.name === 'Custom' ? 'Custom' : p.name}` : p.name);
+  return { who, g: g * 60, y: y * 60, r: r * 60 };
+}
+
+const elapsed = () => (Date.now() - t0) / 1000 * SPEED;
+function colourAt(s, P) { return s >= P.r ? 'red' : s >= P.y ? 'yellow' : s >= P.g ? 'green' : 'none'; }
+
+function paint() {
+  const c = colourAt(elapsed(), cur);
+  const run = $('#run');
+  if (run.dataset.c !== c) {
+    if (run.dataset.c && navigator.vibrate) try { navigator.vibrate(c === 'red' ? [200, 120, 200] : 200); } catch (e) {}
+    run.dataset.c = c;
+    run.className = c === 'none' ? '' : c;
+    $('#hint').hidden = c !== 'none';
+  }
+}
+
+async function wake(on) {
+  try {
+    if (on && 'wakeLock' in navigator) { lock = await navigator.wakeLock.request('screen'); }
+    else if (!on && lock) { await lock.release(); lock = null; }
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#run').hidden) { wake(true); paint(); } });
+
+function start() {
+  cur = plan();
+  if (!(cur.g < cur.y && cur.y < cur.r)) { alertBox('Green must come before yellow, and yellow before red.'); return; }
+  t0 = Date.now();
+  const run = $('#run'); run.hidden = false; run.className = ''; run.dataset.c = 'none';
+  run.classList.remove('demo');
+  $('#who').textContent = cur.who; $('#hint').hidden = false; $('#hintt').textContent = 'Timing';
+  $('#stop').textContent = 'Stop';
+  wake(true);
+  clearInterval(tick); tick = setInterval(paint, 200); paint();
+  $('#stop').focus();
+}
+
+function stop() {
+  if (demoT) { endDemo(); return; }
+  clearInterval(tick); tick = null; wake(false);
+  const s = elapsed(), c = colourAt(s, cur);
+  $('#run').hidden = true;
+  let verdict;
+  if (s < cur.g - GRACE) verdict = `Under the minimum by <b>${fmt(cur.g - s)}</b>. Not eligible for votes.`;
+  else if (s < cur.g) verdict = `Under the minimum by <b>${fmt(cur.g - s)}</b>, within the 30-second grace. Eligible for votes.`;
+  else if (s <= cur.r) verdict = '<b>Within time.</b> Eligible for votes.';
+  else if (s <= cur.r + GRACE) verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>, within the 30-second grace. Eligible for votes.`;
+  else verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>. Not eligible for votes.`;
+  const q = s >= cur.g - GRACE && s <= cur.r + GRACE;
+  log.unshift({ who: cur.who, s: Math.round(s), c, q, g: cur.g, r: cur.r });
+  save(); renderLog();
+  $('#rwho').textContent = cur.who;
+  $('#rtime').textContent = fmt(s);
+  const names = { none: 'No signal yet', green: 'Reached green', yellow: 'Reached yellow', red: 'Reached red' };
+  $('#rbadge').replaceChildren(h('i', { style: 'background:' + COLORS[c] }), names[c]);
+  $('#rverdict').innerHTML = verdict;
+  $('#setup').hidden = true; $('#result').hidden = false; $('#next').focus();
+}
+
+function renderLog() {
+  $('#clear').hidden = !log.length;
+  if (!log.length) { $('#log').replaceChildren(h('li', { class: 'empty', text: 'Times appear here as you stop the timer.' })); return; }
+  $('#log').replaceChildren(...log.map(x => h('li', null, [
+    h('span', { class: 'c', style: 'background:' + COLORS[x.c] }),
+    h('span', null, [x.who, h('small', { text: x.q ? 'Eligible for votes' : 'Not eligible' })]),
+    h('span', { class: 't', text: fmt(x.s) }),
+  ])));
+}
+
+/* demo: cycles the three signals so the audience can see them */
+function demo() {
+  const run = $('#run'); run.hidden = false; run.className = 'demo'; run.dataset.c = 'none';
+  $('#who').textContent = 'How the signals look'; $('#stop').textContent = 'Done';
+  const steps = [['green', 'Green: minimum time reached'], ['yellow', 'Yellow: start wrapping up'], ['red', 'Red: time is up']];
+  let i = 0;
+  const show = () => { const [c, t] = steps[i % 3]; run.className = 'demo ' + c; $('#hint').hidden = false; $('#hintt').textContent = t; $('#hint .pulse').hidden = true; i++; };
+  show(); demoT = setInterval(show, 2500); wake(true);
+}
+function endDemo() { clearInterval(demoT); demoT = null; $('#hint .pulse').hidden = false; $('#run').hidden = true; wake(false); }
+
+function alertBox(t) { const n = $('.lead'); n.textContent = t; n.style.color = '#ffb3bd'; setTimeout(() => { n.style.color = ''; n.textContent = 'Pick who is speaking and press Start. The screen shows only the signal colour; the time appears when you stop.'; }, 4000); }
+
+$('#start').addEventListener('click', start);
+$('#stop').addEventListener('click', stop);
+$('#demo').addEventListener('click', demo);
+$('#next').addEventListener('click', () => { $('#result').hidden = true; $('#setup').hidden = false; $('#nm').value = ''; scrollTo(0, 0); });
+$('#clear').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Tap again to delete all times'; clrT = setTimeout(() => { b.classList.remove('armed'); b.textContent = 'Clear the list'; }, 4000); return; }
+  clearTimeout(clrT); b.classList.remove('armed'); b.textContent = 'Clear the list'; log = []; save(); renderLog();
+});
+renderPresets(); renderLog();
+}
+</script>
+</body>
+</html>
