@@ -126,6 +126,31 @@ ol.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
 .trows{list-style:none;margin:0 0 1em;padding:0;display:grid;gap:calc(var(--u)*1.2);max-width:40em}
 .trows li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px;padding-bottom:calc(var(--u)*1);border-bottom:1px solid #e3e7e8;font:700 max(18px,calc(var(--u)*2.2))/1.2 Montserrat,sans-serif;color:var(--blue)}
 .trows .sig{margin:0}
+.trows .el{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.elb{display:inline-flex;align-items:center;min-height:max(32px,calc(var(--u)*3.6));padding:0 .9em;border:2px solid #c9d2d5;border-radius:.5em;background:#fff;color:#5d666b;font:700 max(13px,calc(var(--u)*1.45)) Montserrat,sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.elb:hover{border-color:#8c989d}
+.elb .b{display:none}
+.trows li.ok .elb.no,.trows li.ko .elb.yes{display:none}
+.trows li.ok .elb.yes,.trows li.ko .elb.no{font-size:max(16px,calc(var(--u)*1.9));color:#fff}
+.trows li.ok .elb.yes{background:#1f9d55;border-color:#1f9d55}
+.trows li.ko .elb.no{background:#c8102e;border-color:#c8102e}
+.trows li.ok .elb .a,.trows li.ko .elb .a{display:none}
+.trows li.ok .elb .b,.trows li.ko .elb .b{display:inline}
+.trows li.ko>span:first-child{color:#8a949a}
+.trows.two{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--u)*3);max-width:none}
+.trows.tight li{grid-template-columns:minmax(0,1fr) auto;padding-bottom:calc(var(--u)*.7);font-size:max(16px,calc(var(--u)*1.9))}
+.elb .i,.elb .c{display:none}
+.trows.tight .el{grid-column:2;flex-wrap:nowrap;gap:6px}
+.trows.tight .elb{min-height:max(30px,calc(var(--u)*3.4));padding:0 .7em}
+.trows.tight .elb .a,.trows.tight li.ok .elb .b,.trows.tight li.ko .elb .b{display:none}
+.trows.tight .elb .i{display:inline}
+.trows.tight li.ok .elb .i,.trows.tight li.ko .elb .i{display:none}
+.trows.tight li.ok .elb .c,.trows.tight li.ko .elb .c{display:inline}
+.trows.tight li.ok .elb,.trows.tight li.ko .elb{font-size:max(14px,calc(var(--u)*1.6))}
+.ttsig{margin:0 0 calc(var(--u)*1.6)!important}
+#timer-report-2 .name{font-size:max(26px,calc(var(--u)*4.4))}
+#timer-report-2 .meta{margin-bottom:calc(var(--u)*1)}
+.ttph{margin:0 0 1em;color:#7f898b;font-style:italic}
 .prog{list-style:none;margin:calc(var(--u)*2) 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.3) calc(var(--u)*5);max-width:calc(var(--u)*118)}
 .prog li{display:flex;align-items:baseline;gap:calc(var(--u)*1.6);padding-bottom:calc(var(--u)*1.1);border-bottom:2px solid #e3e7e8}
 .prog b{flex:none;min-width:3.4em;font:800 max(18px,calc(var(--u)*2.4)) Montserrat,sans-serif;color:var(--maroon)}
@@ -591,11 +616,12 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="lbl">Timer's report</p>
     <h2 class="name" data-f="timer">TM Shahad Almutairi</h2>
     <p class="meta"><mark>Prepared speeches</mark></p>
-    <ul class="trows"><li><span><span data-f="s1">TM Andrija Mihalic</span></span><span class="sig"><i class=g>15:00</i><i class=y>17:30</i><i class=r>20:00</i></span></li><li><span><span data-f="s2">DTM² Saleh M. Ba-Khutma</span></span><span class="sig"><i class=g>5:00</i><i class=y>6:00</i><i class=r>7:00</i></span></li></ul>
+    <ul class="trows"><li data-el="s1"><span><span data-f="s1">TM Andrija Mihalic</span></span><span class="sig"><i class=g>15:00</i><i class=y>17:30</i><i class=r>20:00</i></span></li><li data-el="s2"><span><span data-f="s2">DTM² Saleh M. Ba-Khutma</span></span><span class="sig"><i class=g>5:00</i><i class=y>6:00</i><i class=r>7:00</i></span></li></ul>
     <p class="does">Within 30 seconds either side of the green and red times: eligible for votes.</p>
   </div>
   <div class="nt" hidden>
     <p>Thank you, <b data-f="s2">DTM² Saleh M. Ba-Khutma</b>! Let's profile both features. <b data-f="timer">TM Shahad Almutairi</b>, the Timer's report for the prepared speeches, please.</p>
+    <p>After the report, click <b>Eligible</b> or <b>Not eligible</b> under each name to disclose it.</p>
   </div>
 </section>
 
@@ -749,11 +775,14 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="lbl">Timer's report</p>
     <h2 class="name" data-f="timer">TM Shahad Almutairi</h2>
     <p class="meta"><mark>Table Topics</mark></p>
-    <ul class="trows"><li><span>Each Table Topics speaker</span><span class="sig"><i class=g>1:00</i><i class=y>1:30</i><i class=r>2:00</i></span></li></ul>
+    <p class="sig ttsig"><b>Each speaker</b><i class=g>1:00</i><i class=y>1:30</i><i class=r>2:00</i></p>
+    <ul class="trows" id="ttrows"></ul>
+    <p class="ttph" id="ttph">Add tonight’s Table Topics speakers under Names to mark each one here.</p>
     <p class="does">Within 30 seconds either side of the green and red times: eligible for votes.</p>
   </div>
   <div class="nt" hidden>
     <p>Thank you, <b data-f="ttm">TM Amani Algahmdi</b>, and thank you to every speaker who answered a live prompt! <b data-f="timer">TM Shahad Almutairi</b>, the Timer's report for Table Topics, please: who is eligible for votes?</p>
+    <p>Type the Table Topics speakers under Names (one per line) before this slide. After the report, click <b>Eligible</b> or <b>Not eligible</b> under each name to disclose it.</p>
   </div>
 </section>
 
@@ -843,11 +872,12 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="lbl">Timer's report</p>
     <h2 class="name" data-f="timer">TM Shahad Almutairi</h2>
     <p class="meta"><mark>Evaluations</mark></p>
-    <ul class="trows"><li><span><span data-f="e1">TM Hala Hfaiedh</span></span><span class="sig"><i class=g>2:00</i><i class=y>2:30</i><i class=r>3:00</i></span></li><li><span><span data-f="e2">TM Riyadh Alsayed</span></span><span class="sig"><i class=g>2:00</i><i class=y>2:30</i><i class=r>3:00</i></span></li></ul>
+    <ul class="trows"><li data-el="e1"><span><span data-f="e1">TM Hala Hfaiedh</span></span><span class="sig"><i class=g>2:00</i><i class=y>2:30</i><i class=r>3:00</i></span></li><li data-el="e2"><span><span data-f="e2">TM Riyadh Alsayed</span></span><span class="sig"><i class=g>2:00</i><i class=y>2:30</i><i class=r>3:00</i></span></li></ul>
     <p class="does">Within 30 seconds either side of the green and red times: eligible for votes.</p>
   </div>
   <div class="nt" hidden>
     <p><b data-f="timer">TM Shahad Almutairi</b>, the Timer's report for the evaluators, please.</p>
+    <p>After the report, click <b>Eligible</b> or <b>Not eligible</b> under each name to disclose it.</p>
   </div>
 </section>
 
@@ -1048,6 +1078,10 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
       <label>Time<input id="e-s2t" data-k="s2t" placeholder="To be announced"></label>
       <label>Evaluator<input id="e-e2" data-k="e2"></label>
     </div>
+    <h3>Table Topics</h3>
+    <div class="fg">
+      <label class="full">Table Topics speakers, one per line<textarea id="e-ttspk" data-k="ttspk" rows="4" placeholder="Shown on the Timer's report for Table Topics"></textarea></label>
+    </div>
     <h3>Voting</h3>
     <div class="fg">
       <label class="full">Voting page link<input id="e-vurl" data-k="vurl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
@@ -1079,7 +1113,7 @@ const KEY='tanglaw-vibe-agenda-v3';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const DEF={tme:'TM Mujahid Haddad',ge:'TM Sultan Anwar',timer:'TM Shahad Almutairi',ah:'TM Bashaier Awal',gram:'TM Rania Kabli',vote:'TM Ahmed Jidda',ttm:'TM Amani Algahmdi',saa:'TM Saleem Kontar',pres:'DTM Marwan Dashash',
   s1:'TM Andrija Mihalic',s1title:'Motor Insurance in Saudi Arabia',s1path:'Presentation Mastery · Level 4 (Elective)',s1p:'Question-and-Answer Session',s1t:'15–20 min incl. Q&A',e1:'TM Hala Hfaiedh',
-  s2:'DTM² Saleh M. Ba-Khutma',s2title:'Club Annual Contest',s2path:'Persuasive Influence, Level 5',s2p:'High Performance Leadership (2nd speech)',s2t:'5–7 min',e2:'TM Riyadh Alsayed',wotd:'Seamless',wotdm:'Smooth and continuous, with no awkward gaps or joins.',vurl:'https://mujahaddad.github.io/tanglaw/',wtt:'',wrole:'',weval:'',wspk:''};
+  s2:'DTM² Saleh M. Ba-Khutma',s2title:'Club Annual Contest',s2path:'Persuasive Influence, Level 5',s2p:'High Performance Leadership (2nd speech)',s2t:'5–7 min',e2:'TM Riyadh Alsayed',wotd:'Seamless',wotdm:'Smooth and continuous, with no awkward gaps or joins.',vurl:'https://mujahaddad.github.io/tanglaw/',wtt:'',wrole:'',weval:'',wspk:'',ttspk:''};
 
 /* slides that reuse a role's drawing */
 $$('[data-art]').forEach(a=>{const src=document.querySelector('#'+a.dataset.art+' .art svg');if(src)a.prepend(src.cloneNode(true))});
@@ -1093,6 +1127,36 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const val=k=>String(k in F?F[k]:(DEF[k]??'')).trim();
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* Timer's report: Eligible / Not eligible, disclosed one name at a time */
+function elButtons(li){
+  if(li.querySelector('.el'))return;
+  const w=document.createElement('span');w.className='el';
+  w.innerHTML='<button type="button" class="elb yes" aria-pressed="false"><span class="a">Eligible</span><span class="b">✓ Eligible for votes</span><span class="i" aria-hidden="true">✓</span><span class="c">✓ Eligible</span></button><button type="button" class="elb no" aria-pressed="false"><span class="a">Not eligible</span><span class="b">✗ Not eligible</span><span class="i" aria-hidden="true">✗</span><span class="c">✗ Not eligible</span></button>';
+  const n=li.querySelector('span').textContent.trim();
+  w.querySelector('.yes').setAttribute('aria-label',n+': eligible for votes');w.querySelector('.no').setAttribute('aria-label',n+': not eligible');
+  li.appendChild(w);
+}
+function elPaint(li){
+  const v=F['el:'+li.dataset.el]||'';
+  li.classList.toggle('ok',v==='yes');li.classList.toggle('ko',v==='no');
+  li.querySelector('.elb.yes').setAttribute('aria-pressed',String(v==='yes'));
+  li.querySelector('.elb.no').setAttribute('aria-pressed',String(v==='no'));
+}
+function ttRows(){
+  const names=[...new Set(val('ttspk').split(/\n|,/).map(x=>x.replace(/\s+/g,' ').trim()).filter(Boolean))].slice(0,16);
+  const ul=$('#ttrows'),sig=names.join('\n');
+  $('#ttph').hidden=!!names.length;
+  if(ul.dataset.sig===sig)return;
+  ul.dataset.sig=sig;ul.textContent='';ul.classList.add('tight');ul.classList.toggle('two',names.length>4);
+  names.forEach(n=>{const li=document.createElement('li');li.dataset.el='tt:'+n.toLowerCase();const sp=document.createElement('span');sp.textContent=n;li.appendChild(sp);ul.appendChild(li)});
+}
+function elAll(){ttRows();$$('.trows li[data-el]').forEach(li=>{elButtons(li);elPaint(li)})}
+deck.addEventListener('click',e=>{
+  const b=e.target.closest('.elb');if(!b)return;
+  const li=b.closest('li[data-el]'),k='el:'+li.dataset.el,want=b.classList.contains('yes')?'yes':'no';
+  F[k]=F[k]===want?'':want;
+  elPaint(li);save();
+});
 function apply(){
   $$('[data-f]').forEach(el=>{
     const v=val(el.dataset.f);
@@ -1101,7 +1165,7 @@ function apply(){
     const w=el.closest('[data-opt]');if(w)w.hidden=!v;
   });
   if(notes)fillNotes();
-  drawQR();
+  drawQR();elAll();
 }
 let qrLib='loading';
 function drawQR(){$$('.qr').forEach(qrBox)}
