@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Timer’s report · The Vibe Coders</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#004165">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#004165;--maroon:#772432;--yellow:#F2DF74;--g:#1f9d55;--y:#f5c400;--r:#c8102e;--ink:#1e2327;--sub:#495156;--line:#dde3e4}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#eef1f2;color:var(--ink);font:17px/1.45 'Source Sans 3',system-ui,sans-serif}
+h1,h2,button,.club,.t,.btn{font-family:Montserrat,'Segoe UI',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 22px}
+.in{max-width:680px;margin:0 auto}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--yellow);font:700 15px Montserrat,sans-serif;text-decoration:none;margin:0 0 6px}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.brand img{width:46px;height:auto;flex:none}
+.club{margin:0;font-weight:700;font-size:14px;line-height:1.25}
+.club span{display:block;font:600 13px 'Source Sans 3',system-ui,sans-serif;color:#b9cbd6}
+h1{margin:0;font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05}
+.hero p{margin:6px 0 0;color:#d6e2e8}
+main{max-width:680px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 14px}
+h2{display:flex;align-items:baseline;gap:10px;margin:0 0 6px;font-weight:800;font-size:20px;color:var(--blue)}
+h2 small{margin-left:auto;font:600 14px 'Source Sans 3',sans-serif;color:var(--sub)}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.sum div{background:#f3f6f7;border-radius:12px;padding:10px 6px}
+.sum b{display:block;font:800 26px/1.1 Montserrat,sans-serif;color:var(--blue)}
+.sum span{font-size:14px;color:var(--sub)}
+.sum .bad b{color:var(--r)}
+ul{list-style:none;margin:0;padding:0}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+li:first-child{border-top:0}
+.who b{display:block;font-weight:700;line-height:1.25}
+.who small{display:block;color:var(--sub);font-size:15px}
+.t{font-weight:800;font-size:28px;line-height:1;color:var(--blue);text-align:right;font-variant-numeric:tabular-nums}
+.meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:15px;color:var(--sub)}
+.dot{display:inline-flex;align-items:center;gap:6px}
+.dot i{width:12px;height:12px;border-radius:50%;background:#9aa6ab}
+.dot.green i{background:var(--g)}.dot.yellow i{background:var(--y)}.dot.red i{background:var(--r)}
+.ok,.no{font:700 12px Montserrat,sans-serif;padding:3px 8px;border-radius:999px}
+.ok{background:#d8efd9;color:#1f5a23}.no{background:#f6d4d6;color:#7a1e26}
+.verdict{grid-column:1/-1;margin:0;font-size:15px}
+.rm{margin-left:auto;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--sub);font:600 13px 'Source Sans 3',sans-serif;cursor:pointer}
+.rm.arm{border-color:var(--maroon);background:var(--maroon);color:#fff}
+.none{margin:6px 0 0;color:var(--sub)}
+.hint{margin:0 0 12px;color:var(--sub);font-size:15px}
+form{display:grid;gap:10px}
+label{font-weight:600}
+input{font:22px Montserrat,sans-serif;letter-spacing:.2em;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;width:100%}
+.btn{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.msg{min-height:1.4em;margin:6px 0 0;font-weight:600;color:var(--maroon)}
+.danger{width:100%;min-height:52px;border:2px solid var(--maroon);border-radius:12px;background:#fff;color:var(--maroon);font:700 16px Montserrat,sans-serif;cursor:pointer}
+.danger.arm{background:var(--maroon);color:#fff}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:14px}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--blue);font:600 14px 'Source Sans 3',sans-serif;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <a class="back" href="timer.html">← Back to the timer</a>
+  <div class="brand"><img src="tm-logo-white.svg" alt="Toastmasters International"><p class="club">Tanglaw Toastmasters Club<span>The Vibe Coders · 21 December 2026</span></p></div>
+  <h1>Timer’s report</h1>
+  <p>Every time you stopped the timer. Only the Timer PIN opens this page.</p>
+</div></header>
+
+<main>
+  <section class="card" id="login" hidden>
+    <h2>Enter the PIN</h2>
+    <form id="pinf">
+      <label for="pin">Timer PIN</label>
+      <input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" required>
+      <button class="btn" type="submit">Open the report</button>
+    </form>
+    <p class="msg" id="pmsg" role="status"></p>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card"><div class="sum" id="sum"></div></section>
+    <div id="groups" aria-live="polite"></div>
+    <section class="card">
+      <h2>Test run</h2>
+      <p class="hint">Deletes every time in the report. Use it after practising, before the meeting starts.</p>
+      <button class="danger" id="clear" type="button">Clear all times</button>
+      <p class="msg" id="cmsg" role="status"></p>
+    </section>
+    <div class="foot"><span id="upd" aria-live="polite"></span><button class="link" id="out" type="button">Forget the PIN on this phone</button></div>
+  </div>
+</main>
+
+<script>
+{
+/* Paste the Google Apps Script Web app link (ends in /exec) here: */
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
+const KEY = 'tanglaw-timer-pin', GRACE = 30;
+const GROUPS = [['speech', 'Prepared speeches'], ['eval', 'Evaluators'], ['tt', 'Table Topics'], ['role', 'Role players'], ['other', 'Other']];
+const REACHED = { none: 'No signal', green: 'Reached green', yellow: 'Reached yellow', red: 'Reached red' };
+const $ = s => document.querySelector(s);
+const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+const mins = s => (s % 60 ? fmt(s) : s / 60);
+let pin = '', E = [], timer = null, armed = '', armT = 0;
+try { pin = localStorage.getItem(KEY) || ''; } catch (e) {}
+
+function h(tag, props, kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) { if (v == null) continue; if (k === 'text') e.textContent = v; else if (k === 'class') e.className = v; else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v); }
+  for (const c of kids || []) if (c != null) e.append(c);
+  return e;
+}
+
+async function post(body) {
+  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...body, pin }) });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+function showLogin(msg) {
+  clearTimeout(timer); pin = ''; try { localStorage.removeItem(KEY); } catch (e) {}
+  $('#app').hidden = true; $('#login').hidden = false;
+  $('#pmsg').textContent = msg || ''; $('#pin').value = ''; $('#pin').focus();
+}
+async function act(body) {
+  try {
+    const r = await post(body);
+    if (r.badPin || (!r.ok && /PIN/.test(r.msg || ''))) { showLogin(r.msg); return null; }
+    if (!r.ok) { $('#upd').textContent = r.msg || 'Something went wrong.'; return null; }
+    E = r.entries || []; render(); return r;
+  } catch (e) { $('#upd').textContent = 'Can’t reach the report. Retrying…'; return null; }
+}
+async function load() { clearTimeout(timer); await act({ api: 'times' }); if (pin) timer = setTimeout(load, 10000); }
+
+function verdict(x) {
+  if (x.s < x.g - GRACE) return `Under the minimum by ${fmt(x.g - x.s)}.`;
+  if (x.s < x.g) return `Under the minimum by ${fmt(x.g - x.s)}, within the 30-second grace.`;
+  if (x.s <= x.r) return 'Within time.';
+  if (x.s <= x.r + GRACE) return `Over the maximum by ${fmt(x.s - x.r)}, within the 30-second grace.`;
+  return `Over the maximum by ${fmt(x.s - x.r)}.`;
+}
+
+function render() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  const bad = E.filter(x => !x.q).length;
+  $('#sum').replaceChildren(
+    h('div', null, [h('b', { text: String(E.length) }), h('span', { text: E.length === 1 ? 'time' : 'times' })]),
+    h('div', null, [h('b', { text: String(E.length - bad) }), h('span', { text: 'eligible' })]),
+    h('div', { class: bad ? 'bad' : '' }, [h('b', { text: String(bad) }), h('span', { text: 'not eligible' })]));
+  const cards = [];
+  for (const [g, title] of GROUPS) {
+    const list = E.filter(x => (GROUPS.some(G => G[0] === x.group) ? x.group : 'other') === g);
+    if (!list.length && (g === 'role' || g === 'other')) continue;
+    cards.push(h('section', { class: 'card' }, [
+      h('h2', null, [title, list.length ? h('small', { text: list.length === 1 ? '1 time' : list.length + ' times' }) : null]),
+      list.length ? h('ul', null, list.map(row)) : h('p', { class: 'none', text: 'No times yet.' }),
+    ]));
+  }
+  $('#groups').replaceChildren(...cards);
+  $('#upd').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' });
+}
+function row(x) {
+  const isArmed = armed === x.id;
+  const role = x.role && x.role !== x.name ? x.role : '';
+  return h('li', null, [
+    h('span', { class: 'who' }, [h('b', { text: x.name }), role ? h('small', { text: role }) : null]),
+    h('span', { class: 't', text: fmt(x.s) }),
+    h('p', { class: 'verdict', text: verdict(x) }),
+    h('span', { class: 'meta' }, [
+      h('span', { class: x.q ? 'ok' : 'no', text: x.q ? 'Eligible for votes' : 'Not eligible' }),
+      h('span', { class: 'dot ' + x.c }, [h('i'), REACHED[x.c] || REACHED.none]),
+      h('span', { text: `${mins(x.g)}–${mins(x.r)} min` }),
+      h('button', { class: 'rm' + (isArmed ? ' arm' : ''), type: 'button', text: isArmed ? 'Tap to delete' : 'Delete',
+        'aria-label': isArmed ? `Tap again to delete ${x.name}’s time` : `Delete ${x.name}’s time`,
+        onclick: () => {
+          if (armed !== x.id) { armed = x.id; clearTimeout(armT); armT = setTimeout(() => { armed = ''; render(); }, 4000); render(); return; }
+          armed = ''; clearTimeout(armT); act({ api: 'timedel', id: x.id });
+        } }),
+    ]),
+  ]);
+}
+
+let clrArmed = false, clrT = 0;
+$('#clear').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  if (!clrArmed) { clrArmed = true; b.classList.add('arm'); b.textContent = 'Tap again to delete every time'; clrT = setTimeout(() => { clrArmed = false; b.classList.remove('arm'); b.textContent = 'Clear all times'; }, 4000); return; }
+  clearTimeout(clrT); clrArmed = false; b.classList.remove('arm'); b.textContent = 'Clear all times';
+  if (await act({ api: 'timeclear' })) $('#cmsg').textContent = 'All times deleted.';
+  setTimeout(() => { $('#cmsg').textContent = ''; }, 4000);
+});
+$('#pinf').addEventListener('submit', e => {
+  e.preventDefault(); pin = $('#pin').value.trim();
+  try { localStorage.setItem(KEY, pin); } catch (err) {}
+  $('#pmsg').textContent = 'Checking…'; load();
+});
+$('#out').addEventListener('click', () => { pin = ''; try { localStorage.removeItem(KEY); } catch (e) {} showLogin(''); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && pin && !$('#app').hidden) load(); });
+if (pin) load(); else showLogin('');
+}
+</script>
+</body>
+</html>
