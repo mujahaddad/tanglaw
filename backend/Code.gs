@@ -34,16 +34,11 @@
  * and opens each ballot. It asks for a PIN: setup prints it in the Execution
  * log. Run showPin() to see it again, or newPin() to change it.
  *
- * Timer: timer.html sends each time to the Times tab, and timer-report.html
- * shows them. Both use the Timer PIN, which is separate from the Vote
- * Counter's: setup prints it too. Run showTimerPin() to see it again, or
- * newTimerPin() to change it.
- *
  * If you change this code later, use Deploy > Manage deployments > Edit >
  * Version: New version, so the /exec link stays the same.
  */
 
-const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists', TIMES = 'Times';
+const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists';
 const NONE = 'No vote open', END = 'All voting closed';
 const FIRST_CATEGORY_ROW = 4;
 const ID_RE = /^[a-z0-9-]{8,40}$/i;
@@ -77,10 +72,6 @@ function doPost(e) {
     if (body.api === 'phase') return setPhaseByPin(body.pin, body.value);
     if (body.api === 'nominee') return nomineeByPin(body.pin, body.category, body.name, body.remove === true);
     if (body.api === 'clear') return clearByPin(body.pin);
-    if (body.api === 'timesave') return timeSave(body.pin, body.entries);
-    if (body.api === 'times') return timesByPin(body.pin);
-    if (body.api === 'timedel') return timeDel(body.pin, body.id);
-    if (body.api === 'timeclear') return timeClear(body.pin);
     if (body.api !== 'vote') return { ok: false, msg: 'Unknown request.' };
     const id = validId(body.id);
     if (!id) return { ok: false, msg: 'This phone’s ballot could not be identified. Reload the page and try again.' };
@@ -201,14 +192,13 @@ function sheet(name) {
 
 // The PIN lives in Script Properties, never in this file. setup() makes one and
 // prints it in the Execution log; run showPin() to see it, newPin() to change it.
-function pinOk(pin, which) {
-  const prop = which === 'timer' ? 'TIMER_PIN' : 'ADMIN_PIN';
-  const cache = CacheService.getScriptCache(), key = prop + 'Fails';
-  const fails = +(cache.get(key) || 0);
+function pinOk(pin) {
+  const cache = CacheService.getScriptCache();
+  const fails = +(cache.get('pinFails') || 0);
   if (fails >= 20) return { ok: false, msg: 'Too many wrong PINs. Try again in 10 minutes.' };
-  const real = PropertiesService.getScriptProperties().getProperty(prop);
+  const real = PropertiesService.getScriptProperties().getProperty('ADMIN_PIN');
   if (real && String(pin || '') === real) return null;
-  cache.put(key, String(fails + 1), 600);
+  cache.put('pinFails', String(fails + 1), 600);
   return { ok: false, badPin: true, msg: 'Wrong PIN.' };
 }
 
@@ -297,120 +287,6 @@ function newPin() {
   const pin = String(Math.floor(100000 + Math.random() * 900000));
   PropertiesService.getScriptProperties().setProperty('ADMIN_PIN', pin);
   console.log('New Vote Counter PIN: ' + pin);
-}
-
-/* ---------- Timer (timer.html and timer-report.html), guarded by the Timer PIN ---------- */
-
-const TIME_COLS = ['Timed at', 'Entry id', 'Group', 'Name', 'Role', 'Seconds', 'Time',
-  'Green (s)', 'Yellow (s)', 'Red (s)', 'Signal reached', 'Eligible for votes'];
-const GROUPS = ['speech', 'eval', 'tt', 'role', 'other'];
-const REACHED = ['none', 'green', 'yellow', 'red'];
-
-function timesSheet() {
-  const ss = book();
-  let t = ss.getSheetByName(TIMES);
-  if (!t) {
-    t = ss.insertSheet(TIMES);
-    t.getRange(1, 1, 1, TIME_COLS.length).setValues([TIME_COLS])
-      .setFontWeight('bold').setBackground('#004165').setFontColor('#ffffff');
-    t.setFrozenRows(1);
-    t.setColumnWidths(1, TIME_COLS.length, 130);
-    t.setColumnWidth(4, 220);
-  }
-  return t;
-}
-
-const clip = (v, n) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, n);
-const secs = v => { v = Number(v); return isFinite(v) && v >= 0 && v <= 14400 ? Math.round(v) : null; };
-const mmss = s => Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
-
-// Save times sent by the Timer page. Each has its own id, so a time sent
-// twice (after a dropped connection) is saved once.
-function timeSave(pin, entries) {
-  const bad = pinOk(pin, 'timer');
-  if (bad) return bad;
-  if (!Array.isArray(entries) || entries.length > 100) return { ok: false, msg: 'Nothing to save.' };
-  const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
-  const saved = [];
-  try {
-    const t = timesSheet(), last = t.getLastRow();
-    const have = last > 1 ? t.getRange(2, 2, last - 1, 1).getDisplayValues().map(r => r[0]) : [];
-    const rows = [];
-    for (const x of entries) {
-      const id = validId(x && x.id);
-      if (!id) continue;
-      saved.push(id);
-      if (have.indexOf(id) >= 0 || rows.some(r => r[1] === id)) continue;
-      const s = secs(x.s), g = secs(x.g), y = secs(x.y), r = secs(x.r);
-      if (s == null || g == null || y == null || r == null) continue;
-      const at = new Date(Number(x.at) || Date.now());
-      rows.push([isNaN(at) ? new Date() : at, id, GROUPS.indexOf(x.group) >= 0 ? x.group : 'other',
-        clip(x.name, 80) || 'Speaker', clip(x.role, 60), s, mmss(s), g, y, r,
-        REACHED.indexOf(x.c) >= 0 ? x.c : 'none', x.q === true ? 'Yes' : 'No']);
-    }
-    if (rows.length) t.getRange(t.getLastRow() + 1, 1, rows.length, TIME_COLS.length).setValues(rows);
-    SpreadsheetApp.flush();
-  } finally { lock.releaseLock(); }
-  return { ok: true, saved };
-}
-
-function timesByPin(pin) {
-  const bad = pinOk(pin, 'timer');
-  if (bad) return bad;
-  const t = timesSheet(), last = t.getLastRow();
-  const rows = last > 1 ? t.getRange(2, 1, last - 1, TIME_COLS.length).getValues() : [];
-  const entries = rows.filter(r => r[1]).map(r => ({
-    at: r[0] instanceof Date ? r[0].getTime() : Date.parse(r[0]) || 0, id: String(r[1]), group: String(r[2]),
-    name: String(r[3]), role: String(r[4]), s: Number(r[5]) || 0, g: Number(r[7]) || 0, y: Number(r[8]) || 0,
-    r: Number(r[9]) || 0, c: String(r[10]), q: String(r[11]) === 'Yes' })).sort((a, b) => a.at - b.at);
-  // Table Topics speakers the Vote Counter has put on the ballot, to pick from on the Timer page.
-  let tt = [];
-  try { const c = readBallot().categories.find(c => /table topic/i.test(c.name)); if (c) tt = c.nominees.map(n => n.split(' · ')[0]); }
-  catch (e) { /* no ballot yet */ }
-  return { ok: true, entries, ttNames: tt };
-}
-
-function timeDel(pin, id) {
-  const bad = pinOk(pin, 'timer');
-  if (bad) return bad;
-  id = validId(id);
-  if (!id) return { ok: false, msg: 'Unknown time.' };
-  const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
-  try {
-    const t = timesSheet(), last = t.getLastRow();
-    if (last > 1) {
-      const ids = t.getRange(2, 2, last - 1, 1).getDisplayValues();
-      for (let i = ids.length - 1; i >= 0; i--) if (ids[i][0] === id) t.deleteRow(i + 2);
-    }
-    SpreadsheetApp.flush();
-  } finally { lock.releaseLock(); }
-  return timesByPin(pin);
-}
-
-// Delete every time (for test runs).
-function timeClear(pin) {
-  const bad = pinOk(pin, 'timer');
-  if (bad) return bad;
-  const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
-  try {
-    const t = timesSheet(), last = t.getLastRow();
-    if (last > 1) t.getRange(2, 1, last - 1, TIME_COLS.length).clearContent();
-    SpreadsheetApp.flush();
-  } finally { lock.releaseLock(); }
-  return timesByPin(pin);
-}
-
-function showTimerPin() {
-  console.log('Timer PIN: ' + PropertiesService.getScriptProperties().getProperty('TIMER_PIN'));
-}
-
-function newTimerPin() {
-  const pin = String(Math.floor(100000 + Math.random() * 900000));
-  PropertiesService.getScriptProperties().setProperty('TIMER_PIN', pin);
-  console.log('New Timer PIN: ' + pin);
 }
 
 /* ---------- Sheet menu (only in a Sheet the script was made from) ---------- */
@@ -513,9 +389,7 @@ function setup() {
   try { onOpen(); ss.setActiveSheet(b); } catch (e) { /* not opened from the Sheet */ }
   toast('Tabs are ready.');
   console.log('Voting Sheet: ' + ss.getUrl());
-  timesSheet();
   if (!PropertiesService.getScriptProperties().getProperty('ADMIN_PIN')) newPin(); else showPin();
-  if (!PropertiesService.getScriptProperties().getProperty('TIMER_PIN')) newTimerPin(); else showTimerPin();
 }
 
 function readBallotNames(b) {

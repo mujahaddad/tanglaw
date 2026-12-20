@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Timer · The Vibe Coders</title>
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#004165">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,16 +40,14 @@ input{font:16px 'Source Sans 3',system-ui,sans-serif;min-height:48px;padding:8px
 .btn.alt{background:transparent;color:#fff;border:2px solid #5d8aa3;font-weight:700;font-size:16px;min-height:50px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
 .row .btn:only-child{grid-column:1/-1}
-.rep{background:var(--deep);border-radius:14px;padding:14px}
-.rep p{margin:0 0 10px;color:var(--sub)}
-.rep p b{color:#fff}
-.rep form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
-.rep form input{font:20px Montserrat,sans-serif;letter-spacing:.15em}
-.rep form .btn{width:auto;min-height:48px;font-size:16px}
-.pmsg{min-height:1.2em;margin:8px 0 0!important;color:#ffb3bd!important;font-weight:600}
-a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none}
-.wait{color:var(--yellow)!important;font-weight:600}
-.clr{margin-top:6px;background:none;border:0;color:var(--sub);text-decoration:underline;font:600 14px 'Source Sans 3',sans-serif;min-height:44px;cursor:pointer;padding:0}
+.log{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #1d5878}
+.log .c{width:14px;height:14px;border-radius:50%;background:#53636d}
+.log .t{font:800 18px Montserrat,sans-serif}
+.log small{display:block;color:var(--sub);font-size:14px}
+.empty{color:var(--sub);margin:0}
+.clr{margin-top:12px;background:none;border:0;color:var(--sub);text-decoration:underline;font:600 14px 'Source Sans 3',sans-serif;min-height:44px;cursor:pointer;padding:0}
+.clr.armed{color:#ff8a98}
 
 /* running: the whole screen is the signal */
 #run{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(18px + env(safe-area-inset-top)) 18px calc(22px + env(safe-area-inset-bottom));background:#0b0f12;transition:background .4s;z-index:5;user-select:none}
@@ -67,9 +64,10 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 /* result */
 .res{text-align:center;padding:18px 0 4px}
 .res .lbl{margin:0;color:var(--sub);font-weight:600}
-.res svg{width:96px;height:96px}
-.big{margin:10px 0 6px;font-size:clamp(34px,10vw,46px);font-weight:800;line-height:1.05}
-.verdict{margin:10px auto 0;max-width:32ch;font-size:18px;color:var(--sub)}
+.big{margin:4px 0 8px;font-size:clamp(64px,22vw,108px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;font:700 15px Montserrat,sans-serif;background:var(--deep)}
+.badge i{width:14px;height:14px;border-radius:50%}
+.verdict{margin:14px auto 0;max-width:30ch;font-size:18px}
 .verdict b{color:var(--yellow)}
 #run.demo .hint{font:800 clamp(26px,8vw,40px)/1.15 Montserrat,sans-serif;opacity:1;text-align:center;max-width:12em}
 @media(prefers-reduced-motion:reduce){#run{transition:none}#run .pulse{animation:none}}
@@ -79,7 +77,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <div class="wrap" id="setup">
   <div class="top"><img src="tm-logo-white.svg" alt="Toastmasters International"><p>Tanglaw Toastmasters Club<span>The Vibe Coders · 21 December 2026</span></p></div>
   <h1>Timer</h1>
-  <p class="lead">Pick who is speaking and press Start. The screen shows only the signal colour. When you stop, the time goes to your private report.</p>
+  <p class="lead">Pick who is speaking and press Start. The screen shows only the signal colour; the time appears when you stop.</p>
 
   <h2>Who is speaking?</h2>
   <div class="presets" id="presets"></div>
@@ -88,34 +86,24 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
     <label>Yellow (min)<input id="cy" type="number" inputmode="decimal" min="0" step="0.5" value="5"></label>
     <label>Red (min)<input id="cr" type="number" inputmode="decimal" min="0" step="0.5" value="6"></label>
   </div>
-  <label class="name" id="namewrap"><span id="nmlbl">Speaker’s name</span><input id="nm" type="text" autocomplete="off" maxlength="80" list="ttnames" placeholder="For your report"></label>
-  <datalist id="ttnames"></datalist>
+  <label class="name" id="namewrap">Speaker’s name (optional)<input id="nm" type="text" autocomplete="off" placeholder="For your report"></label>
 
   <div class="row"><button class="btn" id="start" type="button">Start</button></div>
   <div class="row"><button class="btn alt" id="demo" type="button">Show the signals</button></div>
 
-  <h2>Your report</h2>
-  <div class="rep" id="lockd">
-    <p>Each time you stop goes to a private report that only the Timer PIN opens. Enter the PIN once on this phone.</p>
-    <form id="pinf"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Timer PIN" placeholder="Timer PIN" required><button class="btn" type="submit">Save PIN</button></form>
-    <p class="pmsg" id="pmsg" role="status"></p>
-  </div>
-  <div class="rep" id="unlockd" hidden>
-    <p id="rstat" role="status"></p>
-    <a class="btn" href="timer-report.html">Open the report</a>
-    <button class="clr" id="forget" type="button">Forget the PIN on this phone</button>
-  </div>
+  <h2>Tonight’s times: your report</h2>
+  <ul class="log" id="log"></ul>
+  <button class="clr" id="clear" type="button" hidden>Clear the list</button>
 </div>
 
 <div class="wrap" id="result" hidden>
   <div class="res">
-    <svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#F2DF74"/><path d="M128 204l50 50l96 -106" fill="none" stroke="#004165" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <p class="big">Time recorded</p>
     <p class="lbl" id="rwho"></p>
-    <p class="verdict" id="rsave" role="status"></p>
+    <p class="big" id="rtime">0:00</p>
+    <span class="badge" id="rbadge"></span>
+    <p class="verdict" id="rverdict"></p>
   </div>
   <div class="row"><button class="btn" id="next" type="button">Next speaker</button></div>
-  <div class="row"><a class="btn alt" href="timer-report.html">Open the report</a></div>
 </div>
 
 <div id="run" hidden aria-live="polite">
@@ -127,15 +115,13 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 <script>
 {
 const PRESETS = [
-  { id: 's1', group: 'speech', name: 'TM Andrija Mihalic', role: 'Speaker 1', g: 15, y: 17.5, r: 20, fixed: true },
-  { id: 's2', group: 'speech', name: 'DTM² Saleh M. Ba-Khutma', role: 'Speaker 2', g: 5, y: 6, r: 7, fixed: true },
-  { id: 'e1', group: 'eval', name: 'TM Hala Hfaiedh', role: 'Evaluator 1', g: 2, y: 2.5, r: 3, fixed: true },
-  { id: 'e2', group: 'eval', name: 'TM Riyadh Alsayed', role: 'Evaluator 2', g: 2, y: 2.5, r: 3, fixed: true },
-  { id: 'tt', group: 'tt', name: 'Table Topics', role: 'Each speaker', g: 1, y: 1.5, r: 2, label: 'Table Topics speaker’s name', fallback: 'Table Topics speaker' },
-  { id: 'rp', group: 'role', name: 'Role player', role: 'Introduction or report', g: 1, y: 1.5, r: 2, label: 'Role player’s name and role', fallback: 'Role player' },
-  { id: 'gi', group: 'role', name: 'TM Sultan Anwar', role: 'General Evaluator · evaluation intro', g: 2, y: 2.5, r: 3, fixed: true },
-  { id: 'ge', group: 'role', name: 'TM Sultan Anwar', role: 'General Evaluator · final report', g: 3, y: 4, r: 5, fixed: true },
-  { id: 'cu', group: 'other', name: 'Custom', role: 'Set your own signals', custom: true, label: 'Speaker’s name', fallback: 'Speaker' },
+  { id: 's1', name: 'TM Andrija Mihalic', role: 'Speaker 1', g: 15, y: 17.5, r: 20, fixed: true },
+  { id: 's2', name: 'DTM² Saleh M. Ba-Khutma', role: 'Speaker 2', g: 5, y: 6, r: 7, fixed: true },
+  { id: 'tt', name: 'Table Topics', role: 'Each speaker', g: 1, y: 1.5, r: 2 },
+  { id: 'ev', name: 'Evaluator', role: 'Speech evaluation', g: 2, y: 2.5, r: 3 },
+  { id: 'rp', name: 'Role player', role: 'Introduction or report', g: 1, y: 1.5, r: 2 },
+  { id: 'ge', name: 'General Evaluator', role: 'Final report', g: 3, y: 4, r: 5 },
+  { id: 'cu', name: 'Custom', role: 'Set your own signals', custom: true },
 ];
 const GRACE = 30;                     // seconds either side that still qualify
 const SPEED = Math.max(1, +new URLSearchParams(location.search).get('speed') || 1);  // for testing only
@@ -145,14 +131,9 @@ const fmt = s => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + '
 const mins = m => (m % 1 ? fmt(m * 60) : m) ;
 const COLORS = { green: 'var(--g)', yellow: 'var(--y)', red: 'var(--r)', none: '#53636d' };
 
-/* Paste the Google Apps Script Web app link (ends in /exec) here: */
-const API_URL = 'https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
-const PKEY = 'tanglaw-timer-pin';
-let sel = 's1', pending = [], t0 = 0, tick = null, cur = null, lock = null, demoT = null, pin = '', sending = false, lastErr = '';
-try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Array.isArray(s.pending)) pending = s.pending; if (s.sel) sel = s.sel; } catch (e) {}
-try { pin = localStorage.getItem(PKEY) || ''; } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ pending, sel })); } catch (e) {} };
-const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 14);
+let sel = 's1', log = [], t0 = 0, tick = null, cur = null, lock = null, demoT = null, clrT = null;
+try { const s = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Array.isArray(s.log)) log = s.log; if (s.sel) sel = s.sel; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ log, sel })); } catch (e) {} };
 
 function h(tag, props, kids) {
   const e = document.createElement(tag);
@@ -174,19 +155,15 @@ function renderPresets() {
   const p = PRESETS.find(x => x.id === sel) || PRESETS[0];
   $('#custom').hidden = !p.custom;
   $('#namewrap').hidden = !!p.fixed;
-  $('#nmlbl').textContent = p.label || 'Name';
-  $('#nm').setAttribute('list', p.group === 'tt' ? 'ttnames' : '');
 }
 
 function plan() {
   const p = PRESETS.find(x => x.id === sel) || PRESETS[0];
   let g = p.g, y = p.y, r = p.r;
   if (p.custom) { g = +$('#cg').value || 0; y = +$('#cy').value || 0; r = +$('#cr').value || 0; }
-  const nm = $('#nm').value.replace(/\s+/g, ' ').trim();
-  const name = p.fixed ? p.name : (nm || p.fallback);
-  const role = p.fixed ? p.role : p.custom ? `Custom · ${mins(g)}–${mins(r)} min` : p.name;
-  const who = p.fixed ? `${p.role} · ${p.name}` : (nm ? `${nm} · ${p.name}` : p.name);
-  return { who, name, role, group: p.group, g: g * 60, y: y * 60, r: r * 60 };
+  const nm = $('#nm').value.trim();
+  const who = p.fixed ? `${p.role} · ${p.name}` : (nm ? `${nm} · ${p.name === 'Custom' ? 'Custom' : p.name}` : p.name);
+  return { who, g: g * 60, y: y * 60, r: r * 60 };
 }
 
 const elapsed = () => (Date.now() - t0) / 1000 * SPEED;
@@ -229,77 +206,32 @@ function stop() {
   clearInterval(tick); tick = null; wake(false);
   const s = elapsed(), c = colourAt(s, cur);
   $('#run').hidden = true;
+  let verdict;
+  if (s < cur.g - GRACE) verdict = `Under the minimum by <b>${fmt(cur.g - s)}</b>. Not eligible for votes.`;
+  else if (s < cur.g) verdict = `Under the minimum by <b>${fmt(cur.g - s)}</b>, within the 30-second grace. Eligible for votes.`;
+  else if (s <= cur.r) verdict = '<b>Within time.</b> Eligible for votes.';
+  else if (s <= cur.r + GRACE) verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>, within the 30-second grace. Eligible for votes.`;
+  else verdict = `Over the maximum by <b>${fmt(s - cur.r)}</b>. Not eligible for votes.`;
   const q = s >= cur.g - GRACE && s <= cur.r + GRACE;
-  pending.push({ id: newId(), at: Date.now(), group: cur.group, name: cur.name, role: cur.role,
-    s: Math.round(s), g: cur.g, y: cur.y, r: cur.r, c, q });
-  save();
+  log.unshift({ who: cur.who, s: Math.round(s), c, q, g: cur.g, r: cur.r });
+  save(); renderLog();
   $('#rwho').textContent = cur.who;
+  $('#rtime').textContent = fmt(s);
+  const names = { none: 'No signal yet', green: 'Reached green', yellow: 'Reached yellow', red: 'Reached red' };
+  $('#rbadge').replaceChildren(h('i', { style: 'background:' + COLORS[c] }), names[c]);
+  $('#rverdict').innerHTML = verdict;
   $('#setup').hidden = true; $('#result').hidden = false; $('#next').focus();
-  status(); flush();
 }
 
-/* the private report: times go to the Sheet, guarded by the Timer PIN */
-async function post(body) {
-  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...body, pin }) });
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
+function renderLog() {
+  $('#clear').hidden = !log.length;
+  if (!log.length) { $('#log').replaceChildren(h('li', { class: 'empty', text: 'Times appear here as you stop the timer.' })); return; }
+  $('#log').replaceChildren(...log.map(x => h('li', null, [
+    h('span', { class: 'c', style: 'background:' + COLORS[x.c] }),
+    h('span', null, [x.who, h('small', { text: x.q ? 'Eligible for votes' : 'Not eligible' })]),
+    h('span', { class: 't', text: fmt(x.s) }),
+  ])));
 }
-function needPin(msg) {
-  pin = ''; try { localStorage.removeItem(PKEY); } catch (e) {}
-  $('#pmsg').textContent = msg || ''; status();
-}
-async function flush() {
-  if (!pin || !pending.length || sending) return;
-  sending = true;
-  try {
-    const r = await post({ api: 'timesave', entries: pending.slice(0, 100) });
-    if (r.badPin) needPin('The PIN changed. Enter the new Timer PIN.');
-    else if (!r.ok) lastErr = r.msg || 'Could not send.';
-    else { const done = new Set(r.saved || []); pending = pending.filter(x => !done.has(x.id)); lastErr = ''; save(); }
-  } catch (e) { lastErr = 'offline'; }
-  sending = false; status();
-  if (pin && pending.length && !lastErr) flush();
-}
-function status() {
-  $('#lockd').hidden = !!pin; $('#unlockd').hidden = !pin;
-  const n = pending.length, t = n === 1 ? '1 time' : n + ' times';
-  $('#rstat').className = n ? 'wait' : '';
-  $('#rstat').textContent = !n ? 'Every time you stop is in your report.'
-    : sending ? `Sending ${t} to your report…`
-    : `${t} saved on this phone, waiting to reach your report. ${lastErr === 'offline' ? 'Check the internet connection.' : 'Trying again shortly.'}`;
-  $('#rsave').innerHTML = !pin ? 'Saved on this phone. Enter the Timer PIN below the list to send it to your report.'
-    : !n ? '<b>Saved to your report.</b>' : sending ? 'Sending to your report…'
-    : 'Saved on this phone. It goes to your report when the connection is back.';
-  if (!pin && n) $('#lockd p').textContent = `${t} saved on this phone. Enter the Timer PIN to send ${n === 1 ? 'it' : 'them'} to your private report.`;
-}
-async function names() {
-  if (!pin) return;
-  try {
-    const r = await post({ api: 'times' });
-    if (r.badPin) { needPin('Wrong PIN.'); return; }
-    if (r.ok) $('#ttnames').replaceChildren(...(r.ttNames || []).map(n => h('option', { value: n })));
-  } catch (e) {}
-}
-$('#pinf').addEventListener('submit', async e => {
-  e.preventDefault();
-  const b = e.target.querySelector('button'), v = $('#pin').value.trim();
-  b.disabled = true; $('#pmsg').textContent = 'Checking…';
-  pin = v;
-  try {
-    const r = await post({ api: 'times' });
-    if (!r.ok) { pin = ''; $('#pmsg').textContent = r.msg || 'Wrong PIN.'; }
-    else {
-      try { localStorage.setItem(PKEY, pin); } catch (err) {}
-      $('#pmsg').textContent = ''; $('#pin').value = '';
-      $('#ttnames').replaceChildren(...(r.ttNames || []).map(n => h('option', { value: n })));
-      status(); flush();
-    }
-  } catch (err) { pin = ''; $('#pmsg').textContent = 'Can’t reach the report. Check the internet connection.'; }
-  b.disabled = false;
-});
-$('#forget').addEventListener('click', () => needPin(''));
-addEventListener('online', flush);
-setInterval(() => { if (pending.length) flush(); }, 15000);
 
 /* demo: cycles the three signals so the audience can see them */
 function demo() {
@@ -312,13 +244,18 @@ function demo() {
 }
 function endDemo() { clearInterval(demoT); demoT = null; $('#hint .pulse').hidden = false; $('#run').hidden = true; wake(false); }
 
-function alertBox(t) { const n = $('.lead'); n.textContent = t; n.style.color = '#ffb3bd'; setTimeout(() => { n.style.color = ''; n.textContent = 'Pick who is speaking and press Start. The screen shows only the signal colour. When you stop, the time goes to your private report.'; }, 4000); }
+function alertBox(t) { const n = $('.lead'); n.textContent = t; n.style.color = '#ffb3bd'; setTimeout(() => { n.style.color = ''; n.textContent = 'Pick who is speaking and press Start. The screen shows only the signal colour; the time appears when you stop.'; }, 4000); }
 
 $('#start').addEventListener('click', start);
 $('#stop').addEventListener('click', stop);
 $('#demo').addEventListener('click', demo);
-$('#next').addEventListener('click', () => { $('#result').hidden = true; $('#setup').hidden = false; $('#nm').value = ''; scrollTo(0, 0); names(); });
-renderPresets(); status(); flush(); names();
+$('#next').addEventListener('click', () => { $('#result').hidden = true; $('#setup').hidden = false; $('#nm').value = ''; scrollTo(0, 0); });
+$('#clear').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!b.classList.contains('armed')) { b.classList.add('armed'); b.textContent = 'Tap again to delete all times'; clrT = setTimeout(() => { b.classList.remove('armed'); b.textContent = 'Clear the list'; }, 4000); return; }
+  clearTimeout(clrT); b.classList.remove('armed'); b.textContent = 'Clear the list'; log = []; save(); renderLog();
+});
+renderPresets(); renderLog();
 }
 </script>
 </body>
