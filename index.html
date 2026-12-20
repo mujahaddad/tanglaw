@@ -53,6 +53,7 @@ legend+*{clear:both}
 .foot p{margin:0;flex:1;font-size:15px;color:var(--sub)}
 .btn{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
 .btn:disabled{opacity:.45;cursor:default}
+a.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 .team{list-style:none;margin:0;padding:4px 16px;background:#fff;border-radius:16px}
 .team li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -88,6 +89,8 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
 {
 /* Paste the Google Apps Script Web app link (ends in /exec) here: */
 const API_URL = 'PASTE_YOUR_EXEC_LINK_HERE';
+/* Until the link above is set, the vote uses this Google Form: */
+const FORM_URL = 'https://forms.gle/KdRtXYJtZ3yUKBaJ8';
 
 const TEAM = [
   ['Toastmaster of the Evening', 'Mujahid Haddad'],
@@ -103,6 +106,7 @@ const TEAM = [
 
 const CHECK = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#F2DF74"/><path d="M200 50a150 150 0 0 1 0 300z" fill="#e6cf55"/><path d="M128 204l50 50l96 -106" fill="none" stroke="#004165" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const WAIT = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#dfe7ea"/><circle cx="200" cy="200" r="104" fill="#fff"/><path d="M200 128v76l52 30" fill="none" stroke="#004165" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PAPER = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#F2DF74"/><rect x="138" y="104" width="124" height="170" rx="12" fill="#fff" stroke="#004165" stroke-width="14"/><path d="M164 150h72M164 186h72M164 222h44" stroke="#004165" stroke-width="14" stroke-linecap="round"/><rect x="104" y="254" width="192" height="36" rx="10" fill="#004165"/></svg>';
 const LOCK = '<svg viewBox="0 0 400 400" aria-hidden="true"><circle cx="200" cy="200" r="150" fill="#dfe7ea"/><path d="M150 186v-34a50 50 0 0 1 100 0v34" fill="none" stroke="#004165" stroke-width="24"/><rect x="128" y="182" width="144" height="110" rx="18" fill="#004165"/><circle cx="200" cy="232" r="14" fill="#F2DF74"/></svg>';
 
 const $ = s => document.querySelector(s);
@@ -247,6 +251,8 @@ function done() {
 
 go.addEventListener('click', send);
 if (ready) load();
+else if (FORM_URL) { view = 'form'; panel(PAPER, 'Cast your vote', 'The ballot opens in Google Forms. Make your picks, then tap Submit at the end of the form.',
+  [h('a', { class: 'btn', href: FORM_URL, target: '_blank', rel: 'noopener', text: 'Open the ballot' })]); }
 else { view = 'setup'; panel(WAIT, 'Voting isn’t set up yet', 'The Vote Counter will share the ballot here before voting opens.'); }
 }
 </script>
