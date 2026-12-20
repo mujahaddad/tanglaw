@@ -147,7 +147,7 @@ ol.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
 .clean #notes{display:none!important}
 .wodrow{display:flex;flex-wrap:wrap;align-items:flex-start;gap:calc(var(--u)*1.2) calc(var(--u)*3);margin-top:calc(var(--u)*1.6)}
 .wodrow .wod{margin-top:0;flex:1 1 20em;max-width:27em}.wodrow .sig{margin:0}
-ol.steps li:only-child{grid-template-columns:minmax(0,1fr);column-gap:0}ol.steps li:only-child::before{display:none}
+ol.steps li:only-child{grid-template-columns:minmax(0,1fr);column-gap:0}ol.steps li:only-child::before{display:none}ol.steps li:only-child>*{grid-column:1}
 #notes{position:fixed;left:max(12px,2vw);right:max(12px,2vw);bottom:calc(max(12px,2vh) + 64px);max-height:36vh;overflow:auto;background:#fff;color:var(--ink);border-radius:14px;padding:14px 20px 16px;box-shadow:0 12px 40px rgba(0,0,0,.3);z-index:4;font-size:19px;line-height:1.5}
 #notes .h{margin:0 0 6px;font:700 13px Montserrat,sans-serif;color:var(--maroon)}
 #notes p{margin:0 0 .55em;max-width:75ch}
