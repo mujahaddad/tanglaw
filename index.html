@@ -55,10 +55,6 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 36px}
 .card p{margin:0 0 10px}
 .card p:last-child{margin-bottom:0}
 .wod{background:var(--blue);color:#fff}
-.wod .k{margin:0;font:700 14px Montserrat,sans-serif;color:var(--yellow)}
-.wod .w{margin:2px 0 4px;font:800 34px/1.1 Montserrat,sans-serif}
-.wod .d{color:#d6e2e8}
-.wod .tip{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:#d6e2e8}
 .meta{color:var(--sub);font-size:15px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
 .next{display:flex;gap:14px;align-items:flex-start}
@@ -68,8 +64,6 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 36px}
 .cal small{display:block;font:600 12px/1.5 'Source Sans 3',sans-serif;color:var(--sub);padding-bottom:3px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
-.pay h2{margin-bottom:2px}
-.pay .amt{display:inline-block;margin:6px 0 12px;padding:4px 12px;border-radius:999px;background:var(--yellow);font:800 20px Montserrat,sans-serif;color:var(--blue)}
 .pm{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
 .pm h3{margin:0 0 6px;font-weight:700;font-size:16px;color:var(--maroon)}
 .row{display:flex;align-items:center;gap:10px;margin:6px 0}
@@ -84,6 +78,27 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 36px}
 .excom li:first-child{border-top:0}
 .excom span{font-size:14px;color:var(--sub)}
 .excom b{font-size:17px;color:var(--blue)}
+details.fold{padding:0}
+.fold summary{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;list-style:none;border-radius:16px}
+.fold summary::-webkit-details-marker{display:none}
+.fold .sl{flex:1;display:flex;flex-direction:column}
+.fold .k{font:700 14px Montserrat,sans-serif}
+.fold .w{font:800 24px/1.2 Montserrat,sans-serif}
+.fold .w small{font:600 14px 'Source Sans 3',sans-serif}
+.chev{flex:none;width:12px;height:12px;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.fold[open] .chev{transform:rotate(-135deg) translate(-3px,-3px)}
+.fold .more{padding:0 16px 18px}
+.wod .k{color:var(--yellow)}
+.wod .chev{color:var(--yellow)}
+.wod .d{margin:0;color:#d6e2e8}
+.wod .tip{margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:#d6e2e8}
+.pay .k{color:var(--maroon)}
+.pay .w{color:var(--blue)}
+.pay .w small{color:var(--sub)}
+.pay .chev{color:var(--blue)}
+.fold[open] .w small{display:none}
+.pay .more>p:first-child{margin-top:0}
+@media(prefers-reduced-motion:reduce){.chev{transition:none}}
 footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:14px}
 @media(max-width:360px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.live.open .dot{animation:none}.tile{transition:none}.tile:active{transform:none}}
@@ -119,16 +134,17 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
     </a>
   </nav>
 
-  <section class="card wod" aria-label="Word of the Day">
-    <p class="k">Word of the Day</p>
-    <p class="w">Seamless</p>
-    <p class="d">Smooth and continuous, with no awkward gaps or joins.</p>
-    <p class="tip">Use it when you speak tonight: the Grammarian is counting!</p>
-  </section>
+  <details class="card wod fold">
+    <summary><span class="sl"><span class="k">Word of the Day</span><span class="w">Seamless</span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="more">
+      <p class="d">Smooth and continuous, with no awkward gaps or joins.</p>
+      <p class="tip">Use it when you speak tonight: the Grammarian is counting!</p>
+    </div>
+  </details>
 
-  <section class="card pay" id="pay" aria-label="Pay the meeting fee">
-    <h2>Meeting fee</h2>
-    <p class="amt">25 SAR</p>
+  <details class="card pay fold" id="pay">
+    <summary><span class="sl"><span class="k">Meeting fee</span><span class="w">25 SAR <small>· tap for payment details</small></span></span><span class="chev" aria-hidden="true"></span></summary>
+    <div class="more">
     <p>Please transfer to <b>TM Riyadh Alsayed</b> by either method:</p>
     <div class="pm">
       <h3>STC Bank</h3>
@@ -139,7 +155,8 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
       <div class="row"><div><small>Account number</small><code>87300001186901</code></div><button class="cp" type="button" data-copy="87300001186901">Copy</button></div>
       <div class="row"><div><small>IBAN</small><code>SA84 1000 0087 3000 0118 6901</code></div><button class="cp" type="button" data-copy="SA8410000087300001186901">Copy</button></div>
     </div>
-  </section>
+    </div>
+  </details>
 
   <section class="card" id="next" hidden>
     <h2>See you at the next meeting</h2>
@@ -162,7 +179,7 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
   <section class="card" id="about">
     <h2>About Tanglaw TMC</h2>
     <h3>Tanglaw Toastmasters Club</h3>
-    <p>Tanglaw is a Filipino word for a guiding light. Our club in Jeddah meets on alternate Mondays at 7:45 PM at the Jeddah Initiative Hub (JHUB), where members practise speaking, give and receive evaluations, and take on meeting roles in a friendly, supportive room.</p>
+    <p>Founded in 1995, our club in Jeddah meets on alternate Mondays at 7:45 PM at the Jeddah Initiative Hub (JHUB), where members practise speaking, give and receive evaluations, and take on meeting roles in a friendly, supportive room.</p>
     <h3>Toastmasters International</h3>
     <p>Toastmasters is a nonprofit educational organization that has helped people build public speaking and leadership skills since 1924, through clubs around the world. Members learn by doing: prepared speeches, impromptu Table Topics and helpful feedback, one meeting at a time.</p>
     <p>Guests are always welcome. Ask any officer tonight how to join.</p>
@@ -191,7 +208,7 @@ try { id = localStorage.getItem('tanglaw-ballot-id') || ''; } catch (e) {}
 let t = 0;
 function show(state) {
   const live = $('#live'), txt = $('#livet');
-  live.hidden = false; live.classList.toggle('open', state.phase === 'open');
+  live.hidden = state.phase !== 'open'; live.classList.toggle('open', state.phase === 'open');
   $('#livego').hidden = state.phase !== 'open';
   txt.textContent = '';
   const b = document.createElement('b'), sp = document.createElement('span');
