@@ -6,6 +6,7 @@
 <title>Welcome · The Vibe Coders · Tanglaw Toastmasters Club</title>
 <meta name="description" content="Tanglaw Toastmasters Club, 13th meeting: The Vibe Coders. Vote, see the agenda and follow the club.">
 <meta name="theme-color" content="#004165">
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
@@ -67,6 +68,16 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 36px}
 .cal small{display:block;font:600 12px/1.5 'Source Sans 3',sans-serif;color:var(--sub);padding-bottom:3px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+.pay h2{margin-bottom:2px}
+.pay .amt{display:inline-block;margin:6px 0 12px;padding:4px 12px;border-radius:999px;background:var(--yellow);font:800 20px Montserrat,sans-serif;color:var(--blue)}
+.pm{border-top:1px solid var(--line);padding:12px 0 0;margin-top:12px}
+.pm h3{margin:0 0 6px;font-weight:700;font-size:16px;color:var(--maroon)}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.row div{flex:1}
+.row small{display:block;font-size:13px;color:var(--sub)}
+.row code{font:600 17px/1.3 'Source Sans 3',ui-monospace,monospace;letter-spacing:.02em;overflow-wrap:anywhere}
+.cp{flex:none;min-height:44px;min-width:76px;padding:0 12px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.cp.done{background:var(--blue);color:#fff}
 footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:14px}
 @media(max-width:360px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.live.open .dot{animation:none}.tile{transition:none}.tile:active{transform:none}}
@@ -107,6 +118,21 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
     <p class="w">Seamless</p>
     <p class="d">Smooth and continuous, with no awkward gaps or joins.</p>
     <p class="tip">Use it when you speak tonight: the Grammarian is counting!</p>
+  </section>
+
+  <section class="card pay" id="pay" aria-label="Pay the meeting fee">
+    <h2>Meeting fee</h2>
+    <p class="amt">25 SAR</p>
+    <p>Please transfer to <b>TM Riyadh Alsayed</b> by either method:</p>
+    <div class="pm">
+      <h3>STC Bank</h3>
+      <div class="row"><div><small>To mobile number</small><code>0565065267</code></div><button class="cp" type="button" data-copy="0565065267">Copy</button></div>
+    </div>
+    <div class="pm">
+      <h3>Bank transfer · SNB</h3>
+      <div class="row"><div><small>Account number</small><code>87300001186901</code></div><button class="cp" type="button" data-copy="87300001186901">Copy</button></div>
+      <div class="row"><div><small>IBAN</small><code>SA84 1000 0087 3000 0118 6901</code></div><button class="cp" type="button" data-copy="SA8410000087300001186901">Copy</button></div>
+    </div>
   </section>
 
   <section class="card" id="next" hidden>
@@ -179,6 +205,14 @@ function nextCard() {
   $('#next').hidden = !on;
   if (!on) setTimeout(nextCard, Math.min(NEXT_FROM - Date.now(), 30000));
 }
+/* Copy buttons for the payment details */
+document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', async () => {
+  const v = b.dataset.copy;
+  try { await navigator.clipboard.writeText(v); }
+  catch (e) { const t = document.createElement('textarea'); t.value = v; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch (x) {} t.remove(); }
+  b.textContent = 'Copied ✓'; b.classList.add('done');
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
+}));
 nextCard();
 poll();
 }
