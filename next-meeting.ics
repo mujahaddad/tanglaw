@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Tanglaw Toastmasters Club//Meetings//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:tanglaw-meeting-20270104@mujahaddad.github.io
+DTSTAMP:20261221T120000Z
+DTSTART:20270104T164500Z
+DTEND:20270104T193000Z
+SUMMARY:Tanglaw Toastmasters Club meeting
+LOCATION:Jeddah Initiative Hub (JHUB)\, Jeddah
+DESCRIPTION:Tanglaw Toastmasters Club meeting at 7:45 PM. Guests are welcome.\nhttps://mujahaddad.github.io/tanglaw/
+URL:https://mujahaddad.github.io/tanglaw/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tanglaw Toastmasters tonight at 7:45 PM
+TRIGGER:-PT3H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

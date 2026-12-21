@@ -60,6 +60,13 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 36px}
 .wod .tip{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.18);font-size:15px;color:#d6e2e8}
 .meta{color:var(--sub);font-size:15px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 18px;border-radius:12px;background:var(--blue);color:#fff;font-weight:700;font-size:16px;text-decoration:none}
+.next{display:flex;gap:14px;align-items:flex-start}
+.cal{flex:none;width:64px;border-radius:12px;overflow:hidden;text-align:center;background:#fff;border:2px solid var(--blue)}
+.cal i{display:block;font:700 12px/1.9 Montserrat,sans-serif;font-style:normal;letter-spacing:.08em;background:var(--maroon);color:#fff}
+.cal b{display:block;font:800 28px/1.15 Montserrat,sans-serif;color:var(--blue)}
+.cal small{display:block;font:600 12px/1.5 'Source Sans 3',sans-serif;color:var(--sub);padding-bottom:3px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.btn.alt{background:#fff;color:var(--blue);border:2px solid var(--blue)}
 footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:14px}
 @media(max-width:360px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.live.open .dot{animation:none}.tile{transition:none}.tile:active{transform:none}}
@@ -105,6 +112,19 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
   <section class="card">
     <h2>Share the moment</h2>
     <p>There’s a group photo after the prepared speeches. Post your photos from tonight and tag <a href="https://www.instagram.com/tanglawclub/" target="_blank" rel="noopener"><b>@tanglawclub</b></a>.</p>
+  </section>
+
+  <section class="card" id="next">
+    <h2>See you at the next meeting</h2>
+    <div class="next">
+      <div class="cal" aria-hidden="true"><i>JAN</i><b>4</b><small>Monday</small></div>
+      <p><b>Monday, 4 January 2027</b><br>7:45 PM · Jeddah Initiative Hub (JHUB)</p>
+    </div>
+    <div class="acts">
+      <a class="btn" href="next-meeting.ics">Add to my calendar</a>
+      <a class="btn alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Tanglaw%20Toastmasters%20Club%20meeting&amp;dates=20270104T164500Z%2F20270104T193000Z&amp;ctz=Asia%2FRiyadh&amp;location=Jeddah%20Initiative%20Hub%20(JHUB)%2C%20Jeddah&amp;details=Tanglaw%20Toastmasters%20Club%20meeting%20at%207%3A45%20PM.%20Guests%20are%20welcome.%20https%3A%2F%2Fmujahaddad.github.io%2Ftanglaw%2F" target="_blank" rel="noopener">Google Calendar</a>
+    </div>
+    <p class="meta" style="margin-top:10px">“Add to my calendar” works with iPhone, Outlook and most phones. A reminder pops up 3 hours before.</p>
   </section>
 
   <section class="card" id="new">
