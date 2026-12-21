@@ -83,6 +83,19 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
 <main>
   <a class="live" id="live" href="vote.html" hidden><span class="dot" aria-hidden="true"></span><p id="livet"></p><span class="go" id="livego" hidden>Vote now</span></a>
 
+  <section class="card" id="next" hidden>
+    <h2>See you at the next meeting</h2>
+    <div class="next">
+      <div class="cal" aria-hidden="true"><i>JAN</i><b>4</b><small>Monday</small></div>
+      <p><b>Monday, 4 January 2027</b><br>7:45 PM · Jeddah Initiative Hub (JHUB)</p>
+    </div>
+    <div class="acts">
+      <a class="btn" href="next-meeting.ics">Add to my calendar</a>
+      <a class="btn alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Tanglaw%20Toastmasters%20Club%20meeting&amp;dates=20270104T164500Z%2F20270104T193000Z&amp;ctz=Asia%2FRiyadh&amp;location=Jeddah%20Initiative%20Hub%20(JHUB)%2C%20Jeddah&amp;details=Tanglaw%20Toastmasters%20Club%20meeting%20at%207%3A45%20PM.%20Guests%20are%20welcome.%20https%3A%2F%2Fmujahaddad.github.io%2Ftanglaw%2F" target="_blank" rel="noopener">Google Calendar</a>
+    </div>
+    <p class="meta" style="margin-top:10px">“Add to my calendar” works with iPhone, Outlook and most phones. A reminder pops up 3 hours before.</p>
+  </section>
+
   <nav class="tiles" aria-label="Tonight">
     <a class="tile" href="vote.html">
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="14" width="28" height="20" rx="3" fill="#004165"/><rect x="12" y="4" width="16" height="16" rx="2" fill="#F2DF74" transform="rotate(-8 20 12)"/><path d="M15 12l3 3 6-6" fill="none" stroke="#004165" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="rotate(-8 20 12)"/><rect x="12" y="20" width="16" height="3" rx="1.5" fill="#00304b"/></svg>
@@ -112,19 +125,6 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
   <section class="card">
     <h2>Share the moment</h2>
     <p>There’s a group photo after the prepared speeches. Post your photos from tonight and tag <a href="https://www.instagram.com/tanglawclub/" target="_blank" rel="noopener"><b>@tanglawclub</b></a>.</p>
-  </section>
-
-  <section class="card" id="next">
-    <h2>See you at the next meeting</h2>
-    <div class="next">
-      <div class="cal" aria-hidden="true"><i>JAN</i><b>4</b><small>Monday</small></div>
-      <p><b>Monday, 4 January 2027</b><br>7:45 PM · Jeddah Initiative Hub (JHUB)</p>
-    </div>
-    <div class="acts">
-      <a class="btn" href="next-meeting.ics">Add to my calendar</a>
-      <a class="btn alt" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Tanglaw%20Toastmasters%20Club%20meeting&amp;dates=20270104T164500Z%2F20270104T193000Z&amp;ctz=Asia%2FRiyadh&amp;location=Jeddah%20Initiative%20Hub%20(JHUB)%2C%20Jeddah&amp;details=Tanglaw%20Toastmasters%20Club%20meeting%20at%207%3A45%20PM.%20Guests%20are%20welcome.%20https%3A%2F%2Fmujahaddad.github.io%2Ftanglaw%2F" target="_blank" rel="noopener">Google Calendar</a>
-    </div>
-    <p class="meta" style="margin-top:10px">“Add to my calendar” works with iPhone, Outlook and most phones. A reminder pops up 3 hours before.</p>
   </section>
 
   <section class="card" id="new">
@@ -172,6 +172,14 @@ async function poll() {
   t = setTimeout(() => document.hidden ? null : poll(), 8000);
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+/* The next-meeting card appears from 10:00 PM Jeddah time (19:00 UTC) on meeting night; add ?next to preview it */
+const NEXT_FROM = Date.UTC(2026, 11, 21, 19, 0);
+function nextCard() {
+  const on = Date.now() >= NEXT_FROM || new URLSearchParams(location.search).has('next');
+  $('#next').hidden = !on;
+  if (!on) setTimeout(nextCard, Math.min(NEXT_FROM - Date.now(), 30000));
+}
+nextCard();
 poll();
 }
 </script>
