@@ -110,6 +110,15 @@ ol.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
 .aw.on{background:#fff}
 .aw.on .c{color:var(--maroon)}
 .fg .full{grid-column:1/-1}
+/* winner slides: name at the top, black below so the projector doesn't light the winner */
+.win{background:#000;color:#fff}
+.wtop{padding:max(20px,calc(var(--u)*4)) max(20px,calc(var(--u)*6)) 0;text-align:center}
+.wk{margin:0 0 calc(var(--u)*1);font:700 max(16px,calc(var(--u)*2.2)) Montserrat,sans-serif;color:var(--yellow);text-transform:uppercase;letter-spacing:.12em}
+.wn{display:inline-flex;align-items:center;justify-content:center;min-height:0;padding:0 .4em;border:0;background:none!important;color:#fff;cursor:pointer;font:800 max(40px,calc(var(--u)*7.4))/1.05 Montserrat,sans-serif}
+.wn .q,.wn .w{font:inherit}
+.wn .q{color:#4f7c95}
+.wn.on .w{color:#fff}
+.wn .w.tbc{color:#7f898b}
 @media(max-width:760px),(max-aspect-ratio:1/1){
   .awards{grid-template-columns:minmax(0,1fr)}
   .cover{grid-template-columns:minmax(0,1fr)}.cover svg{max-height:32vh;order:-1}
@@ -311,7 +320,6 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
       <p class="lead">13th meeting of the Toastmasters year 2026–2027</p>
       <div class="when">
         <span><b>Monday, 21 December 2026</b></span>
-        <span>7:45 PM – 10:30 PM · Jeddah Initiative Hub (JHUB)</span>
         <span>Toastmaster of the Evening: <b data-f="tme">TM Mujahid Haddad</b></span>
       </div>
     </div>
@@ -346,13 +354,11 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <div class="steps" aria-label="How vibe coding works">
       <span class="s1">Describe</span><i aria-hidden="true">→</i><span class="s2">Generate</span><i aria-hidden="true">→</i><span class="s3">Test</span><i aria-hidden="true">→</i><span class="s4">Ship</span>
     </div>
-    <p class="src">The phrase was coined by AI researcher Andrej Karpathy in early 2025, and Collins Dictionary named "vibe coding" its Word of the Year for 2025.</p>
   </div>
   <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   <div class="nt" hidden>
     <p>Tonight's theme is The Vibe Coders. Vibe coding is a way of building software where you don't type every line yourself.</p>
     <p>You describe what you want in plain words, an AI writes the code, and you steer by feel: try it, test it, ship it.</p>
-    <p>AI researcher Andrej Karpathy coined the phrase in early 2025, and by the end of that year Collins Dictionary had named it its Word of the Year.</p>
   </div>
 </section>
 
@@ -403,8 +409,6 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="ge">TM Sultan Anwar</h2>
     <p class="meta"><mark>Tonight's code reviewer-in-chief</mark></p>
     <p class="vibe">In vibe coding, every build gets a code review: kind, specific, and aimed at the next release.</p>
-    <p class="does">Reviews the whole meeting: every role, every transition, every detail. Leads the evaluation team and closes with the General Evaluator's report.</p>
-    <p class="sig"><b>Introduction</b><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p>
   </div>
   <div class="nt" hidden>
     <p>Every build needs a reviewer. Our General Evaluator tonight is <b data-f="ge">TM Sultan Anwar</b>, who will review the whole meeting, from the first word to the last.</p>
@@ -433,13 +437,11 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="gram" data-empty="To be confirmed">TM Rania Kabli</h2>
     <p class="meta"><mark>Tonight's type checker</mark></p>
     <p class="vibe">In vibe coding, a type checker makes sure every value is the right type. Tonight, it checks every word.</p>
-    <p class="does">Introduces the Word of the Day, notes who uses it, and reports on our language at the end.</p>
     <div class="wodrow"><div class="wod">
       <p class="k">Word of the Day</p>
       <p class="w tbc" data-f="wotd" data-empty="To be announced">To be announced</p>
       <p class="d" data-opt hidden><span data-f="wotdm"></span></p>
-    </div>
-    <p class="sig" aria-label="Introduction: 1:00, 1:30, 2:00"><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p></div>
+    </div></div>
   </div>
   <div class="nt" hidden>
     <p>Our type checker makes sure every word is the right type. Tonight's Grammarian is <b data-f="gram" data-empty="our Grammarian">TM Rania Kabli</b>, who also brings us the Word of the Day: <b data-f="wotd" data-empty="(to be announced)">(to be announced)</b>.</p>
@@ -469,8 +471,6 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="ah">TM Bashaier Awal</h2>
     <p class="meta"><mark>Tonight's linter</mark></p>
     <p class="vibe">In vibe coding, a linter flags the small slips before the code ships. Tonight, it flags the ums and ahs.</p>
-    <p class="does">Listens for filler sounds and words, like ah, um, er, so and you know, and for repeated words. Reports the count so each of us can speak with fewer crutches.</p>
-    <p class="sig"><b>Introduction</b><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p>
   </div>
   <div class="nt" hidden>
     <p>A good linter catches the little problems before they ship. Ours tonight is <b data-f="ah">TM Bashaier Awal</b>, listening for every ah, um and so.</p>
@@ -500,8 +500,6 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="timer">TM Shahad Almutairi</h2>
     <p class="meta"><mark>Tonight's profiler</mark></p>
     <p class="vibe">In vibe coding, a profiler measures how long every part of the app takes. Tonight, every speech gets profiled.</p>
-    <p class="does">Her phone shows each signal on its whole screen. She reports every time and who is eligible for votes.</p>
-    <p class="sig"><b>Introduction</b><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p>
   </div>
   <div class="nt" hidden>
     <p>Every app needs a profiler, someone watching performance second by second. Ours tonight is <b data-f="timer">TM Shahad Almutairi</b>.</p>
@@ -528,8 +526,6 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="vote">TM Ahmed Jidda</h2>
     <p class="meta"><mark>Tonight's build server</mark></p>
     <p class="vibe">In vibe coding, the build server compiles everything and decides what gets deployed. Tonight, it compiles the ballots.</p>
-    <p class="does">Runs tonight's online ballot, counts the votes and compiles the results for the awards.</p>
-    <p class="sig"><b>Introduction</b><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p>
   </div>
   <div class="nt" hidden>
     <p>Every build runs through a server that decides what gets deployed. Ours tonight is <b data-f="vote">TM Ahmed Jidda</b>, who will compile every ballot for tonight's awards.</p>
@@ -546,7 +542,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="e1">TM Hala Hfaiedh</h2>
     <p class="meta"><mark>Code reviewer for the first feature</mark></p>
     <p class="vibe">Before a feature ships, its reviewer reads the spec. Our evaluator shares what the speaker is aiming for.</p>
-    <p class="does">Evaluates <span data-f="s1">TM Andrija Mihalic</span>. Shares the project's objectives now, and gives the evaluation in the evaluation section.</p>
+    <p class="does">Evaluating <span data-f="s1">TM Andrija Mihalic</span></p>
     
   </div>
   <div class="nt" hidden>
@@ -603,7 +599,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="e2">TM Riyadh Alsayed</h2>
     <p class="meta"><mark>Code reviewer for the second feature</mark></p>
     <p class="vibe">Before a feature ships, its reviewer reads the spec. Our evaluator shares what the speaker is aiming for.</p>
-    <p class="does">Evaluates <span data-f="s2">DTM² Saleh M. Ba-Khutma</span>. Shares the project's objectives now, and gives the evaluation in the evaluation section.</p>
+    <p class="does">Evaluating <span data-f="s2">DTM² Saleh M. Ba-Khutma</span></p>
     
   </div>
   <div class="nt" hidden>
@@ -752,6 +748,38 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
   </div>
 </section>
 
+<section class="slide role" id="tme-back" aria-label="Toastmaster of the Evening: back from the break">
+  <div class="art">
+    <svg viewBox="0 0 400 400" aria-hidden="true">
+      <ellipse cx="200" cy="338" rx="168" ry="14" fill="#00304b"/>
+      <rect x="70" y="128" width="260" height="172" rx="14" fill="#e8eded"/>
+      <path d="M200 128 h116 a14 14 0 0 1 14 14 v144 a14 14 0 0 1 -14 14 h-116z" fill="#cfd6d5"/>
+      <rect x="84" y="142" width="232" height="144" rx="6" fill="#002b44"/>
+      <rect x="100" y="160" width="54" height="10" rx="5" fill="#F2DF74"/><rect x="162" y="160" width="86" height="10" rx="5" fill="#fff" opacity=".85"/>
+      <rect x="118" y="182" width="112" height="10" rx="5" fill="#A9B2B1"/>
+      <rect x="118" y="204" width="66" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="192" y="204" width="48" height="10" rx="5" fill="#F2DF74"/>
+      <rect x="100" y="226" width="40" height="10" rx="5" fill="#c98793"/><rect x="148" y="226" width="96" height="10" rx="5" fill="#A9B2B1"/>
+      <rect x="100" y="250" width="16" height="18" fill="#F2DF74"/>
+      <path d="M36 300 h328 l-22 26 h-284 z" fill="#d6dcdb"/>
+      <path d="M36 300 h328 l-4 5 h-320 z" fill="#f3f6f6"/>
+      <rect x="170" y="300" width="60" height="7" rx="3" fill="#A9B2B1"/>
+      <path d="M232 30 h132 a20 20 0 0 1 20 20 v54 a20 20 0 0 1 -20 20 h-74 l-30 26 v-26 h-28 a20 20 0 0 1 -20 -20 v-54 a20 20 0 0 1 20 -20z" fill="#fff"/>
+      <text x="298" y="94" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="44" fill="#772432">&lt;/&gt;</text>
+    </svg>
+    <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
+  </div>
+  <div class="txt">
+    <p class="lbl">Toastmaster of the Evening</p>
+    <h2 class="name" data-f="tme">TM Mujahid Haddad</h2>
+    <p class="meta"><mark>Merging back to main</mark></p>
+    <p class="vibe">Up next: Table Topics, where every prompt is answered live.</p>
+  </div>
+  <div class="nt" hidden>
+    <p>Thank you, <b data-f="saa">TM Saleem Kontar</b>. Welcome back, everyone! I hope the break recharged your batteries, because the next part runs live, with no time to prepare.</p>
+    <p>Next slide: introduce the Table Topics Master, <b data-f="ttm">TM Amani Algahmdi</b>.</p>
+  </div>
+</section>
+
 <section class="slide role" id="table-topics" aria-label="Table Topics Master">
   <div class="art">
     <svg viewBox="0 0 400 400" aria-hidden="true">
@@ -769,7 +797,6 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="ttm">TM Amani Algahmdi</h2>
     <p class="meta"><mark>Tonight's prompt engineer</mark></p>
     <p class="vibe">In vibe coding, everything starts with a prompt. A Table Topic is a prompt answered live, with no time to prepare.</p>
-    <p class="does">Leads Table Topics and hands out the prompts. Each speaker has one to two minutes. Tonight, the speaker is the AI.</p>
     <p class="sig"><b>Session</b><i class="g">15:00</i><i class="y">17:30</i><i class="r">20:00</i></p>
     <p class="sig"><b>Each speaker</b><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p>
   </div>
@@ -1046,19 +1073,53 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
   <div class="pad">
     <p class="kick">Vote Counter's report · <span data-f="vote">TM Ahmed Jidda</span></p>
     <h2>And the winners are…</h2>
-    <div class="awards">
-      <button class="aw" type="button" aria-expanded="false"><span class="c">Best Table Topics Speaker</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="wtt" data-empty="To be announced"></span></button>
-      <button class="aw" type="button" aria-expanded="false"><span class="c">Best Role Player</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="wrole" data-empty="To be announced"></span></button>
-      <button class="aw" type="button" aria-expanded="false"><span class="c">Best Evaluator</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="weval" data-empty="To be announced"></span></button>
-      <button class="aw" type="button" aria-expanded="false"><span class="c">Best Speaker</span><span class="q" aria-hidden="true">?</span><span class="w" data-f="wspk" data-empty="To be announced"></span></button>
-    </div>
   </div>
   <p class="foot">Tanglaw Toastmasters Club · The Vibe Coders</p>
   <div class="nt" hidden>
-    <p>Each press of Next reveals one winner. Once all four are showing, Next moves on. You can also click a card.</p>
-    <p><b data-f="vote">TM Ahmed Jidda</b>, our build server, has compiled the results. Best Table Topics Speaker: <b data-f="wtt" data-empty="…">…</b>. Best Role Player: <b data-f="wrole" data-empty="…">…</b>. Best Evaluator: <b data-f="weval" data-empty="…">…</b>. And Best Speaker: <b data-f="wspk" data-empty="…">…</b>!</p>
+    <p><b data-f="vote">TM Ahmed Jidda</b>, our build server, has compiled the results. Each winner has a slide of their own next: press Next to reveal the name, then invite the winner to the front. The lower part of those slides stays black, so the projector doesn't shine on the winner.</p>
   </div>
 </section>
+
+<section class="slide win" id="win-wtt" aria-label="Winner: Best Table Topics Speaker" data-clean>
+  <div class="wtop">
+    <p class="wk">Best Table Topics Speaker</p>
+    <button class="aw wn" type="button" aria-expanded="false"><span class="q" aria-hidden="true">?</span><span class="w" data-f="wtt" data-empty="To be announced"></span></button>
+  </div>
+  <div class="nt" hidden>
+    <p>Press Next (or click the ?) to reveal the Best Table Topics Speaker, then invite them to the front. Everything below the name stays black.</p>
+  </div>
+</section>
+
+<section class="slide win" id="win-wrole" aria-label="Winner: Best Role Player" data-clean>
+  <div class="wtop">
+    <p class="wk">Best Role Player</p>
+    <button class="aw wn" type="button" aria-expanded="false"><span class="q" aria-hidden="true">?</span><span class="w" data-f="wrole" data-empty="To be announced"></span></button>
+  </div>
+  <div class="nt" hidden>
+    <p>Press Next (or click the ?) to reveal the Best Role Player, then invite them to the front. Everything below the name stays black.</p>
+  </div>
+</section>
+
+<section class="slide win" id="win-weval" aria-label="Winner: Best Evaluator" data-clean>
+  <div class="wtop">
+    <p class="wk">Best Evaluator</p>
+    <button class="aw wn" type="button" aria-expanded="false"><span class="q" aria-hidden="true">?</span><span class="w" data-f="weval" data-empty="To be announced"></span></button>
+  </div>
+  <div class="nt" hidden>
+    <p>Press Next (or click the ?) to reveal the Best Evaluator, then invite them to the front. Everything below the name stays black.</p>
+  </div>
+</section>
+
+<section class="slide win" id="win-wspk" aria-label="Winner: Best Speaker" data-clean>
+  <div class="wtop">
+    <p class="wk">Best Speaker</p>
+    <button class="aw wn" type="button" aria-expanded="false"><span class="q" aria-hidden="true">?</span><span class="w" data-f="wspk" data-empty="To be announced"></span></button>
+  </div>
+  <div class="nt" hidden>
+    <p>Press Next (or click the ?) to reveal the Best Speaker, then invite them to the front. Everything below the name stays black.</p>
+  </div>
+</section>
+
 
 <section class="slide blue" id="thank-you" aria-label="Closing">
   <div class="pad cover">
