@@ -161,10 +161,25 @@ ol.steps small{font-size:max(15px,calc(var(--u)*1.7));color:#495156}
 .roll.done .rn{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{40%{transform:scale(1.18)}}
 /* Ah-Counter: Tarzan and Jane cards */
-.ahw{grid-template-columns:repeat(2,minmax(0,1fr));gap:calc(var(--u)*1.6);margin-top:calc(var(--u)*2);max-width:40em}
-.ahw .aw{min-height:calc(var(--u)*13)}
-.ahw .aw .w{font-size:max(20px,calc(var(--u)*2.9))}
-.ahw .aw.on{background:#fbf1c4;box-shadow:inset 0 0 0 2px #e9d66d}
+.cash{margin-top:calc(var(--u)*2);max-width:calc(var(--u)*62);width:100%}
+.cash .aw{width:100%;padding:calc(var(--u)*1.6) calc(var(--u)*2) calc(var(--u)*2);gap:calc(var(--u)*1.2)}
+.cash .note{display:block;flex:none;order:-1;width:calc(var(--u)*25);min-width:190px;max-width:55%;height:auto;margin:calc(var(--u)*.4) 0;border-radius:calc(var(--u)*.8);box-shadow:0 calc(var(--u)*.6) calc(var(--u)*1.6) rgba(0,0,0,.35);transform:rotate(-1.5deg);transition:transform .3s}
+.cash .aw:hover .note{transform:rotate(0) scale(1.02)}
+.cash .aw.on .note,.cash .aw:not(.on) .who,.cash .aw.on .sub{display:none}
+.cash .aw:not(.on){flex-direction:row;align-items:center;gap:calc(var(--u)*2.4)}
+.cash .hd{display:flex;flex-direction:column;gap:.35em;flex:1;min-width:8em}
+.cash .sub{font:800 max(20px,calc(var(--u)*2.8))/1.15 Montserrat,sans-serif;color:#fff}
+.cash .aw.on{background:#fbf1c4;box-shadow:inset 0 0 0 2px #e9d66d}
+.cash .who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,12em),1fr));gap:calc(var(--u)*1.4) calc(var(--u)*3)}
+.cash .who .p{display:flex;flex-direction:column;gap:.2em}
+.cash .who b{font:700 max(14px,calc(var(--u)*1.6)) Montserrat,sans-serif;color:var(--maroon);text-transform:uppercase;letter-spacing:.04em}
+.cash .who strong{font:800 max(22px,calc(var(--u)*3.3))/1.1 Montserrat,sans-serif;color:var(--blue)}
+.cash .who .y{font:600 max(15px,calc(var(--u)*1.8))/1.3 'Source Sans 3',sans-serif;color:#495156}
+.mr{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.mr .bn{position:absolute;left:0;top:0;display:grid;place-items:center;width:58px;height:28px;border-radius:3px;background:linear-gradient(135deg,#6d48a6,#4b2f7d);border:2px solid #c9b3ea;color:#fff;font:800 15px Montserrat,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.mr .bn::before{content:"";position:absolute;inset:4px;border:1px solid rgba(255,255,255,.35);border-radius:2px}
+.mr .co{position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#e2b93b 45%,#a77d12);box-shadow:inset 0 0 0 2px #c79a26}
+@media(prefers-reduced-motion:reduce){.cash .note{transition:none;transform:none}}
 .aw .why{font:600 max(15px,calc(var(--u)*1.7))/1.25 'Source Sans 3',sans-serif;color:#495156}
 .aw:not(.on) .why{display:none}
 .cf{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
@@ -952,15 +967,31 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <h2 class="name" data-f="ah">TM Bashaier Awal</h2>
     <p class="meta"><mark>Lint results</mark></p>
     
-    <div class="awards ahw">
-      <button class="aw" type="button" aria-expanded="false"><span class="c">Tarzan of the evening</span><span class="q" aria-hidden="true">?</span><span class="w" id="ahT">Not entered yet</span><span class="why" id="ahTw"></span></button>
-      <button class="aw" type="button" aria-expanded="false"><span class="c">Jane of the evening</span><span class="q" aria-hidden="true">?</span><span class="w" id="ahJ">Not entered yet</span><span class="why" id="ahJw"></span></button>
+    <div class="cash">
+      <button class="aw" type="button" aria-expanded="false"><span class="hd"><span class="c">Tarzan / Jane of the evening</span><span class="sub">Who pays the 5 riyals?</span></span>
+        <svg class="note" viewBox="0 0 440 200" role="img" aria-label="A 5-riyal note: Tarzan or Jane pays 5 riyals">
+          <defs><linearGradient id="bng" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7a52b5"/><stop offset=".55" stop-color="#5b3a8c"/><stop offset="1" stop-color="#43296d"/></linearGradient></defs>
+          <rect width="440" height="200" rx="10" fill="url(#bng)"/>
+          <rect x="9" y="9" width="422" height="182" rx="6" fill="none" stroke="#d8c6f2" stroke-width="2"/>
+          <g fill="none" stroke="#a585d8" stroke-width="1.2" opacity=".55"><ellipse cx="300" cy="100" rx="120" ry="62"/><ellipse cx="300" cy="100" rx="104" ry="52"/><ellipse cx="300" cy="100" rx="88" ry="42"/><ellipse cx="300" cy="100" rx="72" ry="32"/><path d="M20 160 Q 80 120 140 160 T 260 160 T 380 160 T 430 150"/><path d="M20 172 Q 80 132 140 172 T 260 172 T 380 172 T 430 162"/></g>
+          <circle cx="92" cy="100" r="62" fill="#4b2f7d" stroke="#d8c6f2" stroke-width="3"/>
+          <circle cx="92" cy="100" r="52" fill="none" stroke="#a585d8" stroke-width="1.5" stroke-dasharray="3 4"/>
+          <text x="92" y="128" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="84" fill="#F2DF74">5</text>
+          <text x="404" y="50" text-anchor="end" font-family="Montserrat, sans-serif" font-weight="800" font-size="40" fill="#fff">5</text>
+          <text x="300" y="92" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="30" fill="#fff" letter-spacing="3">RIYALS</text>
+          <text x="300" y="122" text-anchor="middle" font-family="'Segoe UI', Tahoma, sans-serif" font-weight="700" font-size="22" fill="#F2DF74">خمسة ريالات</text>
+          <text x="176" y="34" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" fill="#e6dbf7" letter-spacing="1.5">AH-COUNTER FINE</text>
+          <text x="404" y="178" text-anchor="end" font-family="Montserrat, sans-serif" font-weight="700" font-size="11" fill="#e6dbf7" letter-spacing="1">NOT LEGAL TENDER</text>
+          <text x="30" y="186" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" fill="#fff">5</text>
+        </svg>
+        <span class="who" id="ahwho"><span class="p"><strong>Not entered yet</strong></span></span>
+      </button>
     </div>
     <p class="sig"><i class="g">1:00</i><i class="y">1:30</i><i class="r">2:00</i></p>
   </div>
   <div class="nt" hidden>
     <p>The General Evaluator calls on the Ah-Counter, <b data-f="ah">TM Bashaier Awal</b>, for her report.</p>
-    <p>The names come from the Ah-Counter's page. Click each card (or press Next) to disclose Tarzan, then Jane.</p>
+    <p>The names come from the Ah-Counter's page. Click the 5-riyal note (or press Next) to disclose the Tarzan / Jane of the evening: it rains money.</p>
   </div>
 </section>
 
@@ -1169,7 +1200,10 @@ async function rpFetch(){
 }
 function rpPaint(){
   if(!RP)return;
-  [['ahT','tarzan'],['ahJ','jane']].forEach(([id,k])=>{$('#'+id).textContent=RP[k]||'Not entered yet';$('#'+id+'w').textContent=RP[k+'Why']||''});
+  const box=$('#ahwho');box.textContent='';
+  const ppl=[['Tarzan','tarzan'],['Jane','jane']].filter(([,k])=>RP[k]);
+  if(!ppl.length){const d=document.createElement('span'),s=document.createElement('strong');d.className='p';s.textContent='Not entered yet';d.appendChild(s);box.appendChild(d);return}
+  ppl.forEach(([t,k])=>{const d=document.createElement('span');d.className='p';[['b',t],['strong',RP[k]],['span',RP[k+'Why']||'']].forEach(([tag,txt])=>{if(!txt)return;const e=document.createElement(tag);if(tag==='span')e.className='y';e.textContent=txt;d.appendChild(e)});box.appendChild(d)});
 }
 setInterval(()=>{if(!document.hidden&&slides[I]&&/^(grammarian-report|ah-counter-report)$/.test(slides[I].id))rpFetch()},6000);
 rpFetch();
@@ -1190,6 +1224,21 @@ function confetti(from){
       {duration:2200+Math.random()*1400,easing:'cubic-bezier(.15,.6,.35,1)',fill:'forwards'});
   }
   setTimeout(()=>box.remove(),4000);
+}
+
+function moneyRain(host){
+  if(reduced())return;
+  const hb=host.getBoundingClientRect(),box=document.createElement('div');box.className='mr';box.style.top=host.scrollTop+'px';host.appendChild(box);
+  for(let i=0;i<56;i++){
+    const coin=i%3===2,p=document.createElement('span');p.className=coin?'co':'bn';if(!coin)p.textContent='5';box.appendChild(p);
+    const x=Math.random()*hb.width,sw=(Math.random()-.5)*160,r0=Math.random()*360,r1=r0+(Math.random()-.5)*(coin?900:540),y1=hb.height+80;
+    p.animate([{transform:`translate(${x}px,-60px) rotate(${r0}deg)`},
+      {transform:`translate(${x+sw}px,${y1*.35}px) rotate(${r0+(r1-r0)*.35}deg) rotateX(${coin?0:60}deg)`,offset:.35},
+      {transform:`translate(${x-sw*.6}px,${y1*.7}px) rotate(${r0+(r1-r0)*.7}deg) rotateX(0deg)`,offset:.7},
+      {transform:`translate(${x+sw*.3}px,${y1}px) rotate(${r1}deg)`}],
+      {duration:2600+Math.random()*1800,delay:Math.random()*1200,easing:'linear',fill:'both'});
+  }
+  setTimeout(()=>box.remove(),5400);
 }
 
 let rolling=false;
@@ -1297,7 +1346,7 @@ function upd(){
   if(notes)fillNotes();
   try{history.replaceState(null,'','#'+slides[I].id)}catch(e){}
 }
-function awReveal(b,on){b.classList.toggle('on',on);b.setAttribute('aria-expanded',String(on));if(on&&b.closest('#ah-counter-report'))setTimeout(()=>confetti(b),120)}
+function awReveal(b,on){b.classList.toggle('on',on);b.setAttribute('aria-expanded',String(on));if(on&&b.closest('#ah-counter-report'))moneyRain(b.closest('.slide'))}
 function go(i){
   if(i===I+1){const aw=slides[I].querySelector('.aw:not(.on)');if(aw){awReveal(aw,true);return}
     const ro=slides[I].querySelector('#roll:not(.on)');if(ro){rollGo();return}}

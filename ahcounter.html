@@ -44,30 +44,28 @@ input:focus{border-color:var(--blue)}
 <header class="hero"><div class="in">
   <div class="brand"><img src="tm-logo-white.svg" alt="Toastmasters International"><p class="club">Tanglaw Toastmasters Club<span>The Vibe Coders · 21 December 2026</span></p></div>
   <h1>Ah-Counter</h1>
-  <p>Tarzan and Jane of the evening</p>
+  <p>Tarzan / Jane of the evening</p>
 </div></header>
 
 <main>
   <form id="f">
     <section class="card">
-      <h2>Tarzan of the evening</h2>
-      <label>Name<input id="tarzan" maxlength="80" autocomplete="off" placeholder="e.g. TM Omar Khalid"></label>
+      <h2>Tarzan / Jane of the evening</h2>
+      <p class="hint">The one who pays the 5 riyals. Fill in Tarzan, Jane, or both.</p>
+      <label>Tarzan <small>(name)</small><input id="tarzan" maxlength="80" autocomplete="off" placeholder="e.g. TM Omar Khalid"></label>
       <label>Why <small>(optional)</small><input id="tarzanWhy" maxlength="80" autocomplete="off" placeholder="e.g. 14 “umm”s"></label>
-    </section>
-    <section class="card">
-      <h2>Jane of the evening</h2>
-      <label>Name<input id="jane" maxlength="80" autocomplete="off" placeholder="e.g. TM Sara Ahmed"></label>
+      <label style="margin-top:20px">Jane <small>(name)</small><input id="jane" maxlength="80" autocomplete="off" placeholder="e.g. TM Sara Ahmed"></label>
       <label>Why <small>(optional)</small><input id="janeWhy" maxlength="80" autocomplete="off" placeholder="e.g. 9 “so”s"></label>
     </section>
     <section class="card">
       <button class="btn" id="save" type="submit">Save</button>
       <p class="st" id="st" role="status"></p>
-      <p class="hint" style="margin:12px 0 0">Hidden until your last report. On the Ah-Counter’s report slide, a click on each card discloses the name.</p>
+      <p class="hint" style="margin:12px 0 0">Hidden until your last report. On the Ah-Counter’s report slide, a click on the 5-riyal note discloses it.</p>
     </section>
   </form>
   <section class="card">
     <h2 style="color:var(--blue)">Test run</h2>
-    <p class="hint">Empties both names. Use it after practising, before the meeting starts.</p>
+    <p class="hint">Empties the names. Use it after practising, before the meeting starts.</p>
     <button class="danger" id="reset" type="button">Clear both</button>
   </section>
 </main>
