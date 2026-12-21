@@ -43,11 +43,17 @@
  * and ahcounter.html the Tarzan and Jane of the evening, in the "Reports" tab.
  * Their report slides in the deck show them when clicked.
  *
+ * Registration: the welcome page (index.html) has a short sign-in form: name,
+ * phone, Guest / Member / Toastmaster and whether the 25 SAR fee is paid. Each
+ * goes to the "Registrations" tab. The Treasurer sees the list on
+ * treasurer.html with a separate Treasurer PIN: run setup (or
+ * showTreasurerPin) to see it in the Execution log, newTreasurerPin() to change it.
+ *
  * If you change this code later, use Deploy > Manage deployments > Edit >
  * Version: New version, so the /exec link stays the same.
  */
 
-const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists', TT = 'Table Topics', REPORTS = 'Reports';
+const BALLOT = 'Ballot', VOTES = 'Votes', RESULTS = 'Results', LISTS = 'Lists', TT = 'Table Topics', REPORTS = 'Reports', REG = 'Registrations';
 const NONE = 'No vote open', END = 'All voting closed';
 const FIRST_CATEGORY_ROW = 4;
 const ID_RE = /^[a-z0-9-]{8,40}$/i;
@@ -68,6 +74,7 @@ function doGet(e) {
     if (p.api === 'results') return results(p.pin);
     if (p.api === 'ttnames') return { ok: true, names: ttNames() };
     if (p.api === 'reports') return { ok: true, reports: readReports() };
+    if (p.api === 'regs') return regList(p.pin);
     if (p.api !== 'ballot') return { ok: false, msg: 'Unknown request.' };
     const id = validId(p.id);
     const setup = readBallot();
@@ -86,6 +93,9 @@ function doPost(e) {
     if (body.api === 'ttname') return ttAdd(body.name);
     if (body.api === 'ttclear') return ttClear();
     if (body.api === 'report') return saveReport(body.values);
+    if (body.api === 'register') return regSave(body);
+    if (body.api === 'regpaid') return regEditByPin(body.pin, body.id, body.paid === true, false);
+    if (body.api === 'regremove') return regEditByPin(body.pin, body.id, false, true);
     if (body.api !== 'vote') return { ok: false, msg: 'Unknown request.' };
     const id = validId(body.id);
     if (!id) return { ok: false, msg: 'This phone’s ballot could not be identified. Reload the page and try again.' };
@@ -206,13 +216,14 @@ function sheet(name) {
 
 // The PIN lives in Script Properties, never in this file. setup() makes one and
 // prints it in the Execution log; run showPin() to see it, newPin() to change it.
-function pinOk(pin) {
-  const cache = CacheService.getScriptCache();
-  const fails = +(cache.get('pinFails') || 0);
+function pinOk(pin, prop) {
+  prop = prop || 'ADMIN_PIN';
+  const cache = CacheService.getScriptCache(), key = 'pinFails:' + prop;
+  const fails = +(cache.get(key) || 0);
   if (fails >= 20) return { ok: false, msg: 'Too many wrong PINs. Try again in 10 minutes.' };
-  const real = PropertiesService.getScriptProperties().getProperty('ADMIN_PIN');
+  const real = PropertiesService.getScriptProperties().getProperty(prop);
   if (real && String(pin || '') === real) return null;
-  cache.put('pinFails', String(fails + 1), 600);
+  cache.put(key, String(fails + 1), 600);
   return { ok: false, badPin: true, msg: 'Wrong PIN.' };
 }
 
@@ -407,6 +418,101 @@ function saveReport(values) {
   return { ok: true, reports: readReports() };
 }
 
+/* ---------- Registration, from the welcome page to the Treasurer ---------- */
+
+const REG_TYPES = ['Guest', 'Member', 'Toastmaster'];
+
+function regSheet() {
+  const ss = book();
+  let t = ss.getSheetByName(REG);
+  if (!t) {
+    t = ss.insertSheet(REG);
+    t.getRange('A1:F1').setValues([['Time', 'Registration (one per form)', 'Name', 'Phone', 'Type', 'Paid']])
+      .setFontWeight('bold').setBackground('#004165').setFontColor('#ffffff');
+    t.setFrozenRows(1);
+    t.getRange('B:B').setNumberFormat('@'); t.getRange('D:D').setNumberFormat('@');
+    t.setColumnWidth(1, 150); t.setColumnWidth(2, 200); t.setColumnWidth(3, 220); t.setColumnWidth(4, 150);
+  }
+  return t;
+}
+
+/* A cell that starts with = + - @ would be read as a formula: keep it as text. */
+function plain(v, max) {
+  v = String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max);
+  return /^[=+\-@]/.test(v) ? "'" + v : v;
+}
+
+function regRows() {
+  const t = regSheet(), last = t.getLastRow();
+  if (last < 2) return [];
+  return t.getRange(2, 1, last - 1, 6).getValues().map((r, i) => ({
+    row: i + 2, time: r[0] instanceof Date ? r[0].toISOString() : String(r[0]), id: String(r[1]),
+    name: String(r[2]), phone: String(r[3]), type: String(r[4]), paid: r[5] === true || String(r[5]).toLowerCase() === 'yes'
+  })).filter(r => r.id || r.name);
+}
+
+function regSave(b) {
+  const id = validId(b.id);
+  if (!id) return { ok: false, msg: 'Reload the page and try again.' };
+  const name = String(b.name || '').replace(/\s+/g, ' ').trim();
+  const phone = String(b.phone || '').replace(/[^\d+]/g, '');
+  const digits = phone.replace(/\D/g, '');
+  const type = REG_TYPES.indexOf(b.type) >= 0 ? b.type : '';
+  if (name.length < 2) return { ok: false, msg: 'Please write your name.' };
+  if (digits.length < 7 || digits.length > 15) return { ok: false, msg: 'Please check your phone number.' };
+  if (!type) return { ok: false, msg: 'Please choose Guest, Member or Toastmaster.' };
+  const row = [new Date(), id, plain(name, 60), plain(phone, 20), type, b.paid === true ? 'Yes' : 'No'];
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const rows = regRows();
+    // Same form again, or the same phone number from another phone: update that row.
+    const same = rows.find(r => r.id === id) || rows.find(r => r.phone.replace(/\D/g, '').slice(-9) === digits.slice(-9));
+    const t = regSheet();
+    if (same) { row[1] = same.id; t.getRange(same.row, 1, 1, 6).setValues([row]); }
+    else {
+      if (rows.length >= 300) return { ok: false, msg: 'Registration is full. Please see the Treasurer.' };
+      t.getRange(t.getLastRow() + 1, 1, 1, 6).setValues([row]);
+    }
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return { ok: true, id: row[1] };
+}
+
+function regList(pin) {
+  const bad = pinOk(pin, 'TREASURER_PIN');
+  if (bad) return bad;
+  return { ok: true, regs: regRows().map(r => ({ id: r.id, time: r.time, name: r.name.replace(/^'/, ''),
+    phone: r.phone.replace(/^'/, ''), type: r.type, paid: r.paid })) };
+}
+
+function regEditByPin(pin, id, paid, remove) {
+  const bad = pinOk(pin, 'TREASURER_PIN');
+  if (bad) return bad;
+  id = validId(id);
+  if (!id) return { ok: false, msg: 'Unknown registration.' };
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const r = regRows().find(x => x.id === id);
+    if (!r) return { ok: false, msg: 'That registration is no longer there.' };
+    const t = regSheet();
+    if (remove) t.deleteRow(r.row); else t.getRange(r.row, 6).setValue(paid ? 'Yes' : 'No');
+    SpreadsheetApp.flush();
+  } finally { lock.releaseLock(); }
+  return regList(pin);
+}
+
+function showTreasurerPin() {
+  console.log('Treasurer PIN: ' + PropertiesService.getScriptProperties().getProperty('TREASURER_PIN'));
+}
+
+function newTreasurerPin() {
+  const pin = String(Math.floor(100000 + Math.random() * 900000));
+  PropertiesService.getScriptProperties().setProperty('TREASURER_PIN', pin);
+  console.log('New Treasurer PIN: ' + pin);
+}
+
 /* ---------- Sheet menu (only in a Sheet the script was made from) ---------- */
 
 function onOpen() {
@@ -504,11 +610,12 @@ function setup() {
     r.setColumnWidth(1, 220); r.setColumnWidth(2, 280);
   }
 
-  ttSheet(); reportsSheet();
+  ttSheet(); reportsSheet(); regSheet();
   try { onOpen(); ss.setActiveSheet(b); } catch (e) { /* not opened from the Sheet */ }
   toast('Tabs are ready.');
   console.log('Voting Sheet: ' + ss.getUrl());
   if (!PropertiesService.getScriptProperties().getProperty('ADMIN_PIN')) newPin(); else showPin();
+  if (!PropertiesService.getScriptProperties().getProperty('TREASURER_PIN')) newTreasurerPin(); else showTreasurerPin();
 }
 
 function readBallotNames(b) {

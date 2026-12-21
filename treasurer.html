@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Treasurer · The Vibe Coders</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#004165">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--blue:#004165;--maroon:#772432;--gray:#A9B2B1;--yellow:#F2DF74;--ink:#1e2327;--sub:#495156;--line:#dde3e4;--green:#1f7a45}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#eef1f2;color:var(--ink);font:17px/1.45 'Source Sans 3',system-ui,sans-serif}
+h1,h2,button,.club{font-family:Montserrat,'Segoe UI',system-ui,sans-serif}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:2px}
+.hero{background:var(--blue);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 18px 22px}
+.in{max-width:680px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.brand img{width:46px;height:auto;flex:none}
+.club{margin:0;font-weight:700;font-size:14px;line-height:1.25}
+.club span{display:block;font:600 13px 'Source Sans 3',system-ui,sans-serif;color:#b9cbd6}
+h1{margin:0;font-weight:800;font-size:clamp(30px,8vw,42px);line-height:1.05}
+.hero p{margin:6px 0 0;color:#d6e2e8}
+main{max-width:680px;margin:0 auto;padding:16px 14px 40px}
+.card{background:#fff;border-radius:16px;padding:16px;margin:0 0 14px}
+h2{margin:0 0 10px;font-weight:800;font-size:20px;color:var(--blue)}
+form{display:grid;gap:10px}
+label{font-weight:600}
+#pin{font:22px Montserrat,sans-serif;letter-spacing:.2em;min-height:52px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;width:100%}
+.btn{min-height:52px;padding:0 22px;border:0;border-radius:12px;background:var(--blue);color:#fff;font:700 17px Montserrat,sans-serif;cursor:pointer}
+.msg{min-height:1.4em;margin:6px 0 0;font-weight:600;color:var(--maroon)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.stat{background:#fff;border-radius:16px;padding:14px 12px}
+.stat b{display:block;font:800 30px/1.1 Montserrat,sans-serif;color:var(--blue)}
+.stat span{font-size:14px;color:var(--sub)}
+.stat.money{background:var(--blue)}
+.stat.money b{color:var(--yellow)}
+.stat.money span{color:#d6e2e8}
+.types{margin:0 0 14px;color:var(--sub);font-size:15px}
+.filters{display:flex;gap:6px;margin:0 0 12px}
+.filters button{flex:1;min-height:44px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--blue);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.who b{display:block;font:800 17px/1.25 Montserrat,sans-serif;color:var(--blue);overflow-wrap:anywhere}
+.who a{color:var(--sub);font-size:15px}
+.tag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;background:#eef1f2;color:var(--sub);font:700 12px Montserrat,sans-serif;vertical-align:2px}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pd{min-height:44px;min-width:108px;padding:0 12px;border:2px solid var(--maroon);border-radius:10px;background:#fff;color:var(--maroon);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.pd.yes{border-color:var(--green);background:var(--green);color:#fff}
+.rm{min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--sub);font:600 13px 'Source Sans 3',sans-serif;cursor:pointer}
+.rm.arm{border-color:var(--maroon);background:var(--maroon);color:#fff}
+.none{margin:0;color:var(--sub)}
+.hint{margin:0 0 12px;color:var(--sub);font-size:15px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;color:var(--sub);font-size:14px}
+.link{background:none;border:0;padding:0;min-height:44px;color:var(--blue);font:600 14px 'Source Sans 3',sans-serif;text-decoration:underline;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+  <div class="brand"><img src="tm-logo-white.svg" alt="Toastmasters International"><p class="club">Tanglaw Toastmasters Club<span>The Vibe Coders · 21 December 2026</span></p></div>
+  <h1>Treasurer</h1>
+  <p>Tonight's registrations and fees (25 SAR each).</p>
+</div></header>
+<main>
+  <section class="card" id="login">
+    <h2>Enter the PIN</h2>
+    <form id="pf">
+      <label for="pin">Treasurer PIN</label>
+      <input id="pin" inputmode="numeric" autocomplete="off" maxlength="12" required>
+      <button class="btn">Show registrations</button>
+      <p class="msg" id="pmsg" role="status"></p>
+    </form>
+  </section>
+  <div id="app" hidden>
+    <div class="stats">
+      <div class="stat"><b id="sn">0</b><span>registered</span></div>
+      <div class="stat"><b id="sp">0</b><span>paid</span></div>
+      <div class="stat money"><b id="ss">0</b><span>SAR collected</span></div>
+    </div>
+    <p class="types" id="types"></p>
+    <section class="card">
+      <h2>Registrations</h2>
+      <p class="hint">Tap a fee button to change it once you've checked the transfer.</p>
+      <div class="filters" role="group" aria-label="Show">
+        <button type="button" data-f="all" aria-pressed="true">All</button>
+        <button type="button" data-f="unpaid" aria-pressed="false">Not paid</button>
+        <button type="button" data-f="paid" aria-pressed="false">Paid</button>
+      </div>
+      <ul class="list" id="list"></ul>
+      <p class="msg" id="lmsg" role="status"></p>
+    </section>
+    <div class="foot"><span id="upd" aria-live="polite"></span><button class="link" id="out" type="button">Forget the PIN on this phone</button></div>
+  </div>
+</main>
+<script>
+{
+const API_URL = 'https://script.google.com/macros/s/AKfycbxCvZNJEFwf-BqXlZgqH9QIgkbflyUMWglYOSxzXNOx8OtWFqTEglMA3LsGxlmvKcbQ/exec';
+const KEY = 'tanglaw-treasurer-pin', FEE = 25;
+const $ = s => document.querySelector(s);
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let pin = '', regs = [], filter = 'all', timer = 0, busy = false, armed = '', armT = 0;
+try { pin = localStorage.getItem(KEY) || ''; } catch (e) {}
+
+function later() { clearTimeout(timer); timer = setTimeout(load, document.hidden ? 30000 : 8000); }
+function showLogin(msg) {
+  clearTimeout(timer); $('#app').hidden = true; $('#login').hidden = false;
+  $('#pmsg').textContent = msg || ''; $('#pin').value = ''; $('#pin').focus();
+}
+function took(r) {
+  if (r.ok) { regs = r.regs || []; draw(); $('#upd').textContent = 'Updated ' + new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }); return true; }
+  if (r.badPin || /PIN/.test(r.msg || '')) { showLogin(r.msg); return false; }
+  $('#lmsg').textContent = r.msg || 'That did not work. Try again.'; return true;
+}
+async function load() {
+  try {
+    const r = await (await fetch(API_URL + '?' + new URLSearchParams({ api: 'regs', pin }), { cache: 'no-store' })).json();
+    if (!took(r)) return;
+  } catch (e) { $('#upd').textContent = 'No connection. Trying again…'; }
+  later();
+}
+async function send(body) {
+  busy = true; armed = ''; draw(); $('#lmsg').textContent = 'Saving…';
+  try {
+    const r = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ ...body, pin }) })).json();
+    if (r.ok) $('#lmsg').textContent = '';
+    busy = false; if (!took(r)) return;
+  } catch (e) { $('#lmsg').textContent = 'No connection. Try again.'; }
+  busy = false; draw(); later();
+}
+function draw() {
+  $('#login').hidden = true; $('#app').hidden = false;
+  const paid = regs.filter(r => r.paid).length;
+  $('#sn').textContent = regs.length; $('#sp').textContent = paid; $('#ss').textContent = paid * FEE;
+  const by = t => regs.filter(r => r.type === t).length;
+  $('#types').textContent = `Guests ${by('Guest')} · Members ${by('Member')} · Toastmasters ${by('Toastmaster')} · Not paid ${regs.length - paid}`;
+  document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter));
+  const list = regs.filter(r => filter === 'all' || (filter === 'paid') === r.paid).slice().sort((a, b) => a.name.localeCompare(b.name));
+  $('#list').innerHTML = list.length ? list.map(r => {
+    const tel = r.phone.replace(/[^\d+]/g, '');
+    return `<li><div class="who"><b>${esc(r.name)}<span class="tag">${esc(r.type)}</span></b><a href="tel:${esc(tel)}">${esc(r.phone)}</a></div>
+      <div class="acts"><button type="button" class="pd${r.paid ? ' yes' : ''}" data-paid="${esc(r.id)}" aria-pressed="${r.paid}"${busy ? ' disabled' : ''}>${r.paid ? 'Paid ✓' : 'Not paid'}</button>
+      <button type="button" class="rm${armed === r.id ? ' arm' : ''}" data-rm="${esc(r.id)}"${busy ? ' disabled' : ''}>${armed === r.id ? 'Tap to delete' : 'Delete'}</button></div></li>`;
+  }).join('') : `<p class="none">${regs.length ? 'No one in this list.' : 'No registrations yet.'}</p>`;
+}
+$('#list').addEventListener('click', e => {
+  if (busy) return;
+  const p = e.target.closest('[data-paid]');
+  if (p) { const r = regs.find(x => x.id === p.dataset.paid); if (r) send({ api: 'regpaid', id: r.id, paid: !r.paid }); return; }
+  const d = e.target.closest('[data-rm]');
+  if (!d) return;
+  if (armed === d.dataset.rm) { send({ api: 'regremove', id: d.dataset.rm }); return; }
+  armed = d.dataset.rm; clearTimeout(armT); armT = setTimeout(() => { armed = ''; draw(); }, 4000); draw();
+});
+document.querySelector('.filters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; draw(); } });
+$('#pf').addEventListener('submit', e => {
+  e.preventDefault(); pin = $('#pin').value.trim();
+  try { localStorage.setItem(KEY, pin); } catch (err) {}
+  $('#pmsg').textContent = 'Checking…'; load();
+});
+$('#out').addEventListener('click', () => { pin = ''; try { localStorage.removeItem(KEY); } catch (e) {} showLogin(''); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && pin && !$('#app').hidden) load(); });
+if (pin) load(); else showLogin('');
+}
+</script>
+</body>
+</html>

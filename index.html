@@ -99,6 +99,29 @@ details.fold{padding:0}
 .fold[open] .w small{display:none}
 .pay .more>p:first-child{margin-top:0}
 @media(prefers-reduced-motion:reduce){.chev{transition:none}}
+.reg h2{margin-bottom:2px}
+.reg form{display:grid;gap:14px;margin-top:12px}
+.reg label,.reg legend{display:block;font-weight:700;font-size:15px;color:var(--ink);margin:0 0 6px;padding:0}
+.reg input[type=text],.reg input[type=tel]{display:block;width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font:17px 'Source Sans 3',sans-serif;color:var(--ink);background:#fff}
+.reg input[type=text]:focus,.reg input[type=tel]:focus{border-color:var(--blue);outline:none}
+.reg fieldset{border:0;margin:0;padding:0;min-width:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:48px;padding:6px 8px;border:2px solid var(--line);border-radius:12px;font:700 15px Montserrat,sans-serif;color:var(--blue);text-align:center;cursor:pointer}
+.seg label{margin:0;position:relative}
+.seg input:checked+span{border-color:var(--blue);background:var(--blue);color:#fff}
+.seg input:focus-visible+span{outline:3px solid var(--maroon);outline-offset:2px}
+.reg .help{margin:6px 0 0;font-size:14px;color:var(--sub)}
+.reg button.btn{border:0;cursor:pointer;justify-content:center;width:100%;min-height:52px}
+.reg .msg{min-height:1.3em;margin:0;font-weight:600;color:var(--maroon)}
+.done{display:flex;gap:12px;align-items:flex-start}
+.done .tick{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#1f9d55;color:#fff;font:800 20px Montserrat,sans-serif}
+.done b{display:block;font:800 18px/1.25 Montserrat,sans-serif;color:var(--blue)}
+.done span{color:var(--sub);font-size:15px}
+.done .unpaid{color:var(--maroon);font-weight:700}
+.links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px}
+.lk{background:none;border:0;padding:0;min-height:40px;color:var(--blue);font:700 15px 'Source Sans 3',sans-serif;text-decoration:underline;cursor:pointer}
+.lk.pri{min-height:44px;padding:0 14px;border-radius:10px;background:var(--yellow);text-decoration:none}
 footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:14px}
 @media(max-width:360px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.live.open .dot{animation:none}.tile{transition:none}.tile:active{transform:none}}
@@ -114,6 +137,31 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
 
 <main>
   <a class="live" id="live" href="vote.html" hidden><span class="dot" aria-hidden="true"></span><p id="livet"></p><span class="go" id="livego" hidden>Vote now</span></a>
+
+  <section class="card reg" id="reg" aria-labelledby="regh">
+    <div id="regf">
+      <h2 id="regh">Register for tonight</h2>
+      <p class="meta">It takes a few seconds. Only the Treasurer sees your details.</p>
+      <form id="rf" novalidate>
+        <div><label for="rn">Full name</label><input type="text" id="rn" autocomplete="name" maxlength="60" required></div>
+        <div><label for="rp">Phone number</label><input type="tel" id="rp" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="05X XXX XXXX" required></div>
+        <fieldset><legend>I am a</legend>
+          <div class="seg"><label><input type="radio" name="rt" value="Guest"><span>Guest</span></label><label><input type="radio" name="rt" value="Member"><span>Member</span></label><label><input type="radio" name="rt" value="Toastmaster"><span>Toastmaster</span></label></div>
+          <p class="help">Member: of Tanglaw. Toastmaster: from another club.</p>
+        </fieldset>
+        <fieldset><legend>Paid the 25 SAR fee?</legend>
+          <div class="seg"><label><input type="radio" name="rpd" value="yes"><span>Yes, paid</span></label><label><input type="radio" name="rpd" value="no"><span>Not yet</span></label></div>
+        </fieldset>
+        <button class="btn" id="rgo">Register</button>
+        <p class="msg" id="rmsg" role="status"></p>
+      </form>
+    </div>
+    <div id="regd" hidden>
+      <div class="done"><span class="tick" aria-hidden="true">✓</span><p><b id="rdn"></b><span id="rdt"></span></p></div>
+      <div class="links"><button type="button" class="lk pri" id="rpaid" hidden>I’ve paid now</button><button type="button" class="lk" id="redit">Edit my details</button><button type="button" class="lk" id="ranother">Register another person</button></div>
+      <p class="msg" id="rdmsg" role="status"></p>
+    </div>
+  </section>
 
   <nav class="tiles" aria-label="Tonight">
     <a class="tile" href="vote.html">
@@ -249,6 +297,59 @@ document.querySelectorAll('.cp').forEach(b => b.addEventListener('click', async 
   b.textContent = 'Copied ✓'; b.classList.add('done');
   setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1800);
 }));
+/* Registration: name, phone, type, paid. One registration per form; the Treasurer sees them on treasurer.html */
+const RKEY = 'tanglaw-reg-v1';
+let reg = null;
+try { reg = JSON.parse(localStorage.getItem(RKEY) || 'null'); } catch (e) {}
+const newId = () => (crypto.randomUUID ? crypto.randomUUID() : 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10));
+let formId = reg && reg.id || newId();
+function keep() { try { reg ? localStorage.setItem(RKEY, JSON.stringify(reg)) : localStorage.removeItem(RKEY); } catch (e) {} }
+function regView() {
+  const done = !!(reg && reg.ok);
+  $('#regf').hidden = done; $('#regd').hidden = !done;
+  if (!done) return;
+  $('#rdn').textContent = 'You’re registered, ' + reg.name.split(' ')[0] + '!';
+  $('#rdt').innerHTML = '';
+  $('#rdt').append(reg.type + ' · ');
+  const st = document.createElement('span'); st.className = reg.paid ? '' : 'unpaid';
+  st.textContent = reg.paid ? 'Fee paid' : 'Fee not paid yet: see Meeting fee below'; $('#rdt').append(st);
+  $('#rpaid').hidden = reg.paid;
+}
+function fill(r) {
+  $('#rn').value = r ? r.name : ''; $('#rp').value = r ? r.phone : '';
+  document.querySelectorAll('input[name=rt]').forEach(i => i.checked = !!r && i.value === r.type);
+  document.querySelectorAll('input[name=rpd]').forEach(i => i.checked = !!r && i.value === (r.paid ? 'yes' : 'no'));
+}
+async function sendReg(r, msgEl) {
+  msgEl.textContent = 'Saving…';
+  try {
+    const out = await (await fetch(API_URL, { method: 'POST', body: JSON.stringify({ api: 'register', id: r.id, name: r.name, phone: r.phone, type: r.type, paid: r.paid }) })).json();
+    if (!out.ok) { msgEl.textContent = out.msg || 'That did not work. Try again.'; return false; }
+    r.id = out.id || r.id; msgEl.textContent = ''; return true;
+  } catch (e) { msgEl.textContent = 'No connection. Tap again in a moment.'; return false; }
+}
+$('#rf').addEventListener('submit', async e => {
+  e.preventDefault();
+  const t = document.querySelector('input[name=rt]:checked'), pd = document.querySelector('input[name=rpd]:checked');
+  const r = { id: formId, name: $('#rn').value.replace(/\s+/g, ' ').trim(), phone: $('#rp').value.trim(), type: t ? t.value : '', paid: pd ? pd.value === 'yes' : null };
+  const digits = r.phone.replace(/\D/g, '');
+  const m = $('#rmsg');
+  if (r.name.length < 2) { m.textContent = 'Please write your name.'; $('#rn').focus(); return; }
+  if (digits.length < 7 || digits.length > 15) { m.textContent = 'Please check your phone number.'; $('#rp').focus(); return; }
+  if (!r.type) { m.textContent = 'Please choose Guest, Member or Toastmaster.'; return; }
+  if (r.paid === null) { m.textContent = 'Please say whether you have paid the fee.'; return; }
+  $('#rgo').disabled = true;
+  if (await sendReg(r, m)) { r.ok = true; reg = r; formId = r.id; keep(); regView(); if (!r.paid) { const pay = $('#pay'); if (pay) pay.open = true; } }
+  $('#rgo').disabled = false;
+});
+$('#rpaid').addEventListener('click', async () => {
+  const r = { ...reg, paid: true }; $('#rpaid').disabled = true;
+  if (await sendReg(r, $('#rdmsg'))) { reg = r; keep(); regView(); }
+  $('#rpaid').disabled = false;
+});
+$('#redit').addEventListener('click', () => { formId = reg.id; fill(reg); reg = { ...reg, ok: false }; regView(); $('#rn').focus(); });
+$('#ranother').addEventListener('click', () => { reg = null; keep(); formId = newId(); fill(null); regView(); $('#rmsg').textContent = ''; $('#rn').focus(); });
+regView();
 nextCard();
 poll();
 }
