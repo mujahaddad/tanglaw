@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome poster · The Vibe Coders · Tanglaw Toastmasters Club</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 portrait;margin:0}
+:root{--blue:#004165;--maroon:#772432;--yellow:#F2DF74;--ink:#1e2327;--sub:#495156}
+*{box-sizing:border-box}
+html,body{margin:0;background:#d9dfe1}
+body{font:12pt/1.4 'Source Sans 3',system-ui,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.hint{max-width:210mm;margin:16px auto;font:600 15px 'Source Sans 3',sans-serif;color:var(--sub);text-align:center}
+.hint button{margin-left:8px;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:700 14px Montserrat,sans-serif;cursor:pointer}
+.page{width:210mm;height:297mm;margin:0 auto 24px;background:#fff;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,.15)}
+.top{background:var(--blue);color:#fff;padding:16mm 16mm 13mm;position:relative;overflow:hidden}
+.top::after{content:"</>";position:absolute;right:8mm;bottom:-10mm;font:800 70mm/1 Montserrat,sans-serif;color:rgba(255,255,255,.06)}
+.brand{display:flex;align-items:center;gap:5mm;margin-bottom:9mm}
+.brand img{width:22mm;height:auto}
+.brand p{margin:0;font:700 14pt/1.2 Montserrat,sans-serif}
+.brand span{display:block;font:600 10.5pt 'Source Sans 3',sans-serif;color:#b9cbd6}
+.kick{margin:0;font:700 15pt Montserrat,sans-serif;color:var(--yellow)}
+h1{margin:2mm 0 4mm;font:800 44pt/1 Montserrat,sans-serif;letter-spacing:-.02em}
+.when{margin:0;font-size:14pt;color:#d6e2e8}
+.when b{color:#fff}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10mm 16mm 6mm;text-align:center}
+.scan{margin:0 0 5mm;font:800 24pt Montserrat,sans-serif;color:var(--blue)}
+.qr{width:92mm;height:92mm;padding:4mm;border:1.2mm solid var(--blue);border-radius:6mm}
+.qr img{display:block;width:100%;height:100%}
+.url{margin:4mm 0 0;font:600 12pt Montserrat,sans-serif;color:var(--sub);letter-spacing:.02em}
+.uses{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm;width:100%;margin-top:9mm}
+.uses div{padding:5mm 3mm;border-radius:4mm;background:#eef1f2}
+.uses b{display:block;font:800 14pt Montserrat,sans-serif;color:var(--blue)}
+.uses span{font-size:11pt;color:var(--sub)}
+.bot{display:flex;align-items:center;justify-content:space-between;gap:8mm;padding:8mm 16mm 12mm;border-top:1mm solid var(--yellow)}
+.wod p{margin:0}
+.wod .k{font:700 11pt Montserrat,sans-serif;color:var(--maroon)}
+.wod .w{font:800 22pt/1.1 Montserrat,sans-serif;color:var(--blue)}
+.wod .d{font-size:11pt;color:var(--sub)}
+.ig{text-align:right}
+.ig p{margin:0}
+.ig .k{font:700 11pt Montserrat,sans-serif;color:var(--maroon)}
+.ig .h{font:800 20pt Montserrat,sans-serif;color:var(--blue)}
+@media print{html,body{background:#fff}.hint{display:none}.page{margin:0;box-shadow:none}}
+</style>
+</head>
+<body>
+<p class="hint">A4 poster for the welcome table. <button type="button" onclick="print()">Print</button></p>
+<div class="page">
+  <div class="top">
+    <div class="brand"><img src="slides/brand/tm-logo-white.svg" alt="Toastmasters International"><p>Tanglaw Toastmasters Club of Jeddah<span>District 104 · Division C · Area 11 · Club 287</span></p></div>
+    <p class="kick">Welcome to meeting 13</p>
+    <h1>The Vibe Coders</h1>
+    <p class="when"><b>Monday, 21 December 2026</b> · 7:45 PM · Jeddah Initiative Hub (JHUB)</p>
+  </div>
+  <div class="mid">
+    <p class="scan">Scan with your phone camera</p>
+    <div class="qr"><img src="qr/vote-qr.svg" alt="QR code for mujahaddad.github.io/tanglaw"></div>
+    <p class="url">mujahaddad.github.io/tanglaw</p>
+    <div class="uses">
+      <div><b>Vote</b><span>for tonight’s best speakers</span></div>
+      <div><b>Agenda</b><span>who speaks when</span></div>
+      <div><b>Follow</b><span>the club on Instagram</span></div>
+    </div>
+  </div>
+  <div class="bot">
+    <div class="wod"><p class="k">Word of the Day</p><p class="w">Seamless</p><p class="d">Smooth and continuous, with no awkward gaps or joins.</p></div>
+    <div class="ig"><p class="k">Instagram</p><p class="h">@tanglawclub</p></div>
+  </div>
+</div>
+</body>
+</html>
