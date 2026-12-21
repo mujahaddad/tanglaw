@@ -247,6 +247,11 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
 .tt{--gold:#f3d18b;--gold2:#e9c47d;--lav:#c7b8db;background:radial-gradient(ellipse at 50% 0,#4a2f70 0,#382455 25%,#100c20 78%);color:#f8edda;display:flex;flex-direction:column;justify-content:safe center;padding:calc(var(--u)*2.2) max(20px,calc(var(--u)*5)) max(70px,calc(var(--u)*6.8))}
 .tt::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 78%,rgba(233,196,125,.10),transparent 32%),radial-gradient(circle at 88% 22%,rgba(150,110,210,.18),transparent 35%)}
 .tth{position:relative;text-align:center;margin-bottom:calc(var(--u)*1.4)}
+.wodb{position:absolute;right:0;top:0;display:flex;flex-direction:column;align-items:center;gap:.15em;padding:calc(var(--u)*.9) calc(var(--u)*1.8);border:1px solid rgba(243,209,139,.55);border-radius:14px;background:rgba(28,21,46,.72);box-shadow:0 0 24px rgba(243,209,139,.12),inset 0 0 0 1px rgba(255,255,255,.04)}
+.wodb .k{margin:0;font:600 max(10px,calc(var(--u)*1.05)) 'Source Sans 3',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--lav)}
+.wodb .w{margin:0;font:700 max(20px,calc(var(--u)*2.6))/1.05 Georgia,'Times New Roman',serif;color:var(--gold);text-shadow:0 0 18px rgba(243,209,139,.3)}
+.wodb .w::before,.wodb .w::after{content:"✦";font-size:.45em;vertical-align:.35em;margin:0 .45em;color:var(--gold2);opacity:.8}
+@media(max-width:900px){.wodb{position:static;margin:calc(var(--u)*1) auto 0;width:max-content}}
 .tth .star{margin:0;font-size:max(22px,calc(var(--u)*2.6));line-height:1;color:var(--gold)}
 .tmimg{display:block;margin:0 auto;height:max(30px,calc(var(--u)*2.8));width:auto}
 .tth .eb{margin:.5em 0 0;letter-spacing:.22em;font:600 max(11px,calc(var(--u)*1.25)) 'Source Sans 3',sans-serif;color:var(--gold2);text-transform:uppercase}
@@ -780,6 +785,7 @@ dialog h3{font:700 15px Montserrat,sans-serif;color:var(--maroon);margin:18px 0 
     <p class="eb">Tanglaw Toastmasters · The Vibe Coders</p>
     <h2>The Mystery of Words</h2>
     <p class="sub">Choose your destiny. Speak your mind.</p>
+    <div class="wodb" aria-label="Word of the Day"><p class="k">Word of the Day</p><p class="w" data-f="wotd">Seamless</p></div>
   </div>
   <div class="ttb">
     <div class="ttl">
