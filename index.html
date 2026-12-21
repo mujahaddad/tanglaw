@@ -78,6 +78,12 @@ main{max-width:640px;margin:0 auto;padding:16px 14px 36px}
 .row code{font:600 17px/1.3 'Source Sans 3',ui-monospace,monospace;letter-spacing:.02em;overflow-wrap:anywhere}
 .cp{flex:none;min-height:44px;min-width:76px;padding:0 12px;border:2px solid var(--blue);border-radius:10px;background:#fff;color:var(--blue);font:700 14px Montserrat,sans-serif;cursor:pointer}
 .cp.done{background:var(--blue);color:#fff}
+.card h3{margin:14px 0 4px;font:700 16px Montserrat,sans-serif;color:var(--maroon)}
+.excom{list-style:none;margin:4px 0 12px;padding:0}
+.excom li{display:flex;flex-direction:column;padding:9px 0;border-top:1px solid var(--line)}
+.excom li:first-child{border-top:0}
+.excom span{font-size:14px;color:var(--sub)}
+.excom b{font-size:17px;color:var(--blue)}
 footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-size:14px}
 @media(max-width:360px){.tiles{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.live.open .dot{animation:none}.tile{transition:none}.tile:active{transform:none}}
@@ -107,9 +113,9 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
       <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="11" width="30" height="22" rx="5" fill="#fff"/><path d="M14 11l2.5-4h7l2.5 4z" fill="#fff"/><circle cx="20" cy="22" r="6.5" fill="#772432"/><circle cx="20" cy="22" r="3.6" fill="#F2DF74"/><circle cx="29.5" cy="16" r="1.6" fill="#772432"/></svg>
       <b>@tanglawclub</b><span>Follow the club on Instagram</span>
     </a>
-    <a class="tile" href="#new">
+    <a class="tile" href="#about">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="7" fill="#004165"/><path d="M7 35c1-8 6.5-12 13-12s12 4 13 12z" fill="#004165"/><circle cx="31" cy="9" r="6" fill="#F2DF74"/><path d="M31 6v6M28 9h6" stroke="#004165" stroke-width="2.2" stroke-linecap="round"/></svg>
-      <b>New here?</b><span>About Toastmasters and how to join</span>
+      <b>About Tanglaw TMC</b><span>The club and our officers</span>
     </a>
   </nav>
 
@@ -153,10 +159,23 @@ footer{max-width:640px;margin:0 auto;padding:0 14px 30px;color:var(--sub);font-s
     <p>There’s a group photo after the prepared speeches. Post your photos from tonight and tag <a href="https://www.instagram.com/tanglawclub/" target="_blank" rel="noopener"><b>@tanglawclub</b></a>.</p>
   </section>
 
-  <section class="card" id="new">
-    <h2>New here? Welcome!</h2>
-    <p>Toastmasters is where people practise public speaking and leadership in a friendly, supportive room, one meeting at a time.</p>
-    <p>Tanglaw Toastmasters Club meets on alternate Mondays at 7:45 PM at the Jeddah Initiative Hub (JHUB). Guests are always welcome: ask any club officer tonight how to join.</p>
+  <section class="card" id="about">
+    <h2>About Tanglaw TMC</h2>
+    <h3>Tanglaw Toastmasters Club</h3>
+    <p>Tanglaw is a Filipino word for a guiding light. Our club in Jeddah meets on alternate Mondays at 7:45 PM at the Jeddah Initiative Hub (JHUB), where members practise speaking, give and receive evaluations, and take on meeting roles in a friendly, supportive room.</p>
+    <h3>Toastmasters International</h3>
+    <p>Toastmasters is a nonprofit educational organization that has helped people build public speaking and leadership skills since 1924, through clubs around the world. Members learn by doing: prepared speeches, impromptu Table Topics and helpful feedback, one meeting at a time.</p>
+    <p>Guests are always welcome. Ask any officer tonight how to join.</p>
+    <h3>Executive Committee 2026–2027</h3>
+    <ul class="excom">
+      <li><span>President</span><b>DTM Marwan Dashash</b></li>
+      <li><span>Vice President Education</span><b>TM Andrija Mihalic</b></li>
+      <li><span>Vice President Membership</span><b>TM Ameena Abdul Rahim</b></li>
+      <li><span>Vice President Public Relations</span><b>TM Bashayer Awal</b></li>
+      <li><span>Secretary</span><b>TM Shahad Almutairy</b></li>
+      <li><span>Treasurer</span><b>TM Riyadh Alsayed</b></li>
+      <li><span>Sergeant at Arms</span><b>TM Saleem Kontar</b></li>
+    </ul>
     <p class="meta">District 104 · Division C · Area 11 · Club 287</p>
   </section>
 </main>
